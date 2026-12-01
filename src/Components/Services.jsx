@@ -1,59 +1,136 @@
 import React from "react";
-import "./Services.scss";
-import servicesData from "./servicesData";
-import bgImage from "../assets/bg.jpg";
+import "./styles/Services.scss";
 
-const Services = () => {
-  const phone = servicesData.contact.phone;
+function Services() {
+  const services = [
+    {
+      icon: "🏡",
+      title: "Comfortable Accommodation",
+      description:
+        "Enjoy comfortable rooms and spacious villas designed for a relaxing and memorable stay.",
+      number: "01",
+    },
+    {
+      icon: "🛏️",
+      title: "Premium Rooms",
+      description:
+        "Experience beautifully maintained rooms with comfortable interiors and essential facilities.",
+      number: "02",
+    },
+    {
+      icon: "👨‍👩‍👧‍👦",
+      title: "Family Villas",
+      description:
+        "Spacious 2BHK and 3BHK villas suitable for families, friends, and group stays.",
+      number: "03",
+    },
+    {
+      icon: "📞",
+      title: "Booking Assistance",
+      description:
+        "Contact our team for room availability, reservations, and personalized booking assistance.",
+      number: "04",
+    },
+  ];
 
   return (
-    <section
-      className="services"
-      style={{ backgroundImage: `url(${bgImage})` }}
-    >
-      <div className="overlay">
-        <div className="services-container">
+    <section className="services-page">
+      <div className="services-overlay"></div>
 
-          {/* Header */}
-          <div className="services-header">
-            <h2>{servicesData.header.title}</h2>
-            <p>{servicesData.header.description}</p>
-          </div>
+      <div className="services-container">
 
-          {/* Services List */}
-          <div className="services-list">
-            {servicesData.services.map((service) => (
-              <div className="service-card" key={service.id}>
-                <h3>{service.title}</h3>
-                <p>{service.description}</p>
+        {/* Heading */}
 
-                {service.menu && (
-                  <ul className="food-menu">
-                    {service.menu.map((food) => (
-                      <li key={food.id}>
-                        <span>{food.item}</span>
-                        <span>₹{food.price}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
+        <div className="services-heading">
 
-                <a
-                  href={`https://wa.me/${phone}?text=Hello, I am interested in ${service.title}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="book-btn"
-                >
-                  Contact Us
-                </a>
-              </div>
-            ))}
+          <span className="services-subtitle">
+            BREZORA STAYS
+          </span>
+
+          <h1>
+            Our <span>Services</span>
+          </h1>
+
+          <p>
+            Everything you need for a comfortable,
+            relaxing, and memorable stay.
+          </p>
+
+          <div className="services-divider">
+            <span></span>
           </div>
 
         </div>
+
+        {/* Services Cards */}
+
+        <div className="services-grid">
+
+          {services.map((service, index) => (
+
+            <article
+              className="service-card"
+              key={service.number}
+              style={{
+                "--card-index": index,
+              }}
+            >
+
+              <div className="service-card-header">
+
+                <span className="service-number">
+                  {service.number}
+                </span>
+
+                <div className="service-icon">
+                  {service.icon}
+                </div>
+
+              </div>
+
+              <div className="service-card-content">
+
+                <h2>
+                  {service.title}
+                </h2>
+
+                <p>
+                  {service.description}
+                </p>
+
+              </div>
+
+              <div className="service-card-footer">
+
+                <span className="service-line"></span>
+
+                <span className="service-arrow">
+                  ↗
+                </span>
+
+              </div>
+
+            </article>
+
+          ))}
+
+        </div>
+
+        {/* Footer */}
+
+        <div className="services-bottom">
+
+          <span>BREZORA</span>
+
+          <p>
+            Comfort · Care · Memorable Stays
+          </p>
+
+        </div>
+
       </div>
     </section>
   );
-};
+}
 
 export default Services;

@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -9,46 +8,56 @@ import {
 
 import "./AdminDashboard.scss";
 
-
 function AdminDashboard() {
   const navigate = useNavigate();
 
   const [rooms, setRooms] = useState([]);
-
+  const [error, setError] = useState("");
 
   // ========================================
   // LOAD ROOMS
   // ========================================
 
   useEffect(() => {
-    const storedRooms = getRooms();
+    try {
+      const storedRooms = getRooms();
 
-    setRooms(storedRooms);
+      setRooms(
+        Array.isArray(storedRooms)
+          ? storedRooms
+          : []
+      );
+    } catch (err) {
+      console.error("Failed to load rooms:", err);
+      setError("Unable to load rooms. Please refresh the page.");
+    }
   }, []);
-
 
   // ========================================
   // TOGGLE ROOM AVAILABILITY
   // ========================================
 
   const toggleAvailability = (roomId) => {
-    const updatedRooms = rooms.map((room) => {
-      if (room.id === roomId) {
-        return {
-          ...room,
-          available: !room.available,
-        };
-      }
+    try {
+      const updatedRooms = rooms.map((room) => {
+        if (room.id === roomId) {
+          return {
+            ...room,
+            available: !room.available,
+          };
+        }
 
-      return room;
-    });
+        return room;
+      });
 
-    setRooms(updatedRooms);
-
-    // Save changes
-    saveRooms(updatedRooms);
+      saveRooms(updatedRooms);
+      setRooms(updatedRooms);
+      setError("");
+    } catch (err) {
+      console.error("Failed to update room:", err);
+      setError("Unable to update room availability. Please try again.");
+    }
   };
-
 
   // ========================================
   // LOGOUT
@@ -56,10 +65,8 @@ function AdminDashboard() {
 
   const logout = () => {
     localStorage.removeItem("brezora_admin");
-
     navigate("/admin");
   };
-
 
   // ========================================
   // ROOM STATISTICS
@@ -69,254 +76,224 @@ function AdminDashboard() {
     (room) => room.available === true
   ).length;
 
-
   const unavailableRooms = rooms.filter(
     (room) => room.available === false
   ).length;
-
 
   // ========================================
   // JSX
   // ========================================
 
   return (
-    <div className="admin-dashboard">
+    <main className="admin-dashboard">
 
-
-      {/* ========================================
-          HEADER
-      ======================================== */}
+      {/* HEADER */}
 
       <header className="admin-dashboard-header">
 
-        <div>
-          <h1>Brezora Admin</h1>
+        <div className="admin-brand">
+          <span className="admin-brand-label">
+            BREZORA STAYS
+          </span>
+
+          <h1>
+            Admin Dashboard
+          </h1>
 
           <p>
-            Room Management Dashboard
+            Manage your rooms and availability.
           </p>
         </div>
 
-
         <button
+          type="button"
           className="admin-logout"
           onClick={logout}
         >
+          <span>↪</span>
           Logout
         </button>
 
       </header>
 
+      {/* ERROR MESSAGE */}
 
-
-      {/* ========================================
-          STATISTICS
-      ======================================== */}
-
-      <section className="admin-statistics">
-
-
-        {/* TOTAL */}
-
-        <div className="admin-stat-card">
-
-          <span>
-            Total Rooms
-          </span>
-
-          <strong>
-            {rooms.length}
-          </strong>
-
+      {error && (
+        <div className="admin-error" role="alert">
+          {error}
         </div>
+      )}
 
+      {/* STATISTICS */}
 
+      <section
+        className="admin-statistics"
+        aria-label="Room statistics"
+      >
 
-        {/* AVAILABLE */}
+        <article className="admin-stat-card total">
+          <div className="stat-icon">🏡</div>
 
-        <div className="admin-stat-card available">
+          <div className="stat-details">
+            <span>Total Rooms</span>
+            <strong>{rooms.length}</strong>
+          </div>
+        </article>
 
-          <span>
-            Available Rooms
-          </span>
+        <article className="admin-stat-card available">
+          <div className="stat-icon">✓</div>
 
-          <strong>
-            {availableRooms}
-          </strong>
+          <div className="stat-details">
+            <span>Available Rooms</span>
+            <strong>{availableRooms}</strong>
+          </div>
+        </article>
 
-        </div>
+        <article className="admin-stat-card unavailable">
+          <div className="stat-icon">✕</div>
 
-
-
-        {/* UNAVAILABLE */}
-
-        <div className="admin-stat-card unavailable">
-
-          <span>
-            Unavailable Rooms
-          </span>
-
-          <strong>
-            {unavailableRooms}
-          </strong>
-
-        </div>
+          <div className="stat-details">
+            <span>Unavailable Rooms</span>
+            <strong>{unavailableRooms}</strong>
+          </div>
+        </article>
 
       </section>
 
-
-
-      {/* ========================================
-          ROOM MANAGEMENT
-      ======================================== */}
+      {/* ROOM MANAGEMENT */}
 
       <section className="admin-room-section">
-
 
         <div className="admin-section-heading">
 
           <div>
+            <span className="section-eyebrow">
+              MANAGEMENT
+            </span>
 
-            <h2>
-              Room Management
-            </h2>
+            <h2>Room Management</h2>
 
             <p>
-              Change room availability
-              for your website.
+              Control room availability for your website.
             </p>
+          </div>
 
+          <div className="room-count">
+            {rooms.length} Rooms
           </div>
 
         </div>
 
-
-
-        {/* ========================================
-            ROOM LIST
-        ======================================== */}
+        {/* ROOM LIST */}
 
         <div className="admin-room-list">
 
           {rooms.length === 0 ? (
 
             <div className="no-admin-rooms">
+              <div className="empty-icon">🏡</div>
 
-              <h3>
-                No rooms found
-              </h3>
+              <h3>No Rooms Found</h3>
 
               <p>
-                No rooms are currently
-                available to manage.
+                No rooms are currently available to manage.
               </p>
-
             </div>
 
           ) : (
 
-            rooms.map((room) => (
+            rooms.map((room, index) => {
 
-              <div
-                className={`admin-room-card ${
-                  room.available === false
-                    ? "admin-room-unavailable"
-                    : ""
-                }`}
-                key={room.id}
-              >
+              const isAvailable = room.available === true;
 
+              const roomLabel =
+                room.roomNumber ?? room.id ?? index + 1;
 
-                {/* ========================================
-                    ROOM INFORMATION
-                ======================================== */}
+              const roomName =
+                room.title || room.name || "Room";
 
-                <div className="admin-room-info">
+              const roomPrice =
+                room.price != null
+                  ? `₹${Number(room.price).toLocaleString("en-IN")}`
+                  : "Price not available";
 
+              return (
+                <article
+                  className={`admin-room-card ${
+                    !isAvailable
+                      ? "admin-room-unavailable"
+                      : ""
+                  }`}
+                  key={room.id ?? index}
+                  style={{
+                    "--room-index": index,
+                  }}
+                >
 
                   {/* ROOM NUMBER */}
 
                   <div className="admin-room-number">
+                    <span>ROOM</span>
+                    <strong>{roomLabel}</strong>
+                  </div>
 
-                    <span>
-                      Room
+                  {/* ROOM INFORMATION */}
+
+                  <div className="admin-room-info">
+
+                    <h3>{roomName}</h3>
+
+                    <p>{roomPrice} <span>/ night</span></p>
+
+                  </div>
+
+                  {/* ROOM ACTION */}
+
+                  <div className="admin-room-action">
+
+                    <span
+                      className={`room-status ${
+                        isAvailable
+                          ? "available-status"
+                          : "unavailable-status"
+                      }`}
+                    >
+                      {isAvailable
+                        ? "Available"
+                        : "Unavailable"}
                     </span>
 
-                    <strong>
-                      {room.id}
-                    </strong>
+                    <button
+                      type="button"
+                      className={`availability-button ${
+                        isAvailable
+                          ? "disable"
+                          : "enable"
+                      }`}
+                      onClick={() =>
+                        toggleAvailability(room.id)
+                      }
+                      aria-pressed={!isAvailable}
+                      aria-label={`${
+                        isAvailable
+                          ? "Mark"
+                          : "Make"
+                      } ${roomName} ${
+                        isAvailable
+                          ? "unavailable"
+                          : "available"
+                      }`}
+                    >
+                      {isAvailable
+                        ? "Mark Unavailable"
+                        : "Make Available"}
+                    </button>
 
                   </div>
 
-
-
-                  {/* ROOM DETAILS */}
-
-                  <div>
-
-                    <h3>
-                      {room.title}
-                    </h3>
-
-                    <p>
-                      {room.price}
-                    </p>
-
-                  </div>
-
-                </div>
-
-
-
-                {/* ========================================
-                    ROOM ACTION
-                ======================================== */}
-
-                <div className="admin-room-action">
-
-
-                  {/* STATUS */}
-
-                  <span
-                    className={
-                      room.available
-                        ? "room-status available-status"
-                        : "room-status unavailable-status"
-                    }
-                  >
-
-                    {room.available
-                      ? "● Available"
-                      : "● Unavailable"}
-
-                  </span>
-
-
-
-                  {/* TOGGLE BUTTON */}
-
-                  <button
-                    className={
-                      room.available
-                        ? "availability-button disable"
-                        : "availability-button enable"
-                    }
-                    onClick={() =>
-                      toggleAvailability(room.id)
-                    }
-                  >
-
-                    {room.available
-                      ? "Mark Unavailable"
-                      : "Make Available"}
-
-                  </button>
-
-                </div>
-
-              </div>
-
-            ))
+                </article>
+              );
+            })
 
           )}
 
@@ -324,10 +301,15 @@ function AdminDashboard() {
 
       </section>
 
-    </div>
+      {/* FOOTER */}
+
+      <footer className="admin-dashboard-footer">
+        <span>BREZORA STAYS</span>
+        <p>Room Management System</p>
+      </footer>
+
+    </main>
   );
 }
 
-
 export default AdminDashboard;
-

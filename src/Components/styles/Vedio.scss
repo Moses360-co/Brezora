@@ -1,0 +1,657 @@
+/* =========================================
+   BREZORA COTTAGE VIDEOS
+   Luxury Glassmorphism Theme
+========================================= */
+
+$primary: #0f766e;
+$primary-light: #14b8a6;
+$accent: #d4af37;
+
+$text: #f8fafc;
+$text-soft: rgba(255, 255, 255, 0.88);
+$text-muted: rgba(255, 255, 255, 0.72);
+
+$glass-border: rgba(255, 255, 255, 0.20);
+
+$ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+
+/* =========================================
+   MAIN SECTION
+========================================= */
+
+.cottage-video {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  min-height: 70vh;
+
+  padding: 75px 25px 85px;
+
+  overflow: hidden;
+
+  box-sizing: border-box;
+
+  color: $text;
+
+  background:
+    linear-gradient(
+      rgba(3, 18, 17, 0.88),
+      rgba(3, 18, 17, 0.88)
+    ),
+    linear-gradient(
+      135deg,
+      #073b36,
+      #0f766e
+    );
+
+  animation: videoSectionReveal 0.9s ease both;
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+}
+
+
+/* =========================================
+   BACKGROUND DECORATION
+========================================= */
+
+.cottage-video::before {
+  content: "";
+
+  position: absolute;
+
+  z-index: -1;
+
+  width: 380px;
+  height: 380px;
+
+  top: -160px;
+  left: -130px;
+
+  border-radius: 50%;
+
+  background: rgba(20, 184, 166, 0.13);
+
+  filter: blur(100px);
+
+  pointer-events: none;
+
+  animation: videoGlow 10s ease-in-out infinite;
+}
+
+.cottage-video::after {
+  content: "";
+
+  position: absolute;
+
+  z-index: -1;
+
+  width: 350px;
+  height: 350px;
+
+  right: -130px;
+  bottom: -140px;
+
+  border-radius: 50%;
+
+  background: rgba(212, 175, 55, 0.09);
+
+  filter: blur(100px);
+
+  pointer-events: none;
+
+  animation: videoGlowReverse 12s ease-in-out infinite;
+}
+
+
+/* =========================================
+   VIDEO HEADING
+========================================= */
+
+.video-heading {
+  position: relative;
+  z-index: 1;
+
+  max-width: 750px;
+
+  margin: 0 auto 50px;
+
+  text-align: center;
+
+  animation: videoHeadingReveal 0.9s $ease-smooth both;
+
+  > span {
+    display: inline-block;
+
+    margin-bottom: 15px;
+
+    color: $accent;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 3px;
+
+    text-transform: uppercase;
+  }
+
+  h3 {
+    margin: 0 0 17px;
+
+    color: $text;
+
+    font-size: clamp(2.1rem, 5vw, 3.4rem);
+
+    font-weight: 750;
+
+    line-height: 1.2;
+
+    letter-spacing: -1.3px;
+
+    span {
+      color: $primary-light;
+    }
+  }
+
+  p {
+    max-width: 550px;
+
+    margin: 0 auto;
+
+    color: $text-muted;
+
+    font-size: 14px;
+
+    line-height: 1.8;
+  }
+}
+
+
+/* =========================================
+   HEADING DIVIDER
+========================================= */
+
+.video-divider {
+  display: flex;
+  justify-content: center;
+
+  margin-top: 23px;
+
+  span {
+    display: block;
+
+    width: 65px;
+    height: 3px;
+
+    border-radius: 20px;
+
+    background: linear-gradient(
+      90deg,
+      $primary-light,
+      $accent
+    );
+
+    box-shadow:
+      0 0 15px rgba(20, 184, 166, 0.30);
+  }
+}
+
+
+/* =========================================
+   VIDEO GRID
+========================================= */
+
+.video-wrapper {
+  position: relative;
+  z-index: 1;
+
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 25px;
+
+  width: 100%;
+  max-width: 1200px;
+
+  margin: 0 auto;
+}
+
+
+/* =========================================
+   VIDEO CARD
+========================================= */
+
+.video-card {
+  position: relative;
+
+  min-width: 0;
+
+  padding: 12px;
+
+  overflow: hidden;
+
+  border: 1px solid $glass-border;
+
+  border-radius: 23px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.14),
+    rgba(255, 255, 255, 0.045)
+  );
+
+  backdrop-filter: blur(25px) saturate(140%);
+  -webkit-backdrop-filter: blur(25px) saturate(140%);
+
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.25),
+    inset 0 1px 1px rgba(255, 255, 255, 0.15);
+
+  animation: videoCardReveal 0.8s $ease-smooth both;
+
+  animation-delay: calc(var(--video-index, 0) * 150ms);
+
+  transition:
+    transform 0.5s $ease-smooth,
+    border-color 0.4s ease,
+    box-shadow 0.5s ease;
+
+  &::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 10%;
+
+    width: 80%;
+    height: 1px;
+
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.8),
+      transparent
+    );
+
+    z-index: 2;
+  }
+
+  &:hover {
+    transform: translateY(-8px);
+
+    border-color: rgba(20, 184, 166, 0.55);
+
+    box-shadow:
+      0 28px 60px rgba(0, 0, 0, 0.32),
+      0 0 30px rgba(20, 184, 166, 0.10);
+  }
+}
+
+
+/* =========================================
+   VIDEO FRAME
+========================================= */
+
+.video-frame {
+  position: relative;
+
+  width: 100%;
+
+  aspect-ratio: 16 / 10;
+
+  overflow: hidden;
+
+  border-radius: 16px;
+
+  background: #071c1a;
+
+  video,
+  iframe {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    border: none;
+
+    border-radius: 16px;
+
+    object-fit: cover;
+  }
+
+  video {
+    background: #071c1a;
+  }
+}
+
+
+/* =========================================
+   VIDEO INFORMATION
+========================================= */
+
+.video-card-info {
+  padding: 17px 9px 10px;
+
+  span {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: $accent;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+  }
+
+  h4 {
+    margin: 0;
+
+    color: $text-soft;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    letter-spacing: 0.2px;
+  }
+}
+
+
+/* =========================================
+   VIDEO FOOTER
+========================================= */
+
+.video-footer {
+  position: relative;
+  z-index: 1;
+
+  margin-top: 55px;
+
+  text-align: center;
+
+  span {
+    color: $accent;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 4px;
+  }
+
+  p {
+    margin: 10px 0 0;
+
+    color: $text-muted;
+
+    font-size: 12px;
+
+    letter-spacing: 0.5px;
+  }
+}
+
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes videoSectionReveal {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes videoHeadingReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes videoCardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes videoGlow {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(25px, 20px);
+  }
+}
+
+@keyframes videoGlowReverse {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(-20px, -20px);
+  }
+}
+
+
+/* =========================================
+   LARGE SCREENS
+========================================= */
+
+@media (min-width: 1400px) {
+  .video-wrapper {
+    max-width: 1300px;
+    gap: 30px;
+  }
+
+  .video-card {
+    padding: 15px;
+  }
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+  .cottage-video {
+    padding: 65px 22px 70px;
+  }
+
+  .video-wrapper {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+
+    max-width: 800px;
+  }
+
+  .video-heading {
+    margin-bottom: 40px;
+  }
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+  .cottage-video {
+    min-height: auto;
+
+    padding: 50px 18px 60px;
+  }
+
+  .video-heading {
+    margin-bottom: 35px;
+
+    h3 {
+      font-size: clamp(2rem, 8vw, 2.7rem);
+    }
+
+    p {
+      font-size: 13px;
+    }
+  }
+
+  .video-wrapper {
+    grid-template-columns: 1fr;
+
+    gap: 22px;
+
+    max-width: 520px;
+  }
+
+  .video-card {
+    padding: 10px;
+
+    border-radius: 20px;
+  }
+
+  .video-frame {
+    aspect-ratio: 16 / 9;
+  }
+
+  .video-card-info {
+    padding: 14px 8px 8px;
+  }
+
+  .video-card-info h4 {
+    font-size: 14px;
+  }
+
+  .video-footer {
+    margin-top: 40px;
+  }
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .cottage-video {
+    padding: 42px 13px 48px;
+  }
+
+  .video-heading {
+    margin-bottom: 30px;
+
+    > span {
+      font-size: 10px;
+      letter-spacing: 2.5px;
+    }
+
+    h3 {
+      font-size: 2rem;
+    }
+
+    p {
+      font-size: 12px;
+      line-height: 1.8;
+    }
+  }
+
+  .video-wrapper {
+    gap: 18px;
+  }
+
+  .video-card {
+    padding: 8px;
+
+    border-radius: 18px;
+  }
+
+  .video-frame {
+    border-radius: 13px;
+
+    video,
+    iframe {
+      border-radius: 13px;
+    }
+  }
+
+  .video-card-info h4 {
+    font-size: 13px;
+  }
+}
+
+
+/* =========================================
+   EXTRA SMALL DEVICES
+========================================= */
+
+@media (max-width: 350px) {
+  .cottage-video {
+    padding: 35px 10px 40px;
+  }
+
+  .video-heading h3 {
+    font-size: 1.8rem;
+  }
+
+  .video-card-info {
+    padding: 12px 6px 7px;
+  }
+
+  .video-card-info h4 {
+    font-size: 12px;
+  }
+}
+
+
+/* =========================================
+   TOUCH DEVICES
+========================================= */
+
+@media (hover: none) {
+  .video-card:hover {
+    transform: none;
+  }
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .cottage-video,
+  .cottage-video::before,
+  .cottage-video::after,
+  .video-heading,
+  .video-card {
+    animation: none !important;
+  }
+
+  .video-card {
+    transition: none !important;
+  }
+}

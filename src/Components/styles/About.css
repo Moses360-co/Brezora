@@ -1,0 +1,544 @@
+/* =========================================
+   BREZORA ABOUT PAGE
+   Luxury Glassmorphism UI
+========================================= */
+/* =========================================
+   MAIN SECTION
+========================================= */
+.about {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  isolation: isolate;
+  padding: 120px 20px 60px;
+  box-sizing: border-box;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: #ffffff;
+  overflow: hidden;
+  animation: aboutFade 1s ease both;
+}
+.about::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(135deg, rgba(3, 18, 17, 0.82), rgba(4, 20, 19, 0.76));
+}
+.about::after {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  top: -150px;
+  left: -150px;
+  border-radius: 50%;
+  background: rgba(20, 184, 166, 0.17);
+  filter: blur(110px);
+  pointer-events: none;
+  z-index: -1;
+  animation: glowFloat 10s ease-in-out infinite;
+}
+
+/* =========================================
+   OVERLAY
+========================================= */
+.about-overlay {
+  width: 100%;
+  min-height: 100%;
+  position: relative;
+  padding: 20px 10px;
+  box-sizing: border-box;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+/* =========================================
+   CONTAINER
+========================================= */
+.about-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 45px;
+  position: relative;
+  z-index: 2;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+.about-header {
+  max-width: 780px;
+  margin: 0 auto;
+  text-align: center;
+  animation: headerReveal 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.about-header .about-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  margin-bottom: 22px;
+  border-radius: 50px;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.about-header .about-badge:hover {
+  transform: translateY(-4px);
+  background: rgba(20, 184, 166, 0.16);
+  border-color: rgba(20, 184, 166, 0.45);
+}
+.about-header h2 {
+  margin: 0 0 20px;
+  color: #ffffff;
+  font-size: clamp(2.3rem, 5vw, 3.7rem);
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+  text-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+.about-header h2 span {
+  display: block;
+  margin-top: 8px;
+  color: #b8dcd5;
+  font-weight: 600;
+}
+.about-header p {
+  max-width: 680px;
+  margin: 0 auto;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 15px;
+  line-height: 1.9;
+  letter-spacing: 0.2px;
+}
+
+/* =========================================
+   CONTENT GRID
+========================================= */
+.about-content {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+  align-items: stretch;
+}
+
+/* =========================================
+   GLASS CARDS
+========================================= */
+.glass-card {
+  position: relative;
+  min-width: 0;
+  padding: 38px;
+  border-radius: 28px;
+  overflow: hidden;
+  box-sizing: border-box;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.045));
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(25px) saturate(150%);
+  -webkit-backdrop-filter: blur(25px) saturate(150%);
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), background 0.45s ease, border-color 0.45s ease, box-shadow 0.55s ease;
+}
+.glass-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+}
+.glass-card:hover {
+  transform: translateY(-8px);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.07));
+  border-color: rgba(255, 255, 255, 0.38);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.3), 0 0 35px rgba(20, 184, 166, 0.09), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+}
+
+/* =========================================
+   ABOUT CARD
+========================================= */
+.about-text {
+  animation: cardLeft 1s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.about-text h3 {
+  margin: 0 0 20px;
+  color: #ffffff;
+  font-size: 23px;
+  font-weight: 700;
+}
+.about-text p {
+  margin: 0 0 16px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 14px;
+  line-height: 1.9;
+}
+.about-text p:last-of-type {
+  margin-bottom: 0;
+}
+
+/* =========================================
+   FEATURES CARD
+========================================= */
+.about-features {
+  animation: cardRight 1s 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.about-features h3 {
+  margin: 0 0 25px;
+  color: #ffffff;
+  font-size: 23px;
+  font-weight: 700;
+}
+.about-features ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* =========================================
+   CARD ICON
+========================================= */
+.card-icon {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 25px;
+  border-radius: 19px;
+  background: linear-gradient(135deg, rgba(20, 184, 166, 0.2), rgba(255, 255, 255, 0.07));
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 27px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.glass-card:hover .card-icon {
+  transform: translateY(-5px) rotate(-5deg) scale(1.08);
+  box-shadow: 0 15px 30px rgba(20, 184, 166, 0.18);
+}
+
+/* =========================================
+   CARD DECORATION
+========================================= */
+.about-card-line {
+  width: 65px;
+  height: 3px;
+  margin-top: 25px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #14b8a6, #d4af37);
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about-text:hover .about-card-line {
+  width: 120px;
+}
+
+/* =========================================
+   FEATURE ITEMS
+========================================= */
+.about-features li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.about-features li:hover {
+  transform: translateX(7px);
+  background: rgba(20, 184, 166, 0.13);
+  border-color: rgba(20, 184, 166, 0.3);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+.about-features li p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   CHECK ICON
+========================================= */
+.check-icon {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0f766e, #14b8a6);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about-features li:hover .check-icon {
+  transform: scale(1.12) rotate(8deg);
+}
+
+/* =========================================
+   BOTTOM LABEL
+========================================= */
+.about-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  animation: headerReveal 1.2s 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.about-bottom span {
+  width: 55px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d4af37);
+}
+.about-bottom span:last-child {
+  background: linear-gradient(90deg, #d4af37, transparent);
+}
+.about-bottom p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+@keyframes aboutFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes headerReveal {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes cardLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-45px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes cardRight {
+  from {
+    opacity: 0;
+    transform: translateX(45px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes glowFloat {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(35px, 25px);
+  }
+}
+/* =========================================
+   LARGE DESKTOP
+========================================= */
+@media (min-width: 1440px) {
+  .about-container {
+    max-width: 1300px;
+  }
+  .glass-card {
+    padding: 45px;
+  }
+}
+/* =========================================
+   TABLET
+========================================= */
+@media (max-width: 1024px) {
+  .about {
+    padding: 100px 25px 55px;
+    background-attachment: scroll;
+  }
+  .about-container {
+    gap: 38px;
+  }
+  .about-content {
+    gap: 20px;
+  }
+  .glass-card {
+    padding: 28px;
+  }
+}
+/* =========================================
+   MOBILE
+========================================= */
+@media (max-width: 768px) {
+  .about {
+    min-height: auto;
+    padding: 90px 15px 40px;
+  }
+  .about-overlay {
+    min-height: auto;
+    padding: 10px 5px;
+  }
+  .about-container {
+    gap: 32px;
+  }
+  .about-header h2 {
+    font-size: clamp(2rem, 7vw, 2.8rem);
+    letter-spacing: -1px;
+  }
+  .about-header p {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  .about-content {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .glass-card {
+    padding: 28px;
+    border-radius: 24px;
+  }
+  .about-text h3,
+  .about-features h3 {
+    font-size: 21px;
+  }
+  .about-bottom {
+    gap: 10px;
+  }
+  .about-bottom span {
+    width: 30px;
+  }
+  .about-bottom p {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+}
+/* =========================================
+   SMALL MOBILE
+========================================= */
+@media (max-width: 480px) {
+  .about {
+    padding: 80px 12px 35px;
+  }
+  .about-container {
+    gap: 28px;
+  }
+  .about-header .about-badge {
+    font-size: 9px;
+    padding: 8px 15px;
+  }
+  .about-header h2 {
+    font-size: 1.95rem;
+    line-height: 1.25;
+  }
+  .about-header p {
+    font-size: 12.5px;
+  }
+  .glass-card {
+    padding: 23px 19px;
+    border-radius: 21px;
+  }
+  .card-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 22px;
+    margin-bottom: 20px;
+  }
+  .about-text h3,
+  .about-features h3 {
+    font-size: 19px;
+  }
+  .about-text p {
+    font-size: 12.5px;
+    line-height: 1.8;
+  }
+  .about-features li {
+    padding: 12px;
+    gap: 10px;
+  }
+  .about-features li p {
+    font-size: 12px;
+  }
+  .check-icon {
+    width: 27px;
+    height: 27px;
+  }
+}
+/* =========================================
+   EXTRA SMALL DEVICES
+========================================= */
+@media (max-width: 350px) {
+  .about {
+    padding: 75px 9px 30px;
+  }
+  .about-header h2 {
+    font-size: 1.7rem;
+  }
+  .glass-card {
+    padding: 19px 15px;
+  }
+  .about-features li {
+    padding: 10px;
+  }
+  .about-features li p {
+    font-size: 11px;
+  }
+  .about-bottom p {
+    font-size: 8px;
+  }
+}
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+@media (prefers-reduced-motion: reduce) {
+  .about,
+  .about::after,
+  .about-header,
+  .glass-card,
+  .about-bottom {
+    animation: none !important;
+  }
+  .glass-card,
+  .card-icon,
+  .about-features li,
+  .about-badge {
+    transition: none !important;
+  }
+}/*# sourceMappingURL=About.css.map */

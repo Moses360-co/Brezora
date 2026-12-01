@@ -1,169 +1,161 @@
-/* =========================================================
+/* =====================================================
    BREZORA ADMIN LOGIN
-   SAME STYLE AS BREZORA HOME
-   LIGHT LUXURY GLASSMORPHISM
-========================================================= */
+   Premium Luxury Glassmorphism
+   Responsive | Interactive | Animated
+===================================================== */
 
 $primary: #0f766e;
 $primary-light: #14b8a6;
+$primary-dark: #115e59;
 
 $accent: #d4af37;
+$accent-light: #f5df91;
 
-$text: #ffffff;
-$text-muted: rgba(255, 255, 255, 0.78);
+$text-dark: #173f3b;
+$text-muted: #718783;
 
-$glass: rgba(255, 255, 255, 0.14);
-$glass-light: rgba(255, 255, 255, 0.20);
-$glass-border: rgba(255, 255, 255, 0.28);
+$white: #ffffff;
+$danger: #dc5353;
 
-$danger: #ef4444;
+$glass: rgba(255, 255, 255, 0.78);
+$glass-border: rgba(255, 255, 255, 0.85);
 
-/* =========================================================
-   MAIN PAGE
-========================================================= */
+$transition: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+
+/* =====================================================
+   GLOBAL
+===================================================== */
+
+.admin-login-page,
+.admin-login-page * {
+  box-sizing: border-box;
+}
 
 .admin-login-page {
   min-height: 100vh;
   min-height: 100svh;
 
-  padding: 40px 20px;
+  width: 100%;
 
-  position: relative;
+  padding: 45px 20px 75px;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
+  position: relative;
+  isolation: isolate;
+
   overflow: hidden;
 
-  color: $text;
+  font-family: inherit;
 
-  /*
-    Keep the background bright and visible.
-    Do NOT make the overlay too dark.
-  */
+  color: $text-dark;
 
-  background-image:
-    linear-gradient(
-      rgba(30, 25, 25, 0.30),
-      rgba(20, 30, 30, 0.48)
+  background:
+    radial-gradient(
+      circle at 10% 15%,
+      rgba(20, 184, 166, 0.15),
+      transparent 32%
     ),
-    url("../assets/bg.jpg");
+    radial-gradient(
+      circle at 90% 85%,
+      rgba(212, 175, 55, 0.16),
+      transparent 30%
+    ),
+    linear-gradient(
+      135deg,
+      #f5fbf9,
+      #eaf5f2 50%,
+      #fffaf0
+    );
 
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-
-  animation: fadeIn 0.8s ease both;
-
-  /* =======================================================
-     SOFT TEAL LIGHT
-  ======================================================= */
-
-  &::before {
-    content: "";
-
-    position: absolute;
-
-    width: 420px;
-    height: 420px;
-
-    top: -170px;
-    left: -150px;
-
-    border-radius: 50%;
-
-    background: rgba(20, 184, 166, 0.12);
-
-    filter: blur(90px);
-
-    pointer-events: none;
-
-    z-index: 0;
-  }
-
-  /* =======================================================
-     SOFT WARM LIGHT
-  ======================================================= */
-
-  &::after {
-    content: "";
-
-    position: absolute;
-
-    width: 400px;
-    height: 400px;
-
-    right: -160px;
-    bottom: -150px;
-
-    border-radius: 50%;
-
-    background: rgba(255, 180, 120, 0.13);
-
-    filter: blur(100px);
-
-    pointer-events: none;
-
-    z-index: 0;
-  }
+  animation: pageReveal 0.8s ease both;
 }
 
-/* =========================================================
+/* =====================================================
+   BACKGROUND DECORATIONS
+===================================================== */
+
+.admin-login-decoration {
+  position: absolute;
+
+  border-radius: 50%;
+
+  pointer-events: none;
+
+  z-index: -1;
+
+  filter: blur(2px);
+
+  animation: floating 8s ease-in-out infinite;
+}
+
+.decoration-one {
+  width: 280px;
+  height: 280px;
+
+  top: -100px;
+  left: -90px;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(20, 184, 166, 0.22),
+      transparent 70%
+    );
+}
+
+.decoration-two {
+  width: 350px;
+  height: 350px;
+
+  right: -120px;
+  bottom: -130px;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(212, 175, 55, 0.20),
+      transparent 70%
+    );
+
+  animation-delay: -3s;
+}
+
+/* =====================================================
    LOGIN CARD
-========================================================= */
+===================================================== */
 
 .admin-login-card {
   width: 100%;
-  max-width: 430px;
+  max-width: 445px;
 
   position: relative;
   z-index: 2;
 
-  padding: 38px 34px;
-
-  box-sizing: border-box;
+  padding: 42px 38px;
 
   border-radius: 30px;
 
-  /*
-    HOME STYLE GLASS
-  */
+  background: $glass;
 
-  background:
-    linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.24),
-      rgba(255, 255, 255, 0.09)
-    );
+  border: 1px solid $glass-border;
 
-  border: 1px solid rgba(255, 255, 255, 0.32);
-
-  backdrop-filter:
-    blur(24px)
-    saturate(135%);
-
-  -webkit-backdrop-filter:
-    blur(24px)
-    saturate(135%);
+  backdrop-filter: blur(25px) saturate(150%);
+  -webkit-backdrop-filter: blur(25px) saturate(150%);
 
   box-shadow:
-    0 25px 60px rgba(0, 0, 0, 0.28),
-    0 0 35px rgba(255, 255, 255, 0.05),
-    inset 0 1px 1px rgba(255, 255, 255, 0.30);
+    0 25px 70px rgba(15, 75, 68, 0.12),
+    0 5px 20px rgba(15, 75, 68, 0.05),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95);
 
-  animation: fadeUp 0.8s ease both;
+  animation: cardReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 
   transition:
-    transform 0.35s ease,
-    background 0.35s ease,
-    border-color 0.35s ease,
-    box-shadow 0.35s ease;
-
-  /* =======================================================
-     TOP GLASS REFLECTION
-  ======================================================= */
+    transform $transition,
+    box-shadow $transition,
+    border-color $transition;
 
   &::before {
     content: "";
@@ -171,109 +163,134 @@ $danger: #ef4444;
     position: absolute;
 
     top: 0;
-    left: 0;
+    left: 12%;
 
-    width: 100%;
-    height: 1px;
+    width: 76%;
+    height: 2px;
+
+    border-radius: 50%;
 
     background:
       linear-gradient(
         90deg,
         transparent,
-        rgba(255, 255, 255, 0.90),
+        $accent,
+        $primary-light,
         transparent
       );
 
     opacity: 0.8;
-
-    z-index: 3;
   }
 
   &:hover {
-    transform: translateY(-4px);
+    transform: translateY(-5px);
+
+    box-shadow:
+      0 32px 80px rgba(15, 75, 68, 0.16),
+      0 8px 25px rgba(15, 75, 68, 0.06),
+      inset 0 1px 1px rgba(255, 255, 255, 1);
+  }
+}
+
+/* =====================================================
+   LOGO
+===================================================== */
+
+.admin-login-logo {
+  display: flex;
+
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+
+  margin-bottom: 32px;
+
+  .admin-logo-icon {
+    width: 58px;
+    height: 58px;
+
+    display: grid;
+    place-items: center;
+
+    margin-bottom: 12px;
+
+    border-radius: 19px;
 
     background:
       linear-gradient(
         135deg,
-        rgba(255, 255, 255, 0.28),
-        rgba(255, 255, 255, 0.11)
+        $primary,
+        $primary-light
       );
 
-    border-color:
-      rgba(255, 255, 255, 0.40);
+    color: $white;
+
+    font-size: 30px;
+    font-weight: 800;
 
     box-shadow:
-      0 30px 70px rgba(0, 0, 0, 0.32),
-      0 0 35px rgba(20, 184, 166, 0.08),
-      inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      0 10px 25px rgba(15, 118, 110, 0.22),
+      inset 0 1px 1px rgba(255, 255, 255, 0.4);
+
+    animation: logoFloat 3s ease-in-out infinite;
   }
-}
-
-/* =========================================================
-   LOGO
-========================================================= */
-
-.admin-login-logo {
-  text-align: center;
-
-  margin-bottom: 28px;
 
   h1 {
     margin: 0;
 
-    color: #ffffff;
+    color: $primary-dark;
 
-    font-size: 36px;
+    font-size: 35px;
+    font-weight: 850;
 
-    line-height: 1.15;
-
-    font-weight: 800;
-
-    letter-spacing: -1px;
-
-    text-shadow:
-      0 5px 20px rgba(0, 0, 0, 0.30);
+    letter-spacing: -1.5px;
   }
 
   p {
     margin: 7px 0 0;
 
-    color: rgba(255, 255, 255, 0.82);
+    color: $text-muted;
 
-    font-size: 12px;
+    font-size: 10px;
+    font-weight: 700;
 
-    font-weight: 600;
-
-    letter-spacing: 1.5px;
-
+    letter-spacing: 2px;
     text-transform: uppercase;
   }
 }
 
-/* =========================================================
-   LOGIN TITLE
-========================================================= */
+/* =====================================================
+   TITLE
+===================================================== */
 
 .admin-login-title {
   text-align: center;
 
-  margin-bottom: 28px;
+  margin-bottom: 30px;
+
+  .admin-welcome-label {
+    display: inline-block;
+
+    margin-bottom: 10px;
+
+    color: $primary;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+  }
 
   h2 {
-    margin: 0 0 8px;
+    margin: 0 0 9px;
 
-    color: #ffffff;
+    color: $text-dark;
 
-    font-size: 23px;
+    font-size: 25px;
+    font-weight: 800;
 
-    line-height: 1.3;
-
-    font-weight: 750;
-
-    letter-spacing: -0.3px;
-
-    text-shadow:
-      0 3px 15px rgba(0, 0, 0, 0.20);
+    letter-spacing: -0.5px;
   }
 
   p {
@@ -282,215 +299,336 @@ $danger: #ef4444;
     color: $text-muted;
 
     font-size: 13px;
-
     line-height: 1.7;
   }
 }
 
-/* =========================================================
+/* =====================================================
    FORM
-========================================================= */
+===================================================== */
 
 .admin-login-card form {
   width: 100%;
 }
 
-/* =========================================================
+/* =====================================================
    INPUT GROUP
-========================================================= */
+===================================================== */
 
 .admin-input {
-  margin-bottom: 20px;
+  margin-bottom: 21px;
 
   label {
     display: block;
 
-    margin-bottom: 8px;
+    margin-bottom: 9px;
 
-    color: rgba(255, 255, 255, 0.92);
+    color: $text-dark;
 
     font-size: 13px;
+    font-weight: 700;
+  }
+}
 
-    font-weight: 600;
+.admin-input-wrapper {
+  width: 100%;
+
+  min-height: 52px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+
+  padding: 0 14px;
+
+  border: 1px solid rgba(15, 118, 110, 0.15);
+
+  border-radius: 15px;
+
+  background: rgba(255, 255, 255, 0.78);
+
+  box-shadow:
+    inset 0 1px 3px rgba(15, 75, 68, 0.025);
+
+  transition:
+    border-color $transition,
+    box-shadow $transition,
+    background $transition,
+    transform $transition;
+
+  .admin-input-icon {
+    flex-shrink: 0;
+
+    color: $primary;
+
+    font-size: 17px;
   }
 
   input {
     width: 100%;
+    min-width: 0;
 
-    box-sizing: border-box;
+    height: 50px;
 
-    padding: 14px 15px;
+    padding: 0;
 
-    border-radius: 16px;
-
-    border:
-      1px solid rgba(255, 255, 255, 0.28);
-
+    border: none;
     outline: none;
 
-    background:
-      rgba(255, 255, 255, 0.13);
+    background: transparent;
 
-    backdrop-filter: blur(15px);
-
-    -webkit-backdrop-filter: blur(15px);
-
-    color: #ffffff;
+    color: $text-dark;
 
     font-family: inherit;
-
     font-size: 14px;
 
-    box-shadow:
-      inset 0 1px 1px rgba(255, 255, 255, 0.15),
-      0 5px 18px rgba(0, 0, 0, 0.08);
-
-    transition:
-      border-color 0.3s ease,
-      background 0.3s ease,
-      box-shadow 0.3s ease,
-      transform 0.3s ease;
-
     &::placeholder {
-      color:
-        rgba(255, 255, 255, 0.58);
+      color: #9aadaa;
     }
 
-    &:hover {
-      border-color:
-        rgba(255, 255, 255, 0.42);
-
-      background:
-        rgba(255, 255, 255, 0.17);
+    &:-webkit-autofill {
+      -webkit-text-fill-color: $text-dark;
+      transition: background-color 9999s ease-in-out 0s;
     }
+  }
 
-    &:focus {
-      border-color:
-        rgba(20, 184, 166, 0.80);
+  &:hover {
+    border-color: rgba(15, 118, 110, 0.35);
+  }
 
-      background:
-        rgba(255, 255, 255, 0.19);
+  &:focus-within {
+    border-color: $primary-light;
 
-      box-shadow:
-        0 0 0 3px rgba(20, 184, 166, 0.13),
-        0 8px 25px rgba(0, 0, 0, 0.12),
-        inset 0 1px 1px rgba(255, 255, 255, 0.20);
+    background: $white;
 
-      transform: translateY(-1px);
-    }
+    box-shadow:
+      0 0 0 4px rgba(20, 184, 166, 0.10),
+      0 8px 20px rgba(15, 118, 110, 0.06);
+
+    transform: translateY(-1px);
   }
 }
 
-/* =========================================================
+/* =====================================================
+   PASSWORD TOGGLE
+===================================================== */
+
+.password-toggle {
+  flex-shrink: 0;
+
+  padding: 6px 2px;
+
+  border: none;
+
+  background: transparent;
+
+  color: $primary;
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition: color $transition;
+
+  &:hover {
+    color: $accent;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary-light;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* =====================================================
    ERROR MESSAGE
-========================================================= */
+===================================================== */
 
 .admin-login-error {
-  margin: 5px 0 18px;
+  display: flex;
+  align-items: center;
 
-  padding: 11px 13px;
+  gap: 10px;
 
-  border-radius: 14px;
+  margin: 2px 0 17px;
 
-  border:
-    1px solid rgba(239, 68, 68, 0.35);
+  padding: 12px 14px;
 
-  background:
-    rgba(239, 68, 68, 0.13);
+  border: 1px solid rgba(220, 83, 83, 0.18);
 
-  color:
-    #ffe0e0;
+  border-radius: 13px;
 
-  font-size: 13px;
+  background: rgba(220, 83, 83, 0.08);
+
+  color: $danger;
+
+  font-size: 12px;
+  font-weight: 600;
 
   line-height: 1.5;
 
-  text-align: center;
+  animation: errorShake 0.4s ease;
 
-  backdrop-filter: blur(15px);
+  span {
+    width: 19px;
+    height: 19px;
 
-  -webkit-backdrop-filter: blur(15px);
+    flex-shrink: 0;
 
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.10);
+    display: grid;
+    place-items: center;
 
-  animation:
-    errorShake 0.35s ease;
+    border-radius: 50%;
+
+    background: $danger;
+
+    color: $white;
+
+    font-size: 12px;
+    font-weight: 800;
+  }
 }
 
-/* =========================================================
+/* =====================================================
    LOGIN BUTTON
-========================================================= */
+===================================================== */
 
 .admin-login-button {
   width: 100%;
 
-  margin-top: 5px;
+  min-height: 53px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  margin-top: 8px;
 
   padding: 14px 18px;
 
-  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
 
-  border:
-    1px solid rgba(255, 255, 255, 0.30);
-
-  outline: none;
-
-  cursor: pointer;
+  border-radius: 15px;
 
   background:
     linear-gradient(
-      135deg,
-      #0f766e,
-      #14b8a6
+      120deg,
+      $primary-dark,
+      $primary,
+      $primary-light
     );
 
-  color: #ffffff;
+  background-size: 180% 180%;
+
+  color: $white;
 
   font-family: inherit;
-
   font-size: 14px;
+  font-weight: 800;
 
-  font-weight: 750;
+  letter-spacing: 0.3px;
 
-  letter-spacing: 0.2px;
+  cursor: pointer;
 
   box-shadow:
-    0 12px 28px rgba(15, 118, 110, 0.28),
-    inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    0 12px 25px rgba(15, 118, 110, 0.22),
+    inset 0 1px 1px rgba(255, 255, 255, 0.25);
 
   transition:
-    transform 0.3s ease,
-    filter 0.3s ease,
-    box-shadow 0.3s ease;
+    transform $transition,
+    box-shadow $transition,
+    background-position 0.5s ease,
+    opacity $transition;
 
-  &:hover {
-    transform: translateY(-3px);
+  .login-arrow {
+    font-size: 19px;
 
-    filter: brightness(1.06);
-
-    box-shadow:
-      0 16px 34px rgba(15, 118, 110, 0.35),
-      0 0 20px rgba(20, 184, 166, 0.12),
-      inset 0 1px 1px rgba(255, 255, 255, 0.40);
+    transition: transform $transition;
   }
 
-  &:active {
-    transform: scale(0.97);
+  &:hover:not(:disabled) {
+    transform: translateY(-3px);
+
+    background-position: 100% 50%;
+
+    box-shadow:
+      0 17px 32px rgba(15, 118, 110, 0.28),
+      0 0 18px rgba(20, 184, 166, 0.12);
+
+    .login-arrow {
+      transform: translateX(5px);
+    }
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
   }
 
   &:focus-visible {
-    box-shadow:
-      0 0 0 3px rgba(20, 184, 166, 0.22),
-      0 12px 28px rgba(15, 118, 110, 0.30);
+    outline: 3px solid rgba(20, 184, 166, 0.35);
+    outline-offset: 4px;
+  }
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: wait;
   }
 }
 
-/* =========================================================
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.admin-login-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  margin-top: 27px;
+
+  color: $text-muted;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  .security-icon {
+    color: $accent;
+
+    font-size: 11px;
+  }
+}
+
+.admin-copyright {
+  position: absolute;
+
+  bottom: 22px;
+  left: 15px;
+  right: 15px;
+
+  margin: 0;
+
+  color: $text-muted;
+
+  font-size: 11px;
+
+  text-align: center;
+
+  z-index: 2;
+}
+
+/* =====================================================
    ANIMATIONS
-========================================================= */
+===================================================== */
 
-@keyframes fadeIn {
+@keyframes pageReveal {
   from {
     opacity: 0;
   }
@@ -500,93 +638,78 @@ $danger: #ef4444;
   }
 }
 
-@keyframes fadeUp {
+@keyframes cardReveal {
   from {
     opacity: 0;
-
-    transform:
-      translateY(35px);
+    transform: translateY(35px) scale(0.97);
   }
 
   to {
     opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
 
-    transform:
-      translateY(0);
+@keyframes floating {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(18px, -20px);
+  }
+}
+
+@keyframes logoFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
   }
 }
 
 @keyframes errorShake {
-  0% {
-    transform:
-      translateX(0);
+  0%,
+  100% {
+    transform: translateX(0);
   }
 
   25% {
-    transform:
-      translateX(-4px);
+    transform: translateX(-5px);
   }
 
   50% {
-    transform:
-      translateX(4px);
+    transform: translateX(5px);
   }
 
   75% {
-    transform:
-      translateX(-3px);
-  }
-
-  100% {
-    transform:
-      translateX(0);
+    transform: translateX(-3px);
   }
 }
 
-/* =========================================================
+/* =====================================================
    TABLET
-========================================================= */
+===================================================== */
 
-@media (max-width: 1024px) {
+@media (max-width: 768px) {
   .admin-login-page {
-    padding: 35px 18px;
-
-    background-attachment:
-      scroll;
+    padding: 35px 18px 75px;
   }
 
   .admin-login-card {
     max-width: 420px;
-  }
-}
 
-/* =========================================================
-   MOBILE
-========================================================= */
-
-@media (max-width: 768px) {
-  .admin-login-page {
-    min-height: 100svh;
-
-    padding: 25px 15px;
-
-    background-position:
-      center;
-
-    background-attachment:
-      scroll;
-  }
-
-  .admin-login-card {
-    max-width: 100%;
-
-    padding: 32px 25px;
+    padding: 36px 30px;
 
     border-radius: 27px;
   }
 
   .admin-login-logo {
-    margin-bottom: 24px;
+    margin-bottom: 27px;
 
     h1 {
       font-size: 32px;
@@ -594,60 +717,54 @@ $danger: #ef4444;
   }
 
   .admin-login-title {
-    margin-bottom: 25px;
-
     h2 {
-      font-size: 21px;
+      font-size: 23px;
     }
-  }
-
-  .admin-input {
-    margin-bottom: 18px;
-
-    input {
-      padding: 13px 14px;
-    }
-  }
-
-  .admin-login-button {
-    padding: 13px 16px;
   }
 }
 
-/* =========================================================
-   SMALL MOBILE
-========================================================= */
+/* =====================================================
+   MOBILE
+===================================================== */
 
 @media (max-width: 480px) {
   .admin-login-page {
-    padding: 20px 10px;
+    padding: 25px 15px 65px;
   }
 
   .admin-login-card {
-    padding: 28px 20px;
+    max-width: 100%;
+
+    padding: 31px 23px;
 
     border-radius: 24px;
   }
 
   .admin-login-logo {
-    margin-bottom: 22px;
+    margin-bottom: 25px;
+
+    .admin-logo-icon {
+      width: 52px;
+      height: 52px;
+
+      font-size: 27px;
+    }
 
     h1 {
-      font-size: 29px;
+      font-size: 30px;
     }
 
     p {
-      font-size: 10px;
-
-      letter-spacing: 1.1px;
+      font-size: 9px;
+      letter-spacing: 1.6px;
     }
   }
 
   .admin-login-title {
-    margin-bottom: 23px;
+    margin-bottom: 25px;
 
     h2 {
-      font-size: 20px;
+      font-size: 22px;
     }
 
     p {
@@ -656,113 +773,102 @@ $danger: #ef4444;
   }
 
   .admin-input {
-    label {
-      font-size: 12px;
-    }
-
-    input {
-      padding: 12px 13px;
-
-      font-size: 13px;
-
-      border-radius: 14px;
-    }
+    margin-bottom: 18px;
   }
 
-  .admin-login-error {
-    padding: 10px;
+  .admin-input-wrapper {
+    min-height: 49px;
 
-    font-size: 12px;
+    padding: 0 12px;
 
-    border-radius: 12px;
+    input {
+      height: 47px;
+      font-size: 13px;
+    }
   }
 
   .admin-login-button {
-    padding: 12px;
+    min-height: 50px;
+  }
 
-    border-radius: 14px;
-
-    font-size: 13px;
+  .admin-login-footer {
+    margin-top: 23px;
   }
 }
 
-/* =========================================================
-   EXTRA SMALL
-========================================================= */
+/* =====================================================
+   EXTRA SMALL MOBILE
+===================================================== */
 
 @media (max-width: 350px) {
   .admin-login-page {
-    padding: 15px 8px;
+    padding: 18px 10px 60px;
   }
 
   .admin-login-card {
-    padding: 24px 15px;
+    padding: 27px 17px;
 
-    border-radius: 22px;
+    border-radius: 21px;
   }
 
   .admin-login-logo {
     h1 {
-      font-size: 26px;
+      font-size: 27px;
     }
   }
 
   .admin-login-title {
     h2 {
-      font-size: 18px;
-    }
-
-    p {
-      font-size: 11px;
+      font-size: 20px;
     }
   }
 
-  .admin-input {
+  .admin-input-wrapper {
+    gap: 8px;
+    padding: 0 10px;
+
     input {
-      padding: 11px 12px;
+      font-size: 12px;
     }
   }
 
-  .admin-login-button {
-    padding: 11px;
+  .password-toggle {
+    font-size: 10px;
   }
 }
 
-/* =========================================================
+/* =====================================================
    TOUCH DEVICES
-========================================================= */
+===================================================== */
 
 @media (hover: none) {
   .admin-login-card:hover {
     transform: none;
   }
 
-  .admin-login-button:hover {
+  .admin-login-button:hover:not(:disabled) {
     transform: none;
-    filter: none;
   }
 }
 
-/* =========================================================
-   REDUCE MOTION
-========================================================= */
+/* =====================================================
+   REDUCED MOTION ACCESSIBILITY
+===================================================== */
 
 @media (prefers-reduced-motion: reduce) {
   .admin-login-page,
   .admin-login-card,
+  .admin-logo-icon,
+  .admin-login-decoration,
   .admin-login-error {
-    animation: none;
+    animation: none !important;
   }
 
   .admin-login-card,
   .admin-login-button,
-  .admin-input input {
-    transition: none;
-  }
-
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
+  .admin-input-wrapper,
+  .admin-input-wrapper input,
+  .password-toggle {
+    transition: none !important;
   }
 }

@@ -15,6 +15,7 @@ import Footer from "./Components/Footer";
 import AdminLogin from "./Admin/AdminLogin";
 import AdminDashboard from "./Admin/AdminDashboard";
 import ProtectedRoute from "./ProtectedRoute/ProtectedRoute";
+import GoogleReviews from "./Components/GoogleReviews";
 
 function App() {
   return (
@@ -74,6 +75,7 @@ function App() {
       {/* ==============================
           FOOTER
       ============================== */}
+    
 
       <Footer />
     </BrowserRouter>

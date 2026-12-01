@@ -1,21 +1,30 @@
 
 import React from "react";
-import "./About.scss";
-
+import "./styles/About.scss";
 import bgImage from "../assets/bg.jpg";
 
 const About = () => {
+  const features = [
+    "Handpicked comfortable cottages",
+    "Simple and secure booking",
+    "Peaceful nature stay experience",
+    "Friendly customer support",
+  ];
+
   return (
     <section
       className="about"
-      style={{ backgroundImage: `url(${bgImage})` }}
+      style={{ backgroundImage: `url("${bgImage}")` }}
     >
       <div className="about-overlay">
+
         <div className="about-container">
 
           {/* HEADER */}
-          <div className="about-header">
-            <span className="about-badge">ABOUT BREZORA</span>
+          <header className="about-header">
+            <span className="about-badge">
+              ABOUT BREZORA
+            </span>
 
             <h2>
               Your Peaceful Stay,
@@ -23,17 +32,18 @@ const About = () => {
             </h2>
 
             <p>
-              Brezora is a cottage booking platform offering simple,
-              seamless, and comfortable stay experiences for peaceful
-              vacations.
+              Brezora is a cottage booking platform offering
+              simple, seamless, and comfortable stay experiences
+              for peaceful vacations.
             </p>
-          </div>
+          </header>
 
           {/* CONTENT */}
           <div className="about-content">
 
             {/* ABOUT CARD */}
-            <div className="about-text glass-card">
+            <article className="about-text glass-card">
+
               <div className="card-icon" aria-hidden="true">
                 🏡
               </div>
@@ -41,18 +51,24 @@ const About = () => {
               <h3>Comfort Meets Nature</h3>
 
               <p>
-                We connect travelers with carefully selected cottages
-                designed for comfort, relaxation, and memorable stays.
+                We connect travelers with carefully selected
+                cottages designed for comfort, relaxation,
+                and memorable stays.
               </p>
 
               <p>
-                Our mission is to make booking easy while ensuring a
-                warm and homely experience for every guest.
+                Our mission is to make booking easy while
+                ensuring a warm and homely experience
+                for every guest.
               </p>
-            </div>
+
+              <div className="about-card-line"></div>
+
+            </article>
 
             {/* FEATURES CARD */}
-            <div className="about-features glass-card">
+            <article className="about-features glass-card">
+
               <div className="card-icon" aria-hidden="true">
                 ✨
               </div>
@@ -60,29 +76,28 @@ const About = () => {
               <h3>Why Choose Brezora?</h3>
 
               <ul>
-                <li>
-                  <span aria-hidden="true">✓</span>
-                  <p>Handpicked comfortable cottages</p>
-                </li>
+                {features.map((feature, index) => (
+                  <li key={index}>
+                    <span className="check-icon" aria-hidden="true">
+                      ✓
+                    </span>
 
-                <li>
-                  <span aria-hidden="true">✓</span>
-                  <p>Simple and secure booking</p>
-                </li>
-
-                <li>
-                  <span aria-hidden="true">✓</span>
-                  <p>Peaceful nature stay experience</p>
-                </li>
-
-                <li>
-                  <span aria-hidden="true">✓</span>
-                  <p>Friendly customer support</p>
-                </li>
+                    <p>{feature}</p>
+                  </li>
+                ))}
               </ul>
-            </div>
+
+            </article>
 
           </div>
+
+          {/* BOTTOM LABEL */}
+          <div className="about-bottom">
+            <span></span>
+            <p>Experience Comfort. Discover Nature.</p>
+            <span></span>
+          </div>
+
         </div>
       </div>
     </section>
@@ -90,4 +105,3 @@ const About = () => {
 };
 
 export default About;
-

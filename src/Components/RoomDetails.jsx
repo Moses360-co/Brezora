@@ -1,139 +1,108 @@
 import React, {
+  useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState,
 } from "react";
 
-import "./RoomDetails.scss";
+import "./styles/RoomDetails.scss";
 
-function RoomDetails({
-  room,
-  onBack,
-}) {
-  // =====================================================
-  // STATE
-  // =====================================================
-
+function RoomDetails({ room, onBack }) {
   const [currentImage, setCurrentImage] = useState(0);
-
-  // =====================================================
-  // TOUCH / SWIPE
-  // =====================================================
 
   const touchStartX = useRef(null);
   const touchEndX = useRef(null);
 
-  // =====================================================
+  // =========================================
   // ROOM IMAGES
-  // =====================================================
+  // =========================================
 
-  const images =
-    Array.isArray(room?.gallery) &&
-    room.gallery.length > 0
-      ? room.gallery
-      : room?.image
-      ? [room.image]
-      : [];
+  const images = useMemo(() => {
+    if (Array.isArray(room?.gallery) && room.gallery.length > 0) {
+      return room.gallery.filter(Boolean);
+    }
 
-  // =====================================================
-  // RESET IMAGE WHEN ROOM CHANGES
-  // =====================================================
+    return room?.image ? [room.image] : [];
+  }, [room?.gallery, room?.image]);
+
+  // =========================================
+  // RESET SLIDER WHEN ROOM CHANGES
+  // =========================================
 
   useEffect(() => {
     setCurrentImage(0);
-  }, [room]);
+  }, [room?.id, room?.title]);
 
-  // =====================================================
+  // Keep the selected index within the image range.
+  useEffect(() => {
+    if (currentImage >= images.length) {
+      setCurrentImage(0);
+    }
+  }, [currentImage, images.length]);
+
+  // =========================================
+  // NEXT IMAGE
+  // =========================================
+
+  const nextImage = useCallback(() => {
+    if (images.length <= 1) return;
+
+    setCurrentImage((previous) =>
+      previous >= images.length - 1 ? 0 : previous + 1
+    );
+  }, [images.length]);
+
+  // =========================================
+  // PREVIOUS IMAGE
+  // =========================================
+
+  const previousImage = useCallback(() => {
+    if (images.length <= 1) return;
+
+    setCurrentImage((previous) =>
+      previous <= 0 ? images.length - 1 : previous - 1
+    );
+  }, [images.length]);
+
+  // =========================================
   // AUTO SLIDER
-  // =====================================================
+  // =========================================
 
   useEffect(() => {
-    if (!room || images.length <= 1) {
-      return undefined;
-    }
+    if (!room || images.length <= 1) return undefined;
 
-    const autoSlide = setInterval(() => {
-      setCurrentImage((previous) => {
-        if (previous >= images.length - 1) {
-          return 0;
-        }
-
-        return previous + 1;
-      });
+    const interval = setInterval(() => {
+      setCurrentImage((previous) =>
+        previous >= images.length - 1 ? 0 : previous + 1
+      );
     }, 5000);
 
-    return () => {
-      clearInterval(autoSlide);
-    };
-  }, [room, images.length]);
+    return () => clearInterval(interval);
+  }, [room?.id, images.length]);
 
-  // =====================================================
-  // NEXT IMAGE
-  // =====================================================
-
-  const nextImage = () => {
-    if (images.length <= 1) {
-      return;
-    }
-
-    setCurrentImage((previous) => {
-      if (previous >= images.length - 1) {
-        return 0;
-      }
-
-      return previous + 1;
-    });
-  };
-
-  // =====================================================
-  // PREVIOUS IMAGE
-  // =====================================================
-
-  const previousImage = () => {
-    if (images.length <= 1) {
-      return;
-    }
-
-    setCurrentImage((previous) => {
-      if (previous <= 0) {
-        return images.length - 1;
-      }
-
-      return previous - 1;
-    });
-  };
-
-  // =====================================================
+  // =========================================
   // SELECT IMAGE
-  // =====================================================
+  // =========================================
 
   const selectImage = (index) => {
+    if (index < 0 || index >= images.length) return;
+
     setCurrentImage(index);
   };
 
-  // =====================================================
-  // TOUCH START
-  // =====================================================
+  // =========================================
+  // TOUCH / SWIPE
+  // =========================================
 
   const handleTouchStart = (event) => {
-    touchStartX.current =
-      event.touches[0].clientX;
-
+    touchStartX.current = event.touches[0].clientX;
     touchEndX.current = null;
   };
 
-  // =====================================================
-  // TOUCH MOVE
-  // =====================================================
-
   const handleTouchMove = (event) => {
-    touchEndX.current =
-      event.touches[0].clientX;
+    touchEndX.current = event.touches[0].clientX;
   };
-
-  // =====================================================
-  // TOUCH END
-  // =====================================================
 
   const handleTouchEnd = () => {
     if (
@@ -143,17 +112,12 @@ function RoomDetails({
       return;
     }
 
-    const distance =
-      touchStartX.current -
-      touchEndX.current;
-
+    const distance = touchStartX.current - touchEndX.current;
     const minimumSwipeDistance = 50;
 
     if (distance > minimumSwipeDistance) {
       nextImage();
-    }
-
-    if (distance < -minimumSwipeDistance) {
+    } else if (distance < -minimumSwipeDistance) {
       previousImage();
     }
 
@@ -161,152 +125,124 @@ function RoomDetails({
     touchEndX.current = null;
   };
 
-  // =====================================================
+  // =========================================
   // WHATSAPP
-  // =====================================================
+  // =========================================
 
-  const whatsappMessage =
-    `Hello Brezora, I am interested in ${room?.title}. ` +
-    `Please provide more details.`;
+  const whatsappMessage = `Hello Brezora, I am interested in ${room?.title}. Please provide more details.`;
 
-  const whatsappUrl =
-    `https://wa.me/916383254176?text=` +
-    encodeURIComponent(whatsappMessage);
+  const whatsappUrl = `https://wa.me/916383254176?text=${encodeURIComponent(
+    whatsappMessage
+  )}`;
 
-  // =====================================================
-  // AVAILABILITY
-  // =====================================================
+  // =========================================
+  // ROOM AVAILABILITY
+  // =========================================
 
-  const isUnavailable =
-    room?.available === false;
+  const isUnavailable = room?.available === false;
 
-  // =====================================================
+  // =========================================
   // ROOM NOT FOUND
-  // =====================================================
+  // =========================================
 
   if (!room) {
     return (
       <section className="room-details">
-        <div className="room-details-empty">
+        <div className="room-details-overlay">
+          <div className="room-details-empty">
+            <div className="empty-icon">🏡</div>
 
-          <div className="empty-icon">
-            🏡
+            <span className="empty-label">
+              BREZORA COTTAGE
+            </span>
+
+            <h2>Room Not Found</h2>
+
+            <p>
+              The room you are looking for is currently
+              unavailable.
+            </p>
+
+            <button
+              type="button"
+              className="back-room-btn"
+              onClick={onBack}
+            >
+              <span className="back-arrow">←</span>
+              Back to Rooms
+            </button>
           </div>
-
-          <h2>
-            Room Not Found
-          </h2>
-
-          <p>
-            The room you are looking for
-            is not available.
-          </p>
-
-          <button
-            type="button"
-            onClick={onBack}
-          >
-            <span>←</span>
-            Back to Rooms
-          </button>
-
         </div>
       </section>
     );
   }
 
-  // =====================================================
-  // RENDER
-  // =====================================================
+  // =========================================
+  // MAIN RENDER
+  // =========================================
 
   return (
     <section className="room-details">
-
       <div className="room-details-overlay">
 
-        {/* =================================================
-            BACK TO ROOMS
-        ================================================= */}
+        {/* BACK BUTTON */}
 
         <button
           type="button"
           className="back-room-btn"
           onClick={onBack}
         >
-          <span className="back-arrow">
-            ←
-          </span>
-
-          <span>
-            Back to Home 
-          </span>
+          <span className="back-arrow">←</span>
+          <span>Back to Home</span>
         </button>
 
-        {/* =================================================
-            MAIN CONTAINER
-        ================================================= */}
+        {/* MAIN CONTENT */}
 
         <div className="room-details-container">
 
-          {/* =================================================
-              GALLERY
-          ================================================= */}
+          {/* =====================================
+              IMAGE GALLERY
+          ===================================== */}
 
           <div className="room-gallery glass-card">
 
             {images.length > 0 ? (
               <>
-
-                {/* =================================================
-                    MAIN IMAGE
-                ================================================= */}
-
                 <div
                   className="main-room-image"
                   onTouchStart={handleTouchStart}
                   onTouchMove={handleTouchMove}
                   onTouchEnd={handleTouchEnd}
+                  aria-label="Room image gallery"
                 >
 
-                  {/* =================================================
-                      IMAGE SLIDES
-                  ================================================= */}
+                  {/* IMAGE SLIDES */}
 
                   <div className="room-image-slider">
-
-                    {images.map(
-                      (image, index) => (
-                        <img
-                          key={`${room.id}-${index}`}
-                          className={
-                            index === currentImage
-                              ? "room-slide active"
-                              : "room-slide"
-                          }
-                          src={image}
-                          alt={`${room.title} ${index + 1}`}
-                          draggable="false"
-                        />
-                      )
-                    )}
-
+                    {images.map((image, index) => (
+                      <img
+                        key={`${room.id || room.title}-${index}`}
+                        className={
+                          index === currentImage
+                            ? "room-slide active"
+                            : "room-slide"
+                        }
+                        src={image}
+                        alt={`${room.title} - Image ${index + 1}`}
+                        draggable="false"
+                      />
+                    ))}
                   </div>
 
-                  {/* =================================================
-                      IMAGE OVERLAY
-                  ================================================= */}
+                  {/* IMAGE OVERLAY */}
 
                   <div className="image-overlay" />
 
-                  {/* =================================================
-                      STATUS
-                  ================================================= */}
+                  {/* AVAILABILITY */}
 
                   <div
                     className={`room-status ${
-                      isUnavailable
-                        ? "unavailable"
-                        : "available"
+                      isUnavailable ? "unavailable" : "available"
                     }`}
                   >
                     <span className="status-dot" />
@@ -316,9 +252,7 @@ function RoomDetails({
                       : "Available"}
                   </div>
 
-                  {/* =================================================
-                      PREVIOUS
-                  ================================================= */}
+                  {/* PREVIOUS BUTTON */}
 
                   {images.length > 1 && (
                     <button
@@ -327,13 +261,11 @@ function RoomDetails({
                       onClick={previousImage}
                       aria-label="Previous image"
                     >
-                      <span>‹</span>
+                      ‹
                     </button>
                   )}
 
-                  {/* =================================================
-                      NEXT
-                  ================================================= */}
+                  {/* NEXT BUTTON */}
 
                   {images.length > 1 && (
                     <button
@@ -342,127 +274,82 @@ function RoomDetails({
                       onClick={nextImage}
                       aria-label="Next image"
                     >
-                      <span>›</span>
+                      ›
                     </button>
                   )}
 
-                  {/* =================================================
-                      COUNTER
-                  ================================================= */}
+                  {/* IMAGE COUNTER */}
 
                   {images.length > 1 && (
                     <div className="image-counter">
-                      <strong>
-                        {currentImage + 1}
-                      </strong>
-
+                      <strong>{currentImage + 1}</strong>
                       <span>/</span>
-
-                      <span>
-                        {images.length}
-                      </span>
+                      <span>{images.length}</span>
                     </div>
                   )}
 
-                  {/* =================================================
-                      SLIDER DOTS
-                  ================================================= */}
+                  {/* SLIDER DOTS */}
 
                   {images.length > 1 && (
                     <div className="slider-dots">
-
-                      {images.map(
-                        (_, index) => (
-                          <button
-                            type="button"
-                            key={index}
-                            className={
-                              currentImage === index
-                                ? "slider-dot active"
-                                : "slider-dot"
-                            }
-                            onClick={() =>
-                              selectImage(index)
-                            }
-                            aria-label={`Go to image ${
-                              index + 1
-                            }`}
-                          />
-                        )
-                      )}
-
+                      {images.map((_, index) => (
+                        <button
+                          type="button"
+                          key={index}
+                          className={
+                            currentImage === index
+                              ? "slider-dot active"
+                              : "slider-dot"
+                          }
+                          onClick={() => selectImage(index)}
+                          aria-label={`Go to image ${index + 1}`}
+                          aria-current={
+                            currentImage === index ? "true" : undefined
+                          }
+                        />
+                      ))}
                     </div>
                   )}
-
                 </div>
 
-                {/* =================================================
-                    THUMBNAILS
-                ================================================= */}
+                {/* THUMBNAILS */}
 
                 {images.length > 1 && (
                   <div className="room-thumbnails">
-
-                    {images.map(
-                      (image, index) => (
-                        <button
-                          type="button"
-                          key={`${room.id}-thumb-${index}`}
-                          className={`thumbnail ${
-                            currentImage === index
-                              ? "active"
-                              : ""
-                          }`}
-                          onClick={() =>
-                            selectImage(index)
-                          }
-                          aria-label={`View image ${
-                            index + 1
-                          }`}
-                        >
-                          <img
-                            src={image}
-                            alt={`${room.title} thumbnail ${
-                              index + 1
-                            }`}
-                            draggable="false"
-                          />
-                        </button>
-                      )
-                    )}
-
+                    {images.map((image, index) => (
+                      <button
+                        type="button"
+                        key={`thumbnail-${index}`}
+                        className={`thumbnail ${
+                          currentImage === index ? "active" : ""
+                        }`}
+                        onClick={() => selectImage(index)}
+                        aria-label={`View image ${index + 1}`}
+                      >
+                        <img
+                          src={image}
+                          alt={`${room.title} thumbnail ${index + 1}`}
+                          draggable="false"
+                        />
+                      </button>
+                    ))}
                   </div>
                 )}
-
               </>
             ) : (
-
-              /* =================================================
-                  NO IMAGE
-              ================================================= */
+              /* NO IMAGE */
 
               <div className="no-room-image">
-
-                <div className="no-image-icon">
-                  🏡
-                </div>
-
-                <h3>
-                  Brezora
-                </h3>
-
-                <p>
-                  No images available
-                </p>
-
+                <div className="no-image-icon">🏡</div>
+                <h3>Brezora</h3>
+                <p>No images available</p>
               </div>
             )}
-
           </div>
 
-          {/* =================================================
+          {/* =====================================
               ROOM INFORMATION
-          ================================================= */}
+          ===================================== */}
 
           <div className="room-details-info glass-card">
 
@@ -470,15 +357,13 @@ function RoomDetails({
               BREZORA COTTAGE
             </span>
 
-            <h1>
-              {room.title}
-            </h1>
+            <h1>{room.title}</h1>
+
+            {/* STATUS */}
 
             <div
               className={`details-status ${
-                isUnavailable
-                  ? "unavailable"
-                  : "available"
+                isUnavailable ? "unavailable" : "available"
               }`}
             >
               <span className="status-dot" />
@@ -488,132 +373,75 @@ function RoomDetails({
                 : "Available"}
             </div>
 
-            {/* =================================================
-                DESCRIPTION
-            ================================================= */}
+            {/* DESCRIPTION */}
 
             <div className="room-description">
-
-              <h3>
-                About This Room
-              </h3>
+              <h3>About This Room</h3>
 
               <p>
                 {room.desc ||
                   "Enjoy a comfortable and memorable stay at Brezora Cottage."}
               </p>
-
             </div>
 
-            {/* =================================================
-                INFORMATION
-            ================================================= */}
+            {/* ROOM INFORMATION */}
 
             <div className="room-info-grid">
 
               <div className="info-box">
-
-                <div className="info-icon">
-                  ₹
-                </div>
+                <div className="info-icon">₹</div>
 
                 <div className="info-content">
-
-                  <small>
-                    Price
-                  </small>
-
-                  <strong>
-                    {room.price}
-                  </strong>
-
+                  <small>Price</small>
+                  <strong>{room.price ?? "Contact Us"}</strong>
                 </div>
-
               </div>
 
               <div className="info-box">
-
-                <div className="info-icon">
-                  ⌚
-                </div>
+                <div className="info-icon">⌚</div>
 
                 <div className="info-content">
-
-                  <small>
-                    Check-out
-                  </small>
-
-                  <strong>
-                    {room.time || "10:00 AM"}
-                  </strong>
-
+                  <small>Check-out</small>
+                  <strong>{room.time || "10:00 AM"}</strong>
                 </div>
-
               </div>
 
               <div className="info-box">
-
-                <div className="info-icon">
-                  ⌂
-                </div>
+                <div className="info-icon">⌂</div>
 
                 <div className="info-content">
-
-                  <small>
-                    Property
-                  </small>
-
-                  <strong>
-                    Brezora
-                  </strong>
-
+                  <small>Property</small>
+                  <strong>Brezora</strong>
                 </div>
-
               </div>
 
             </div>
 
-            {/* =================================================
-                BOOKED MESSAGE
-            ================================================= */}
+            {/* BOOKED MESSAGE */}
 
             {isUnavailable && (
               <div className="booked-message">
-
-                <div className="booked-icon">
-                  !
-                </div>
+                <div className="booked-icon">!</div>
 
                 <div>
-
-                  <h3>
-                    Room Currently Unavailable
-                  </h3>
+                  <h3>Room Currently Unavailable</h3>
 
                   <p>
-                    This room is already booked.
-                    Please contact us to check
-                    other available rooms.
+                    This room is already booked. Please contact
+                    us to check other available rooms.
                   </p>
-
                 </div>
-
               </div>
             )}
 
-            {/* =================================================
-                CONTACT
-            ================================================= */}
+            {/* CONTACT */}
 
             <div className="room-contact">
-
-              <h3>
-                Interested in this room?
-              </h3>
+              <h3>Interested in this room?</h3>
 
               <p>
-                Contact Brezora for booking
-                and availability information.
+                Contact Brezora for booking and availability
+                information.
               </p>
 
               <div className="room-contact-buttons">
@@ -624,10 +452,7 @@ function RoomDetails({
                   rel="noopener noreferrer"
                   className="whatsapp-btn"
                 >
-                  <span>
-                    💬
-                  </span>
-
+                  <span>💬</span>
                   WhatsApp
                 </a>
 
@@ -635,19 +460,14 @@ function RoomDetails({
                   href="tel:+916383254176"
                   className="call-btn"
                 >
-                  <span>
-                    📞
-                  </span>
-
+                  <span>📞</span>
                   Call Now
                 </a>
 
               </div>
-
             </div>
 
           </div>
-
         </div>
       </div>
     </section>

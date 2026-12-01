@@ -1,12 +1,12 @@
 @charset "UTF-8";
-/* =========================================================
-   BREZORA — ADMIN DASHBOARD
-   FULL RESPONSIVE GLASSMORPHISM
-   Desktop / Laptop / Tablet / Mobile
-========================================================= */
-/* =========================================================
+/* =========================================
+   BREZORA ADMIN DASHBOARD
+   Teal + Gold Luxury Glassmorphism
+   Fully Responsive Design
+========================================= */
+/* =========================================
    GLOBAL BOX SIZING
-========================================================= */
+========================================= */
 .admin-dashboard,
 .admin-dashboard *,
 .admin-dashboard *::before,
@@ -14,563 +14,718 @@
   box-sizing: border-box;
 }
 
-/* =========================================================
+/* =========================================
    MAIN DASHBOARD
-========================================================= */
+========================================= */
 .admin-dashboard {
+  position: relative;
+  isolation: isolate;
   width: 100%;
   min-height: 100vh;
-  position: relative;
-  padding: 100px 20px 60px;
-  overflow-x: hidden;
+  padding: 95px 25px 40px;
+  overflow: hidden;
   color: #f8fafc;
-  background: linear-gradient(135deg, rgba(5, 25, 30, 0.82), rgba(15, 118, 110, 0.48), rgba(20, 25, 30, 0.84)), url("../assets/bg.jpg");
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
   font-family: "Inter", "Poppins", Arial, sans-serif;
+  background: radial-gradient(circle at 10% 10%, rgba(20, 184, 166, 0.13), transparent 30%), radial-gradient(circle at 90% 85%, rgba(212, 175, 55, 0.1), transparent 28%), linear-gradient(135deg, #052e2b, #073f3a, #082f2d);
+  animation: dashboardReveal 0.8s ease both;
 }
 
-/* =========================================================
-   BACKGROUND LIGHT
-========================================================= */
+/* =========================================
+   BACKGROUND GLOW
+========================================= */
 .admin-dashboard::before,
 .admin-dashboard::after {
   content: "";
-  position: fixed;
-  width: 360px;
-  height: 360px;
+  position: absolute;
+  z-index: -1;
+  width: 400px;
+  height: 400px;
   border-radius: 50%;
+  filter: blur(110px);
   pointer-events: none;
-  filter: blur(90px);
-  opacity: 0.15;
-  z-index: 0;
+  animation: adminGlow 12s ease-in-out infinite;
 }
 
 .admin-dashboard::before {
-  top: 50px;
-  left: -180px;
-  background: #14b8a6;
+  top: -180px;
+  left: -170px;
+  background: rgba(20, 184, 166, 0.17);
 }
 
 .admin-dashboard::after {
   right: -180px;
-  bottom: 50px;
-  background: #d4af37;
+  bottom: -160px;
+  background: rgba(212, 175, 55, 0.11);
+  animation-delay: -5s;
 }
 
-/* =========================================================
+/* =========================================
    HEADER
-========================================================= */
+========================================= */
 .admin-dashboard-header {
   position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto 25px;
-  padding: 28px 30px;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.23);
-  border-radius: 26px;
-  background: rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  gap: 25px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto 25px;
+  padding: 27px 30px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.12);
+  animation: adminSlideDown 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* HEADER TEXT */
-.admin-dashboard-header h1 {
+/* BRAND */
+.admin-brand {
+  min-width: 0;
+}
+.admin-brand .admin-brand-label {
+  display: inline-block;
+  margin-bottom: 9px;
+  color: #d4af37;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 3px;
+}
+.admin-brand h1 {
   margin: 0 0 7px;
+  color: #fff;
   font-size: clamp(1.5rem, 3vw, 2.2rem);
   font-weight: 800;
   line-height: 1.2;
+  letter-spacing: -0.8px;
 }
-
-.admin-dashboard-header p {
+.admin-brand p {
   margin: 0;
-  color: rgba(255, 255, 255, 0.72);
-  font-size: clamp(0.8rem, 1.5vw, 0.95rem);
-  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 13px;
+  line-height: 1.6;
 }
 
-/* =========================================================
+/* =========================================
    LOGOUT BUTTON
-========================================================= */
+========================================= */
 .admin-logout {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
   flex-shrink: 0;
-  width: 115px;
-  height: 44px;
+  min-width: 115px;
+  height: 45px;
   padding: 0 18px;
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 13px;
   color: #fff;
-  background: rgba(239, 68, 68, 0.82);
-  font-size: 0.85rem;
+  background: rgba(239, 68, 68, 0.85);
+  font-size: 13px;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease, box-shadow 0.3s ease;
 }
-
+.admin-logout span {
+  font-size: 17px;
+}
 .admin-logout:hover {
+  transform: translateY(-3px);
   background: #dc2626;
-  transform: translateY(-2px);
   box-shadow: 0 10px 25px rgba(239, 68, 68, 0.25);
 }
+.admin-logout:active {
+  transform: scale(0.97);
+}
 
-/* =========================================================
-   STATISTICS
-========================================================= */
+/* =========================================
+   ERROR MESSAGE
+========================================= */
+.admin-error {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto 18px;
+  padding: 14px 18px;
+  border: 1px solid rgba(239, 100, 100, 0.35);
+  border-radius: 13px;
+  color: #fecaca;
+  background: rgba(127, 29, 29, 0.28);
+  font-size: 13px;
+  animation: adminSlideDown 0.4s ease both;
+}
+
+/* =========================================
+   STATISTICS GRID
+========================================= */
 .admin-statistics {
   position: relative;
-  z-index: 2;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
   width: 100%;
   max-width: 1200px;
   margin: 0 auto 25px;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
 }
 
-/* STAT CARD */
+/* =========================================
+   STAT CARD
+========================================= */
 .admin-stat-card {
-  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
   min-width: 0;
   padding: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.23);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 22px;
-  background: rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  transition: all 0.25s ease;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.17), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  animation: adminCardReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), background 0.4s ease, border-color 0.4s ease;
 }
-
+.admin-stat-card:nth-child(2) {
+  animation-delay: 0.12s;
+}
+.admin-stat-card:nth-child(3) {
+  animation-delay: 0.24s;
+}
 .admin-stat-card:hover {
-  background: rgba(255, 255, 255, 0.17);
-  transform: translateY(-3px);
+  transform: translateY(-6px);
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(20, 184, 166, 0.38);
 }
 
-.admin-stat-card h3 {
-  margin: 0 0 8px;
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 0.85rem;
-  font-weight: 600;
-}
-
-.admin-stat-card p {
-  margin: 0;
-  font-size: clamp(1.7rem, 4vw, 2.3rem);
+/* STAT ICON */
+.stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 58px;
+  height: 58px;
+  border: 1px solid rgba(255, 255, 255, 0.17);
+  border-radius: 18px;
+  color: #d4af37;
+  background: rgba(212, 175, 55, 0.1);
+  font-size: 25px;
   font-weight: 800;
 }
 
-.admin-stat-card.available p {
+/* STAT DETAILS */
+.stat-details {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+.stat-details span {
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.4;
+}
+.stat-details strong {
+  color: #fff;
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* AVAILABLE */
+.admin-stat-card.available .stat-icon {
+  color: #5eead4;
+  background: rgba(20, 184, 166, 0.12);
+  border-color: rgba(20, 184, 166, 0.25);
+}
+.admin-stat-card.available .stat-details strong {
   color: #5eead4;
 }
 
-.admin-stat-card.unavailable p {
-  color: #f87171;
+/* UNAVAILABLE */
+.admin-stat-card.unavailable .stat-icon {
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.25);
+}
+.admin-stat-card.unavailable .stat-details strong {
+  color: #fca5a5;
 }
 
-/* =========================================================
+/* =========================================
    ROOM MANAGEMENT SECTION
-========================================================= */
+========================================= */
 .admin-room-section {
   position: relative;
-  z-index: 2;
+  z-index: 1;
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
   padding: 30px;
-  border: 1px solid rgba(255, 255, 255, 0.23);
-  border-radius: 28px;
-  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 27px;
+  background: rgba(255, 255, 255, 0.085);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 65px rgba(0, 0, 0, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  animation: adminCardReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* =========================================================
+/* =========================================
    SECTION HEADING
-========================================================= */
+========================================= */
 .admin-section-heading {
-  width: 100%;
-  margin-bottom: 24px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 25px;
+  padding-bottom: 21px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
 }
-
 .admin-section-heading h2 {
-  margin: 0 0 7px;
-  font-size: clamp(1.35rem, 3vw, 2rem);
-  font-weight: 800;
-  line-height: 1.2;
+  margin: 0 0 8px;
+  color: #fff;
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  font-weight: 750;
+  letter-spacing: -0.5px;
 }
-
 .admin-section-heading p {
   margin: 0;
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 0.9rem;
-  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 13px;
+  line-height: 1.6;
 }
 
-/* =========================================================
+.section-eyebrow {
+  display: inline-block;
+  margin-bottom: 9px;
+  color: #d4af37;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 2.5px;
+}
+
+/* ROOM COUNT */
+.room-count {
+  flex-shrink: 0;
+  padding: 10px 16px;
+  border: 1px solid rgba(20, 184, 166, 0.3);
+  border-radius: 30px;
+  color: #5eead4;
+  background: rgba(20, 184, 166, 0.1);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* =========================================
    ROOM LIST
-========================================================= */
+========================================= */
 .admin-room-list {
-  width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 15px;
+  width: 100%;
 }
 
-/* =========================================================
-   ROOM CARD — DESKTOP
-========================================================= */
+/* =========================================
+   ROOM CARD
+========================================= */
 .admin-room-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 75px minmax(0, 1fr) 190px;
+  align-items: center;
+  gap: 20px;
   width: 100%;
   min-width: 0;
-  display: grid;
-  grid-template-columns: 76px minmax(0, 1fr) 180px;
-  align-items: center;
-  gap: 18px;
   padding: 18px 22px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 22px;
-  background: linear-gradient(120deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.07));
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+  border: 1px solid rgba(255, 255, 255, 0.17);
+  border-radius: 21px;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.045));
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.08);
+  animation: adminRoomReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--room-index, 0) * 80ms);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, background 0.35s ease, box-shadow 0.4s ease;
+}
+.admin-room-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(20, 184, 166, 0.38);
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 17px 38px rgba(0, 0, 0, 0.19), 0 0 20px rgba(20, 184, 166, 0.07);
 }
 
 /* UNAVAILABLE ROOM */
 .admin-room-card.admin-room-unavailable {
-  border-color: rgba(239, 68, 68, 0.3);
-  background: linear-gradient(120deg, rgba(239, 68, 68, 0.08), rgba(255, 255, 255, 0.07));
+  border-color: rgba(239, 100, 100, 0.25);
+  background: linear-gradient(120deg, rgba(239, 68, 68, 0.075), rgba(255, 255, 255, 0.045));
 }
 
-/* =========================================================
+/* =========================================
    ROOM NUMBER
-========================================================= */
+========================================= */
 .admin-room-number {
-  width: 76px;
-  height: 76px;
-  flex-shrink: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(20, 184, 166, 0.4);
-  border-radius: 20px;
-  background: rgba(20, 184, 166, 0.08);
+  width: 75px;
+  height: 75px;
+  border: 1px solid rgba(20, 184, 166, 0.35);
+  border-radius: 19px;
+  background: rgba(20, 184, 166, 0.1);
 }
-
-.admin-room-number span:first-child {
-  margin-bottom: 3px;
+.admin-room-number span {
+  margin-bottom: 5px;
   color: #5eead4;
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 1.5px;
 }
-
-.admin-room-number span:last-child {
+.admin-room-number strong {
   color: #fff;
-  font-size: 1.35rem;
+  font-size: 22px;
   font-weight: 800;
+  line-height: 1.1;
 }
 
-/* =========================================================
+/* =========================================
    ROOM INFORMATION
-========================================================= */
+========================================= */
 .admin-room-info {
   min-width: 0;
-  overflow: hidden;
 }
-
 .admin-room-info h3 {
-  margin: 0 0 7px;
+  margin: 0 0 8px;
   color: #fff;
-  font-size: clamp(0.95rem, 2vw, 1.2rem);
-  font-weight: 750;
-  line-height: 1.35;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
   overflow-wrap: anywhere;
 }
-
 .admin-room-info p {
   margin: 0;
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 0.9rem;
+  color: #f5d778;
+  font-size: 14px;
+  font-weight: 700;
+}
+.admin-room-info p span {
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 11px;
+  font-weight: 500;
 }
 
-/* =========================================================
-   ACTION AREA
-========================================================= */
+/* =========================================
+   ROOM ACTION
+========================================= */
 .admin-room-action {
-  width: 180px;
-  min-width: 180px;
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  justify-content: center;
-  gap: 7px;
+  gap: 10px;
+  width: 190px;
+  min-width: 0;
   margin-left: auto;
 }
 
-/* =========================================================
-   STATUS
-========================================================= */
+/* =========================================
+   ROOM STATUS
+========================================= */
 .room-status {
-  width: 100%;
-  min-height: 24px;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  text-align: center;
-  font-size: 0.8rem;
+  gap: 8px;
+  min-height: 23px;
+  font-size: 12px;
   font-weight: 700;
   white-space: nowrap;
 }
-
 .room-status::before {
   content: "";
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
   flex-shrink: 0;
-  margin-right: 6px;
   border-radius: 50%;
 }
 
-/* AVAILABLE */
+/* AVAILABLE STATUS */
 .available-status {
   color: #5eead4;
 }
-
 .available-status::before {
   background: #5eead4;
-  box-shadow: 0 0 8px rgba(94, 234, 212, 0.8);
+  box-shadow: 0 0 10px rgba(94, 234, 212, 0.7);
 }
 
-/* UNAVAILABLE */
+/* UNAVAILABLE STATUS */
 .unavailable-status {
-  color: #f87171;
+  color: #fca5a5;
 }
-
 .unavailable-status::before {
   background: #f87171;
-  box-shadow: 0 0 8px rgba(248, 113, 113, 0.7);
+  box-shadow: 0 0 10px rgba(248, 113, 113, 0.6);
 }
 
-/* =========================================================
+/* =========================================
    AVAILABILITY BUTTON
-   SAME WIDTH + SAME HEIGHT FOR BOTH STATES
-========================================================= */
+========================================= */
 .availability-button {
-  width: 180px;
-  min-width: 180px;
-  height: 48px;
-  min-height: 48px;
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 190px;
+  min-width: 0;
+  height: 45px;
   padding: 0 12px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 15px;
+  border: 1px solid transparent;
+  border-radius: 13px;
   color: #fff;
-  font-size: 0.8rem;
+  font-size: 11px;
   font-weight: 750;
-  line-height: 1;
   white-space: nowrap;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, background 0.3s ease;
 }
-
-/* =========================================================
-   MAKE AVAILABLE
-========================================================= */
-.availability-button.enable {
-  background: linear-gradient(135deg, #14b8a6, #0f766e);
-  border-color: rgba(94, 234, 212, 0.45);
-  box-shadow: 0 8px 22px rgba(20, 184, 166, 0.2);
-}
-
-/* =========================================================
-   MARK UNAVAILABLE
-========================================================= */
-.availability-button.disable {
-  background: linear-gradient(135deg, #ef4444, #dc2626);
-  border-color: rgba(248, 113, 113, 0.45);
-  box-shadow: 0 8px 22px rgba(239, 68, 68, 0.2);
-}
-
-/* =========================================================
-   BUTTON HOVER
-========================================================= */
 .availability-button:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+}
+.availability-button:active {
+  transform: scale(0.97);
+}
+.availability-button:focus-visible {
+  outline: 2px solid #f5d778;
+  outline-offset: 3px;
 }
 
+/* MAKE AVAILABLE */
+.availability-button.enable {
+  border-color: rgba(94, 234, 212, 0.35);
+  background: linear-gradient(135deg, #14b8a6, #0f766e);
+  box-shadow: 0 8px 20px rgba(20, 184, 166, 0.17);
+}
 .availability-button.enable:hover {
   box-shadow: 0 12px 28px rgba(20, 184, 166, 0.32);
 }
 
+/* MARK UNAVAILABLE */
+.availability-button.disable {
+  border-color: rgba(248, 113, 113, 0.35);
+  background: linear-gradient(135deg, #ef6464, #dc2626);
+  box-shadow: 0 8px 20px rgba(239, 68, 68, 0.17);
+}
 .availability-button.disable:hover {
-  box-shadow: 0 12px 28px rgba(239, 68, 68, 0.32);
+  box-shadow: 0 12px 28px rgba(239, 68, 68, 0.3);
 }
 
-.availability-button:active {
-  transform: scale(0.97);
-}
-
-/* =========================================================
-   NO ROOMS
-========================================================= */
+/* =========================================
+   EMPTY STATE
+========================================= */
 .no-admin-rooms {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   width: 100%;
-  padding: 45px 20px;
-  text-align: center;
-  color: rgba(255, 255, 255, 0.72);
-  border: 1px dashed rgba(255, 255, 255, 0.25);
+  padding: 55px 20px;
+  border: 1px dashed rgba(255, 255, 255, 0.23);
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.05);
+  text-align: center;
+  background: rgba(255, 255, 255, 0.04);
+}
+.no-admin-rooms .empty-icon {
+  margin-bottom: 15px;
+  font-size: 42px;
+}
+.no-admin-rooms h3 {
+  margin: 0 0 9px;
+  color: #fff;
+  font-size: 18px;
+}
+.no-admin-rooms p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 13px;
+  line-height: 1.7;
 }
 
-/* =========================================================
-   1024px — LAPTOP
-========================================================= */
+/* =========================================
+   FOOTER
+========================================= */
+.admin-dashboard-footer {
+  position: relative;
+  z-index: 1;
+  margin: 35px auto 0;
+  text-align: center;
+}
+.admin-dashboard-footer span {
+  color: #d4af37;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 3px;
+}
+.admin-dashboard-footer p {
+  margin: 8px 0 0;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 11px;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+@keyframes dashboardReveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes adminSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes adminCardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes adminRoomReveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes adminGlow {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(25px, 20px);
+  }
+}
+/* =========================================
+   TABLET — 1024px
+========================================= */
 @media (max-width: 1024px) {
   .admin-dashboard {
-    padding: 80px 18px 50px;
-    background-attachment: scroll;
-  }
-  .admin-dashboard-header,
-  .admin-statistics,
-  .admin-room-section {
-    max-width: 960px;
+    padding: 85px 20px 40px;
   }
   .admin-room-section {
     padding: 25px;
   }
   .admin-room-card {
-    grid-template-columns: 70px minmax(0, 1fr) 170px;
+    grid-template-columns: 68px minmax(0, 1fr) 175px;
     gap: 15px;
-    padding: 16px 18px;
+    padding: 17px;
   }
   .admin-room-number {
-    width: 70px;
-    height: 70px;
+    width: 68px;
+    height: 68px;
   }
-  .admin-room-action {
-    width: 170px;
-    min-width: 170px;
-  }
+  .admin-room-action,
   .availability-button {
-    width: 170px;
-    min-width: 170px;
+    width: 175px;
   }
 }
-/* =========================================================
-   900px — TABLET
-========================================================= */
-@media (max-width: 900px) {
+/* =========================================
+   SMALL TABLET — 850px
+========================================= */
+@media (max-width: 850px) {
   .admin-statistics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .admin-stat-card:last-child {
     grid-column: 1/-1;
   }
-  /*
-    ROOM CARD
-    Room number + info on first row
-    Action on second row
-  */
   .admin-room-card {
-    grid-template-columns: 70px minmax(0, 1fr);
-    align-items: center;
+    grid-template-columns: 65px minmax(0, 1fr);
   }
   .admin-room-action {
-    width: 100%;
-    min-width: 0;
     grid-column: 1/-1;
     display: grid;
     grid-template-columns: minmax(0, 1fr) 180px;
     align-items: center;
-    gap: 12px;
-    margin-left: 0;
-  }
-  .room-status {
     width: 100%;
+    gap: 15px;
   }
   .availability-button {
     width: 180px;
-    min-width: 180px;
-    justify-self: end;
   }
 }
-/* =========================================================
-   768px — SMALL TABLET
-========================================================= */
+/* =========================================
+   TABLET / MOBILE — 768px
+========================================= */
 @media (max-width: 768px) {
   .admin-dashboard {
-    padding: 70px 15px 45px;
+    padding: 75px 16px 35px;
   }
   .admin-dashboard-header {
     padding: 23px;
-    border-radius: 22px;
   }
   .admin-stat-card {
     padding: 20px;
   }
   .admin-room-section {
     padding: 22px;
-    border-radius: 23px;
-  }
-  .admin-room-card {
-    padding: 15px;
   }
 }
-/* =========================================================
-   640px — MOBILE
-========================================================= */
-@media (max-width: 640px) {
+/* =========================================
+   MOBILE — 600px
+========================================= */
+@media (max-width: 600px) {
   .admin-dashboard {
-    width: 100%;
     min-height: 100svh;
-    padding: calc(65px + env(safe-area-inset-top)) 10px calc(30px + env(safe-area-inset-bottom));
-    background-position: center top;
+    padding: calc(65px + env(safe-area-inset-top)) 12px calc(30px + env(safe-area-inset-bottom));
   }
   /* HEADER */
   .admin-dashboard-header {
-    width: 100%;
-    margin-bottom: 15px;
-    padding: 19px 16px;
     flex-direction: column;
     align-items: stretch;
-    justify-content: flex-start;
-    gap: 15px;
+    gap: 18px;
+    margin-bottom: 16px;
+    padding: 20px 17px;
     border-radius: 20px;
   }
-  .admin-dashboard-header h1 {
-    font-size: 1.4rem;
+  .admin-brand h1 {
+    font-size: 1.45rem;
   }
-  .admin-dashboard-header p {
-    font-size: 0.78rem;
+  .admin-brand p {
+    font-size: 12px;
   }
-  /* LOGOUT */
   .admin-logout {
     width: 100%;
-    height: 44px;
-    font-size: 0.82rem;
   }
   /* STATISTICS */
   .admin-statistics {
-    width: 100%;
     grid-template-columns: 1fr;
-    gap: 10px;
-    margin-bottom: 15px;
+    gap: 11px;
+    margin-bottom: 16px;
   }
   .admin-stat-card:last-child {
     grid-column: auto;
@@ -579,226 +734,164 @@
     padding: 17px;
     border-radius: 18px;
   }
-  .admin-stat-card h3 {
-    font-size: 0.78rem;
+  .stat-icon {
+    width: 49px;
+    height: 49px;
+    border-radius: 15px;
+    font-size: 21px;
   }
-  .admin-stat-card p {
+  .stat-details span {
+    font-size: 12px;
+  }
+  .stat-details strong {
     font-size: 1.7rem;
   }
   /* ROOM SECTION */
   .admin-room-section {
-    width: 100%;
-    padding: 17px 10px;
-    border-radius: 20px;
+    padding: 18px 12px;
+    border-radius: 21px;
   }
-  /* HEADING */
   .admin-section-heading {
-    margin-bottom: 17px;
-    padding: 0 4px 15px;
+    align-items: flex-start;
+    margin-bottom: 18px;
+    padding-bottom: 16px;
   }
   .admin-section-heading h2 {
     font-size: 1.3rem;
   }
   .admin-section-heading p {
-    font-size: 0.76rem;
+    font-size: 11px;
   }
-  /* ROOM LIST */
-  .admin-room-list {
-    gap: 10px;
+  .room-count {
+    padding: 8px 11px;
+    font-size: 10px;
   }
   /* ROOM CARD */
+  .admin-room-list {
+    gap: 12px;
+  }
   .admin-room-card {
-    width: 100%;
-    grid-template-columns: 55px minmax(0, 1fr);
+    grid-template-columns: 54px minmax(0, 1fr);
     gap: 11px;
     padding: 13px;
     border-radius: 17px;
   }
-  /* ROOM NUMBER */
   .admin-room-number {
-    width: 55px;
-    height: 55px;
-    border-radius: 15px;
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
   }
-  .admin-room-number span:first-child {
-    font-size: 0.55rem;
+  .admin-room-number strong {
+    font-size: 17px;
   }
-  .admin-room-number span:last-child {
-    font-size: 1.1rem;
+  .admin-room-number span {
+    font-size: 8px;
   }
-  /* INFO */
   .admin-room-info h3 {
-    font-size: 0.9rem;
+    font-size: 14px;
   }
   .admin-room-info p {
-    font-size: 0.77rem;
+    font-size: 12px;
   }
-  /*
-    MOBILE ACTION
-    Status and button remain centered
-    Button is same width in every room
-  */
+  /* ACTION */
   .admin-room-action {
-    width: 100%;
-    min-width: 0;
     grid-template-columns: 1fr;
-    gap: 7px;
-    margin-top: 2px;
-  }
-  .room-status {
+    grid-column: 1/-1;
     width: 100%;
-    min-height: 22px;
-    justify-content: center;
-    font-size: 0.75rem;
+    gap: 9px;
   }
   .availability-button {
     width: 100%;
-    min-width: 0;
-    height: 45px;
-    min-height: 45px;
-    justify-self: stretch;
-    border-radius: 13px;
-    font-size: 0.76rem;
+    height: 44px;
+    font-size: 11px;
+  }
+  .room-status {
+    font-size: 11px;
   }
 }
-/* =========================================================
-   480px — SMALL MOBILE
-========================================================= */
+/* =========================================
+   SMALL MOBILE — 480px
+========================================= */
 @media (max-width: 480px) {
   .admin-dashboard {
-    padding-left: 8px;
-    padding-right: 8px;
+    padding-left: 9px;
+    padding-right: 9px;
   }
   .admin-dashboard-header {
-    padding: 17px 14px;
+    padding: 18px 14px;
   }
-  .admin-dashboard-header h1 {
+  .admin-brand h1 {
     font-size: 1.3rem;
   }
   .admin-room-section {
-    padding: 15px 8px;
+    padding: 15px 9px;
+  }
+  .admin-section-heading {
+    flex-wrap: wrap;
   }
   .admin-room-card {
-    grid-template-columns: 50px minmax(0, 1fr);
-    gap: 9px;
     padding: 11px;
+    gap: 9px;
   }
   .admin-room-number {
-    width: 50px;
-    height: 50px;
-    border-radius: 13px;
-  }
-  .admin-room-number span:first-child {
-    font-size: 0.5rem;
-  }
-  .admin-room-number span:last-child {
-    font-size: 1rem;
+    width: 49px;
+    height: 49px;
   }
   .admin-room-info h3 {
-    font-size: 0.84rem;
+    font-size: 13px;
   }
   .admin-room-info p {
-    font-size: 0.73rem;
-  }
-  .room-status {
-    font-size: 0.72rem;
+    font-size: 11px;
   }
   .availability-button {
-    height: 43px;
-    min-height: 43px;
-    font-size: 0.72rem;
+    height: 42px;
+    font-size: 10px;
   }
 }
-/* =========================================================
-   375px — VERY SMALL MOBILE
-========================================================= */
-@media (max-width: 375px) {
+/* =========================================
+   EXTRA SMALL MOBILE — 350px
+========================================= */
+@media (max-width: 350px) {
   .admin-dashboard {
     padding-left: 6px;
     padding-right: 6px;
   }
-  .admin-dashboard-header {
-    padding: 15px 12px;
-  }
-  .admin-dashboard-header h1 {
-    font-size: 1.2rem;
-  }
-  .admin-dashboard-header p {
-    font-size: 0.72rem;
-  }
   .admin-room-section {
-    padding: 13px 6px;
+    padding: 13px 7px;
   }
   .admin-room-card {
-    grid-template-columns: 46px minmax(0, 1fr);
-    padding: 10px;
+    grid-template-columns: 43px minmax(0, 1fr);
     gap: 8px;
+    padding: 9px;
   }
   .admin-room-number {
-    width: 46px;
-    height: 46px;
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
   }
-  .admin-room-number span:last-child {
-    font-size: 0.95rem;
+  .admin-room-number strong {
+    font-size: 15px;
   }
-  .admin-room-info h3 {
-    font-size: 0.79rem;
-  }
-  .admin-room-info p {
-    font-size: 0.69rem;
-  }
-  .availability-button {
-    height: 42px;
-    min-height: 42px;
-    font-size: 0.69rem;
-  }
-}
-/* =========================================================
-   320px — EXTRA SMALL
-========================================================= */
-@media (max-width: 320px) {
-  .admin-dashboard {
-    padding-left: 4px;
-    padding-right: 4px;
-  }
-  .admin-room-section {
-    padding-left: 5px;
-    padding-right: 5px;
-  }
-  .admin-room-card {
-    grid-template-columns: 42px minmax(0, 1fr);
-    padding: 8px;
-    gap: 7px;
-  }
-  .admin-room-number {
-    width: 42px;
-    height: 42px;
-    border-radius: 11px;
-  }
-  .admin-room-number span:first-child {
-    font-size: 0.43rem;
-  }
-  .admin-room-number span:last-child {
-    font-size: 0.85rem;
+  .admin-room-number span {
+    font-size: 7px;
   }
   .admin-room-info h3 {
-    font-size: 0.74rem;
+    font-size: 12px;
   }
   .admin-room-info p {
-    font-size: 0.65rem;
+    font-size: 10px;
   }
-  .room-status {
-    font-size: 0.67rem;
+  .stat-icon {
+    width: 43px;
+    height: 43px;
   }
-  .availability-button {
-    height: 40px;
-    min-height: 40px;
-    font-size: 0.65rem;
+  .room-count {
+    font-size: 9px;
   }
 }
-/* =========================================================
+/* =========================================
    TOUCH DEVICES
-========================================================= */
+========================================= */
 @media (hover: none) {
   .admin-stat-card:hover,
   .admin-room-card:hover,
@@ -807,24 +900,17 @@
     transform: none;
   }
 }
-/* =========================================================
-   ACCESSIBILITY
-========================================================= */
-.admin-logout:focus-visible,
-.availability-button:focus-visible {
-  outline: 2px solid #5eead4;
-  outline-offset: 3px;
-}
-
-/* =========================================================
+/* =========================================
    REDUCED MOTION
-========================================================= */
+========================================= */
 @media (prefers-reduced-motion: reduce) {
+  .admin-dashboard,
+  .admin-dashboard::before,
+  .admin-dashboard::after,
   .admin-dashboard *,
   .admin-dashboard *::before,
   .admin-dashboard *::after {
     animation: none !important;
     transition: none !important;
-    scroll-behavior: auto !important;
   }
 }/*# sourceMappingURL=AdminDashboard.css.map */

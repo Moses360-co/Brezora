@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
-import "./Navbar.scss";
+import "./styles/Navbar.scss";
 import BrezoraLogo from "./BrezoraLogo.png";
 
 import {
@@ -207,7 +207,7 @@ function Navbar() {
           {/* LOCATION */}
 
           <a
-            href="https://www.google.com/maps/dir/9.9248537,78.1450406/10.2657783,77.487645/"
+            href="https://www.google.com/maps/dir//No+7,+BreeZora+Stay,+suja+garden,+kodaikanal,+Attuvampatti,+Kodaikanal,+Tamil+Nadu+624101/@10.2658293,77.485112,17z/data=!4m18!1m8!3m7!1s0x3b076759176854dd:0x9e651e75d2f14746!2sBreeZora+Stay!8m2!3d10.2658757!4d77.4876395!15sCllCcmVlWm9yYSBTdGF5LCBObyA3LCBzdWphIGdhcmRlbiwga29kYWlrYW5hbCwgQXR0dXZhbXBhdHRpLCBLb2RhaWthbmFsLCBUYW1pbCBOYWR1IDYyNDEwMZIBEnByaXZhdGVfZ3Vlc3Rfcm9vbeABAA!16s%2Fg%2F11xl_8z5xh!4m8!1m0!1m5!1m1!1s0x3b076759176854dd:0x9e651e75d2f14746!2m2!1d77.4876395!2d10.2658757!3e0?hl=en&entry=ttu&g_ep=EgoyMDI2MDkyMy4wIKXMDSoASAFQAw%3D%3D"
             target="_blank"
             rel="noopener noreferrer"
             className="glass-icon"
