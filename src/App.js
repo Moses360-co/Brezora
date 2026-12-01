@@ -15,20 +15,11 @@ import Footer from "./Components/Footer";
 import AdminLogin from "./Admin/AdminLogin";
 import AdminDashboard from "./Admin/AdminDashboard";
 import ProtectedRoute from "./ProtectedRoute/ProtectedRoute";
-import GoogleReviews from "./Components/GoogleReviews";
 
 function App() {
   return (
     <BrowserRouter>
-      {/* ==============================
-          NAVBAR
-      ============================== */}
-
       <Navbar />
-
-      {/* ==============================
-          ROUTES
-      ============================== */}
 
       <Routes>
         {/* HOME */}
@@ -38,22 +29,13 @@ function App() {
         <Route path="/about" element={<About />} />
 
         {/* SERVICES */}
-        <Route
-          path="/services"
-          element={<Services />}
-        />
+        <Route path="/services" element={<Services />} />
 
         {/* CONTACT */}
-        <Route
-          path="/contact"
-          element={<Contact />}
-        />
+        <Route path="/contact" element={<Contact />} />
 
         {/* ADMIN LOGIN */}
-        <Route
-          path="/admin"
-          element={<AdminLogin />}
-        />
+        <Route path="/admin" element={<AdminLogin />} />
 
         {/* ADMIN DASHBOARD */}
         <Route
@@ -66,16 +48,8 @@ function App() {
         />
 
         {/* FALLBACK */}
-        <Route
-          path="*"
-          element={<Home />}
-        />
+        <Route path="*" element={<Home />} />
       </Routes>
-
-      {/* ==============================
-          FOOTER
-      ============================== */}
-    
 
       <Footer />
     </BrowserRouter>

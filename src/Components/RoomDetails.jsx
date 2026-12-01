@@ -34,7 +34,10 @@ function RoomDetails({ room, onBack }) {
     setCurrentImage(0);
   }, [room?.id, room?.title]);
 
-  // Keep the selected index within the image range.
+  // =========================================
+  // KEEP IMAGE INDEX VALID
+  // =========================================
+
   useEffect(() => {
     if (currentImage >= images.length) {
       setCurrentImage(0);
@@ -66,11 +69,11 @@ function RoomDetails({ room, onBack }) {
   }, [images.length]);
 
   // =========================================
-  // AUTO SLIDER
+  // AUTO IMAGE SLIDER
   // =========================================
 
   useEffect(() => {
-    if (!room || images.length <= 1) return undefined;
+    if (images.length <= 1) return undefined;
 
     const interval = setInterval(() => {
       setCurrentImage((previous) =>
@@ -78,7 +81,9 @@ function RoomDetails({ room, onBack }) {
       );
     }, 5000);
 
-    return () => clearInterval(interval);
+    return () => {
+      clearInterval(interval);
+    };
   }, [room?.id, images.length]);
 
   // =========================================
@@ -200,9 +205,7 @@ function RoomDetails({ room, onBack }) {
 
         <div className="room-details-container">
 
-          {/* =====================================
-              IMAGE GALLERY
-          ===================================== */}
+          {/* IMAGE GALLERY */}
 
           <div className="room-gallery glass-card">
 
@@ -216,8 +219,6 @@ function RoomDetails({ room, onBack }) {
                   aria-label="Room image gallery"
                 >
 
-                  {/* IMAGE SLIDES */}
-
                   <div className="room-image-slider">
                     {images.map((image, index) => (
                       <img
@@ -228,13 +229,11 @@ function RoomDetails({ room, onBack }) {
                             : "room-slide"
                         }
                         src={image}
-                        alt={`${room.title} - Image ${index + 1}`}
+                        alt={`${room.title || "Brezora room"} - View ${index + 1}`}
                         draggable="false"
                       />
                     ))}
                   </div>
-
-                  {/* IMAGE OVERLAY */}
 
                   <div className="image-overlay" />
 
@@ -302,7 +301,7 @@ function RoomDetails({ room, onBack }) {
                               : "slider-dot"
                           }
                           onClick={() => selectImage(index)}
-                          aria-label={`Go to image ${index + 1}`}
+                          aria-label={`Go to view ${index + 1}`}
                           aria-current={
                             currentImage === index ? "true" : undefined
                           }
@@ -324,11 +323,11 @@ function RoomDetails({ room, onBack }) {
                           currentImage === index ? "active" : ""
                         }`}
                         onClick={() => selectImage(index)}
-                        aria-label={`View image ${index + 1}`}
+                        aria-label={`View room angle ${index + 1}`}
                       >
                         <img
                           src={image}
-                          alt={`${room.title} thumbnail ${index + 1}`}
+                          alt={`${room.title || "Brezora room"} - thumbnail ${index + 1}`}
                           draggable="false"
                         />
                       </button>
@@ -337,19 +336,16 @@ function RoomDetails({ room, onBack }) {
                 )}
               </>
             ) : (
-              /* NO IMAGE */
-
               <div className="no-room-image">
                 <div className="no-image-icon">🏡</div>
                 <h3>Brezora</h3>
                 <p>No images available</p>
               </div>
             )}
+
           </div>
 
-          {/* =====================================
-              ROOM INFORMATION
-          ===================================== */}
+          {/* ROOM INFORMATION */}
 
           <div className="room-details-info glass-card">
 
@@ -468,6 +464,7 @@ function RoomDetails({ room, onBack }) {
             </div>
 
           </div>
+
         </div>
       </div>
     </section>

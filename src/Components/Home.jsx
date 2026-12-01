@@ -37,7 +37,6 @@ const services = [
 
 // ========================================
 // GUEST REVIEWS
-// Replace sample reviews with real reviews.
 // ========================================
 
 const reviews = [
@@ -140,8 +139,6 @@ function GoogleReviews() {
     <section className="google-reviews-section">
       <div className="reviews-container">
 
-        {/* HEADER */}
-
         <div className="reviews-heading">
           <span className="home-section-label">
             GUEST EXPERIENCES
@@ -154,8 +151,6 @@ function GoogleReviews() {
             Discover the experiences shared by our guests.
           </p>
         </div>
-
-        {/* GOOGLE RATING */}
 
         <div className="google-rating">
           <div className="google-logo">
@@ -172,14 +167,11 @@ function GoogleReviews() {
           </div>
         </div>
 
-        {/* REVIEW SLIDER */}
-
         <div
           className="reviews-slider"
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
-
           <button
             type="button"
             className="review-arrow"
@@ -194,7 +186,6 @@ function GoogleReviews() {
             key={reviews[activeReview].id}
           >
             <div className="review-profile">
-
               <div className="review-avatar">
                 {reviews[activeReview].initial}
               </div>
@@ -227,10 +218,7 @@ function GoogleReviews() {
           >
             &#10095;
           </button>
-
         </div>
-
-        {/* REVIEW DOTS */}
 
         <div className="review-dots">
           {reviews.map((review, index) => (
@@ -240,7 +228,9 @@ function GoogleReviews() {
               className={activeReview === index ? "active" : ""}
               onClick={() => setActiveReview(index)}
               aria-label={`Show review ${index + 1}`}
-              aria-current={activeReview === index ? "true" : undefined}
+              aria-current={
+                activeReview === index ? "true" : undefined
+              }
             />
           ))}
         </div>
@@ -298,9 +288,11 @@ function Home() {
   // ========================================
 
   useEffect(() => {
+    const audioElement = audioRef.current;
+
     return () => {
-      if (audioRef.current) {
-        audioRef.current.pause();
+      if (audioElement) {
+        audioElement.pause();
       }
     };
   }, []);
@@ -376,7 +368,6 @@ function Home() {
 
   return (
     <>
-
       {/* BACKGROUND MUSIC */}
 
       <audio
@@ -432,22 +423,17 @@ function Home() {
           backgroundImage: `url("${bgImage}")`,
         }}
       >
-
         <div className="home-overlay">
 
           {selectedRoom ? (
-
             <div className="room-details-wrapper">
               <RoomDetails
                 room={selectedRoom}
                 onBack={handleBack}
               />
             </div>
-
           ) : (
-
             <>
-
               {/* GOOGLE REVIEWS */}
 
               <GoogleReviews />
@@ -455,7 +441,6 @@ function Home() {
               {/* ROOM LIST */}
 
               <section className="room-list">
-
                 <div className="room-heading">
                   <span className="home-section-label">
                     BREZORA
@@ -470,7 +455,6 @@ function Home() {
                 </div>
 
                 {rooms.length === 0 ? (
-
                   <div className="no-rooms">
                     <div className="no-rooms-icon">🏡</div>
 
@@ -478,11 +462,8 @@ function Home() {
 
                     <p>Please check again later.</p>
                   </div>
-
                 ) : (
-
                   <div className="rooms-grid">
-
                     {rooms.map((room) => {
                       const isUnavailable = room.available === false;
 
@@ -493,9 +474,7 @@ function Home() {
                           }`}
                           key={room.id}
                         >
-
                           <div className="room-image">
-
                             {room.image ? (
                               <img
                                 src={room.image}
@@ -518,11 +497,9 @@ function Home() {
                                 ? "Already Booked"
                                 : "Available"}
                             </div>
-
                           </div>
 
                           <div className="room-info">
-
                             <h2>{room.title}</h2>
 
                             <p className="room-description">
@@ -550,23 +527,17 @@ function Home() {
                                 This room is already booked.
                               </div>
                             )}
-
                           </div>
-
                         </article>
                       );
                     })}
-
                   </div>
-
                 )}
-
               </section>
 
               {/* SERVICES */}
 
               <section className="services-section">
-
                 <div className="services-heading">
                   <span className="home-section-label">
                     EXPERIENCES
@@ -580,14 +551,11 @@ function Home() {
                 </div>
 
                 <div className="services-grid">
-
                   {services.map((service) => (
-
                     <article
                       className="service-card"
                       key={service.title}
                     >
-
                       <div className="service-image">
                         <img
                           src={service.img}
@@ -601,13 +569,11 @@ function Home() {
                       </div>
 
                       <div className="service-info">
-
                         <h3>{service.title}</h3>
 
                         <p>{service.desc}</p>
 
                         <div className="service-bottom">
-
                           <strong>{service.price}</strong>
 
                           <a
@@ -620,17 +586,11 @@ function Home() {
                             WhatsApp
                             <span aria-hidden="true"> ↗</span>
                           </a>
-
                         </div>
-
                       </div>
-
                     </article>
-
                   ))}
-
                 </div>
-
               </section>
 
               {/* VIDEO SECTION */}
@@ -638,15 +598,11 @@ function Home() {
               <section className="home-video-section">
                 <Vedio />
               </section>
-
             </>
-
           )}
 
         </div>
-
       </section>
-
     </>
   );
 }
