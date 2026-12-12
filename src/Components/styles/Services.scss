@@ -1,12 +1,17 @@
 /* =========================================
    BREZORA SERVICES
-   Same About Page Theme
-   Luxury Glassmorphism
+   Luxury Teal + Gold Glassmorphism
+   Fully Responsive Design
 ========================================= */
+
+// COLORS
 
 $primary: #0f766e;
 $primary-light: #14b8a6;
+$primary-dark: #064e49;
+
 $accent: #d4af37;
+$accent-light: #f5d778;
 
 $text: #f8fafc;
 $text-soft: rgba(255, 255, 255, 0.88);
@@ -38,10 +43,10 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
   background:
     linear-gradient(
-      rgba(3, 18, 17, 0.82),
-      rgba(3, 18, 17, 0.82)
+      rgba(3, 18, 17, 0.84),
+      rgba(3, 18, 17, 0.84)
     ),
-   url("../../assets/bg.jpg")center center / cover no-repeat;
+    url("../../assets/bg.jpg") center center / cover no-repeat;
 
   background-attachment: fixed;
 
@@ -137,8 +142,7 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
     letter-spacing: -1.5px;
 
-    text-shadow:
-      0 5px 25px rgba(0, 0, 0, 0.45);
+    text-shadow: 0 5px 25px rgba(0, 0, 0, 0.45);
 
     span {
       color: $primary-light;
@@ -185,8 +189,7 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
       $accent
     );
 
-    box-shadow:
-      0 0 15px rgba(20, 184, 166, 0.35);
+    box-shadow: 0 0 15px rgba(20, 184, 166, 0.35);
   }
 }
 
@@ -199,6 +202,8 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   display: grid;
 
   grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  align-items: stretch;
 
   gap: 28px;
 
@@ -250,7 +255,6 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
     box-shadow 0.55s ease,
     background 0.4s ease;
 
-
   /* Glass highlight */
 
   &::before {
@@ -271,7 +275,6 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
       transparent
     );
   }
-
 
   /* Teal glow */
 
@@ -299,8 +302,7 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
     transition: opacity 0.5s ease;
   }
 
-
-  /* Interactive hover */
+  /* Hover */
 
   &:hover {
     transform: translateY(-8px);
@@ -330,12 +332,6 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
       background: rgba(20, 184, 166, 0.18);
     }
 
-    .service-arrow {
-      transform: translate(4px, -4px);
-
-      color: $accent;
-    }
-
     .service-line {
       width: 75px;
     }
@@ -360,7 +356,6 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   margin-bottom: 28px;
 }
 
-
 .service-number {
   color: rgba(255, 255, 255, 0.55);
 
@@ -382,6 +377,8 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
   width: 65px;
   height: 65px;
+
+  flex-shrink: 0;
 
   border: 1px solid rgba(255, 255, 255, 0.20);
 
@@ -438,6 +435,112 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
 
 /* =========================================
+   SERVICE PRICE
+========================================= */
+
+.service-price {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  max-width: 260px;
+
+  margin-top: 22px;
+  padding: 13px 17px;
+
+  border: 1px solid rgba(212, 175, 55, 0.35);
+
+  border-radius: 13px;
+
+  background: rgba(212, 175, 55, 0.09);
+
+  span {
+    color: $text-muted;
+
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  strong {
+    color: $accent-light;
+
+    font-size: 22px;
+    font-weight: 750;
+
+    letter-spacing: 0.3px;
+  }
+}
+
+
+/* =========================================
+   TOUR PLACES
+========================================= */
+
+.service-places {
+  margin-top: 23px;
+
+  padding: 18px;
+
+  border: 1px solid rgba(255, 255, 255, 0.13);
+
+  border-radius: 16px;
+
+  background: rgba(0, 0, 0, 0.13);
+
+  h3 {
+    margin: 0 0 15px;
+
+    color: $accent-light;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    letter-spacing: 0.7px;
+  }
+
+  ul {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 11px 15px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 7px;
+
+    min-width: 0;
+
+    color: $text-soft;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+
+    transition: color 0.3s ease;
+
+    span {
+      flex-shrink: 0;
+
+      font-size: 11px;
+    }
+
+    &:hover {
+      color: $accent-light;
+    }
+  }
+}
+
+
+/* =========================================
    CARD FOOTER
 ========================================= */
 
@@ -446,15 +549,18 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   align-items: center;
   justify-content: space-between;
 
+  gap: 15px;
+
   margin-top: 25px;
 }
-
 
 .service-line {
   display: block;
 
   width: 42px;
   height: 2px;
+
+  flex-shrink: 0;
 
   border-radius: 10px;
 
@@ -468,23 +574,79 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 
-.service-arrow {
-  display: flex;
+/* =========================================
+   WHATSAPP CONTACT BUTTON
+========================================= */
+
+.service-contact-btn {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
 
-  width: 33px;
-  height: 33px;
+  gap: 10px;
 
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  min-height: 43px;
 
-  border-radius: 50%;
+  padding: 11px 19px;
 
-  color: $text-soft;
+  border: 1px solid rgba(20, 184, 166, 0.45);
 
-  font-size: 18px;
+  border-radius: 30px;
 
-  transition: all 0.4s $ease-smooth;
+  background: linear-gradient(
+    135deg,
+    rgba(15, 118, 110, 0.85),
+    rgba(20, 184, 166, 0.75)
+  );
+
+  color: #ffffff;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: 0.3px;
+
+  text-decoration: none;
+
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+
+  transition:
+    transform 0.35s $ease-smooth,
+    background 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+
+  span {
+    font-size: 17px;
+
+    transition: transform 0.35s $ease-smooth;
+  }
+
+  &:hover {
+    transform: translateY(-3px);
+
+    border-color: $accent;
+
+    background: linear-gradient(
+      135deg,
+      $primary,
+      $primary-light
+    );
+
+    box-shadow:
+      0 12px 28px rgba(20, 184, 166, 0.25);
+
+    color: #ffffff;
+
+    span {
+      transform: translate(3px, -3px);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid $accent-light;
+    outline-offset: 4px;
+  }
 }
 
 
@@ -532,7 +694,6 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
 
-
 @keyframes servicesHeadingReveal {
   from {
     opacity: 0;
@@ -544,7 +705,6 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
     transform: translateY(0);
   }
 }
-
 
 @keyframes serviceCardReveal {
   from {
@@ -564,7 +724,6 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 ========================================= */
 
 @media (max-width: 1024px) {
-
   .services-page {
     padding: 70px 25px;
   }
@@ -578,6 +737,9 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
     min-height: 245px;
   }
 
+  .service-places ul {
+    grid-template-columns: 1fr;
+  }
 }
 
 
@@ -586,7 +748,6 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 ========================================= */
 
 @media (max-width: 768px) {
-
   .services-page {
     min-height: auto;
 
@@ -643,10 +804,13 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
     font-size: 13px;
   }
 
+  .service-places ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .services-bottom {
     margin-top: 45px;
   }
-
 }
 
 
@@ -655,7 +819,6 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 ========================================= */
 
 @media (max-width: 480px) {
-
   .services-page {
     padding: 42px 14px 50px;
   }
@@ -711,6 +874,28 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
     line-height: 1.8;
   }
 
+  .service-price {
+    max-width: 100%;
+
+    strong {
+      font-size: 20px;
+    }
+  }
+
+  .service-places {
+    padding: 15px;
+
+    ul {
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+  }
+
+  .service-contact-btn {
+    padding: 10px 15px;
+
+    font-size: 11px;
+  }
 }
 
 
@@ -719,7 +904,6 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 ========================================= */
 
 @media (max-width: 350px) {
-
   .services-page {
     padding: 35px 10px 40px;
   }
@@ -749,6 +933,13 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
     font-size: 11.5px;
   }
 
+  .service-contact-btn {
+    gap: 6px;
+
+    padding: 9px 12px;
+
+    font-size: 10px;
+  }
 }
 
 
@@ -757,7 +948,6 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 ========================================= */
 
 @media (hover: none) {
-
   .service-card:hover {
     transform: none;
   }
@@ -766,6 +956,9 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
     transform: none;
   }
 
+  .service-contact-btn:hover {
+    transform: none;
+  }
 }
 
 
@@ -774,7 +967,6 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
-
   .services-page,
   .services-heading,
   .service-card {
@@ -783,9 +975,9 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
   .service-card,
   .service-icon,
-  .service-arrow,
-  .service-line {
+  .service-line,
+  .service-contact-btn,
+  .service-contact-btn span {
     transition: none !important;
   }
-
 }

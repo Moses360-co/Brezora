@@ -132,8 +132,8 @@ function Navbar() {
           </div>
 
           <div className="brand-text">
-            <h2>BREZORA</h2>
-            <span>COTTAGE</span>
+            <h2>BREEZORA STAY</h2>
+            <span>Stay Easy. Book Smart.</span>
           </div>
         </button>
 

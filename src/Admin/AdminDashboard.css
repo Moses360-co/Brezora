@@ -1,11 +1,11 @@
 @charset "UTF-8";
 /* =========================================
    BREZORA ADMIN DASHBOARD
-   Teal + Gold Luxury Glassmorphism
+   Luxury Teal + Gold Glassmorphism
    Fully Responsive Design
 ========================================= */
 /* =========================================
-   GLOBAL BOX SIZING
+   GLOBAL
 ========================================= */
 .admin-dashboard,
 .admin-dashboard *,
@@ -14,9 +14,6 @@
   box-sizing: border-box;
 }
 
-/* =========================================
-   MAIN DASHBOARD
-========================================= */
 .admin-dashboard {
   position: relative;
   isolation: isolate;
@@ -26,15 +23,10 @@
   overflow: hidden;
   color: #f8fafc;
   font-family: "Inter", "Poppins", Arial, sans-serif;
-  background: radial-gradient(circle at 10% 10%, rgba(20, 184, 166, 0.13), transparent 30%), radial-gradient(circle at 90% 85%, rgba(212, 175, 55, 0.1), transparent 28%), linear-gradient(135deg, #052e2b, #073f3a, #082f2d);
-  animation: dashboardReveal 0.8s ease both;
+  background: radial-gradient(circle at 10% 10%, rgba(20, 184, 166, 0.14), transparent 30%), radial-gradient(circle at 90% 85%, rgba(212, 175, 55, 0.1), transparent 28%), linear-gradient(135deg, #052e2b, #073f3a, #082f2d);
+  animation: dashboardReveal 0.7s ease both;
 }
-
-/* =========================================
-   BACKGROUND GLOW
-========================================= */
-.admin-dashboard::before,
-.admin-dashboard::after {
+.admin-dashboard::before, .admin-dashboard::after {
   content: "";
   position: absolute;
   z-index: -1;
@@ -45,13 +37,11 @@
   pointer-events: none;
   animation: adminGlow 12s ease-in-out infinite;
 }
-
 .admin-dashboard::before {
   top: -180px;
   left: -170px;
   background: rgba(20, 184, 166, 0.17);
 }
-
 .admin-dashboard::after {
   right: -180px;
   bottom: -160px;
@@ -73,16 +63,15 @@
   max-width: 1200px;
   margin: 0 auto 25px;
   padding: 27px 30px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.17);
   border-radius: 25px;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.09);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
   box-shadow: 0 20px 55px rgba(0, 0, 0, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.12);
-  animation: adminSlideDown 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: slideDown 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* BRAND */
 .admin-brand {
   min-width: 0;
 }
@@ -128,7 +117,7 @@
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease, box-shadow 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .admin-logout span {
   font-size: 17px;
@@ -141,27 +130,42 @@
 .admin-logout:active {
   transform: scale(0.97);
 }
+.admin-logout:focus-visible {
+  outline: 2px solid #f5d778;
+  outline-offset: 3px;
+}
 
 /* =========================================
-   ERROR MESSAGE
+   ALERT MESSAGES
 ========================================= */
-.admin-error {
+.admin-error,
+.admin-success {
   position: relative;
   z-index: 1;
   width: 100%;
   max-width: 1200px;
   margin: 0 auto 18px;
   padding: 14px 18px;
-  border: 1px solid rgba(239, 100, 100, 0.35);
   border-radius: 13px;
+  font-size: 13px;
+  font-weight: 600;
+  animation: slideDown 0.4s ease both;
+}
+
+.admin-error {
+  border: 1px solid rgba(239, 100, 100, 0.35);
   color: #fecaca;
   background: rgba(127, 29, 29, 0.28);
-  font-size: 13px;
-  animation: adminSlideDown 0.4s ease both;
+}
+
+.admin-success {
+  border: 1px solid rgba(20, 184, 166, 0.35);
+  color: #99f6e4;
+  background: rgba(15, 118, 110, 0.25);
 }
 
 /* =========================================
-   STATISTICS GRID
+   STATISTICS
 ========================================= */
 .admin-statistics {
   position: relative;
@@ -174,39 +178,36 @@
   margin: 0 auto 25px;
 }
 
-/* =========================================
-   STAT CARD
-========================================= */
 .admin-stat-card {
-  position: relative;
   display: flex;
   align-items: center;
   gap: 18px;
   min-width: 0;
   padding: 24px;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.17);
   border-radius: 22px;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.09);
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
   box-shadow: 0 15px 40px rgba(0, 0, 0, 0.17), inset 0 1px 1px rgba(255, 255, 255, 0.1);
-  animation: adminCardReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), background 0.4s ease, border-color 0.4s ease;
+  animation: cardReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.admin-stat-card:nth-child(1) {
+  animation-delay: 100ms;
 }
 .admin-stat-card:nth-child(2) {
-  animation-delay: 0.12s;
+  animation-delay: 200ms;
 }
 .admin-stat-card:nth-child(3) {
-  animation-delay: 0.24s;
+  animation-delay: 300ms;
 }
 .admin-stat-card:hover {
   transform: translateY(-6px);
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.14);
   border-color: rgba(20, 184, 166, 0.38);
 }
 
-/* STAT ICON */
 .stat-icon {
   display: flex;
   align-items: center;
@@ -222,7 +223,6 @@
   font-weight: 800;
 }
 
-/* STAT DETAILS */
 .stat-details {
   display: flex;
   flex-direction: column;
@@ -233,7 +233,6 @@
   color: rgba(255, 255, 255, 0.68);
   font-size: 13px;
   font-weight: 550;
-  line-height: 1.4;
 }
 .stat-details strong {
   color: #fff;
@@ -242,7 +241,6 @@
   line-height: 1;
 }
 
-/* AVAILABLE */
 .admin-stat-card.available .stat-icon {
   color: #5eead4;
   background: rgba(20, 184, 166, 0.12);
@@ -252,7 +250,6 @@
   color: #5eead4;
 }
 
-/* UNAVAILABLE */
 .admin-stat-card.unavailable .stat-icon {
   color: #fca5a5;
   background: rgba(239, 68, 68, 0.1);
@@ -272,13 +269,13 @@
   max-width: 1200px;
   margin: 0 auto;
   padding: 30px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.17);
   border-radius: 27px;
   background: rgba(255, 255, 255, 0.085);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
   box-shadow: 0 20px 65px rgba(0, 0, 0, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.1);
-  animation: adminCardReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: cardReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* =========================================
@@ -316,7 +313,6 @@
   letter-spacing: 2.5px;
 }
 
-/* ROOM COUNT */
 .room-count {
   flex-shrink: 0;
   padding: 10px 16px;
@@ -349,14 +345,14 @@
   gap: 20px;
   width: 100%;
   min-width: 0;
-  padding: 18px 22px;
+  padding: 22px;
   border: 1px solid rgba(255, 255, 255, 0.17);
   border-radius: 21px;
   background: linear-gradient(120deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.045));
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.08);
-  animation: adminRoomReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: roomReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: calc(var(--room-index, 0) * 80ms);
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, background 0.35s ease, box-shadow 0.4s ease;
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .admin-room-card:hover {
   transform: translateY(-4px);
@@ -364,8 +360,6 @@
   background: rgba(255, 255, 255, 0.12);
   box-shadow: 0 17px 38px rgba(0, 0, 0, 0.19), 0 0 20px rgba(20, 184, 166, 0.07);
 }
-
-/* UNAVAILABLE ROOM */
 .admin-room-card.admin-room-unavailable {
   border-color: rgba(239, 100, 100, 0.25);
   background: linear-gradient(120deg, rgba(239, 68, 68, 0.075), rgba(255, 255, 255, 0.045));
@@ -403,44 +397,125 @@
    ROOM INFORMATION
 ========================================= */
 .admin-room-info {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
   min-width: 0;
 }
 .admin-room-info h3 {
-  margin: 0 0 8px;
+  margin: 0;
   color: #fff;
-  font-size: 17px;
-  font-weight: 700;
+  font-size: 18px;
+  font-weight: 750;
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
-.admin-room-info p {
-  margin: 0;
+.admin-room-info > p {
+  margin: -5px 0 0;
   color: #f5d778;
   font-size: 14px;
-  font-weight: 700;
-}
-.admin-room-info p span {
-  color: rgba(255, 255, 255, 0.68);
-  font-size: 11px;
-  font-weight: 500;
+  font-weight: 750;
+  line-height: 1.5;
 }
 
 /* =========================================
-   ROOM ACTION
+   TITLE AND PRICE INPUT
+========================================= */
+.admin-price-action {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 100%;
+  min-width: 0;
+}
+.admin-price-action label {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+.admin-price-action input {
+  width: 100%;
+  min-width: 0;
+  height: 43px;
+  padding: 0 13px;
+  border: 1px solid rgba(255, 255, 255, 0.19);
+  border-radius: 11px;
+  outline: none;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.16);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+.admin-price-action input::-moz-placeholder {
+  color: rgba(255, 255, 255, 0.38);
+}
+.admin-price-action input::placeholder {
+  color: rgba(255, 255, 255, 0.38);
+}
+.admin-price-action input:focus {
+  border-color: #14b8a6;
+  background: rgba(0, 0, 0, 0.24);
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.13);
+}
+.admin-price-action input[type=number] {
+  -webkit-appearance: textfield;
+          appearance: textfield;
+  -moz-appearance: textfield;
+}
+.admin-price-action input[type=number]::-webkit-inner-spin-button, .admin-price-action input[type=number]::-webkit-outer-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+          appearance: none;
+}
+
+/* =========================================
+   SAVE TITLE / PRICE BUTTON
+========================================= */
+.save-price-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 40px;
+  padding: 10px 14px;
+  border: 1px solid rgba(245, 215, 120, 0.35);
+  border-radius: 10px;
+  color: #1b302b;
+  background: linear-gradient(135deg, #f5d778, #d4af37);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.save-price-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(212, 175, 55, 0.22);
+  filter: brightness(1.07);
+}
+.save-price-button:active {
+  transform: scale(0.97);
+}
+.save-price-button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   AVAILABILITY MANAGEMENT
 ========================================= */
 .admin-room-action {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 10px;
+  gap: 12px;
   width: 190px;
   min-width: 0;
   margin-left: auto;
 }
 
-/* =========================================
-   ROOM STATUS
-========================================= */
 .room-status {
   display: inline-flex;
   align-items: center;
@@ -459,7 +534,6 @@
   border-radius: 50%;
 }
 
-/* AVAILABLE STATUS */
 .available-status {
   color: #5eead4;
 }
@@ -468,7 +542,6 @@
   box-shadow: 0 0 10px rgba(94, 234, 212, 0.7);
 }
 
-/* UNAVAILABLE STATUS */
 .unavailable-status {
   color: #fca5a5;
 }
@@ -477,25 +550,22 @@
   box-shadow: 0 0 10px rgba(248, 113, 113, 0.6);
 }
 
-/* =========================================
-   AVAILABILITY BUTTON
-========================================= */
 .availability-button {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 190px;
+  width: 100%;
   min-width: 0;
-  height: 45px;
-  padding: 0 12px;
+  height: 43px;
+  padding: 0 10px;
   border: 1px solid transparent;
-  border-radius: 13px;
+  border-radius: 11px;
   color: #fff;
   font-size: 11px;
   font-weight: 750;
   white-space: nowrap;
   cursor: pointer;
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, background 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .availability-button:hover {
   transform: translateY(-3px);
@@ -507,8 +577,6 @@
   outline: 2px solid #f5d778;
   outline-offset: 3px;
 }
-
-/* MAKE AVAILABLE */
 .availability-button.enable {
   border-color: rgba(94, 234, 212, 0.35);
   background: linear-gradient(135deg, #14b8a6, #0f766e);
@@ -517,8 +585,6 @@
 .availability-button.enable:hover {
   box-shadow: 0 12px 28px rgba(20, 184, 166, 0.32);
 }
-
-/* MARK UNAVAILABLE */
 .availability-button.disable {
   border-color: rgba(248, 113, 113, 0.35);
   background: linear-gradient(135deg, #ef6464, #dc2626);
@@ -591,30 +657,30 @@
     opacity: 1;
   }
 }
-@keyframes adminSlideDown {
+@keyframes slideDown {
   from {
     opacity: 0;
-    transform: translateY(-22px);
+    transform: translateY(-20px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
-@keyframes adminCardReveal {
+@keyframes cardReveal {
   from {
     opacity: 0;
-    transform: translateY(25px);
+    transform: translateY(22px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
-@keyframes adminRoomReveal {
+@keyframes roomReveal {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(18px);
   }
   to {
     opacity: 1;
@@ -630,31 +696,23 @@
   }
 }
 /* =========================================
-   TABLET — 1024px
+   LARGE TABLET — 1100px
 ========================================= */
-@media (max-width: 1024px) {
-  .admin-dashboard {
-    padding: 85px 20px 40px;
-  }
-  .admin-room-section {
-    padding: 25px;
-  }
+@media (max-width: 1100px) {
   .admin-room-card {
-    grid-template-columns: 68px minmax(0, 1fr) 175px;
+    grid-template-columns: 65px minmax(0, 1fr) 170px;
     gap: 15px;
-    padding: 17px;
   }
   .admin-room-number {
-    width: 68px;
-    height: 68px;
+    width: 65px;
+    height: 65px;
   }
-  .admin-room-action,
-  .availability-button {
-    width: 175px;
+  .admin-room-action {
+    width: 170px;
   }
 }
 /* =========================================
-   SMALL TABLET — 850px
+   TABLET — 850px
 ========================================= */
 @media (max-width: 850px) {
   .admin-statistics {
@@ -671,15 +729,13 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) 180px;
     align-items: center;
-    width: 100%;
     gap: 15px;
-  }
-  .availability-button {
-    width: 180px;
+    width: 100%;
+    margin: 0;
   }
 }
 /* =========================================
-   TABLET / MOBILE — 768px
+   SMALL TABLET — 768px
 ========================================= */
 @media (max-width: 768px) {
   .admin-dashboard {
@@ -703,7 +759,6 @@
     min-height: 100svh;
     padding: calc(65px + env(safe-area-inset-top)) 12px calc(30px + env(safe-area-inset-bottom));
   }
-  /* HEADER */
   .admin-dashboard-header {
     flex-direction: column;
     align-items: stretch;
@@ -790,10 +845,20 @@
   .admin-room-info h3 {
     font-size: 14px;
   }
-  .admin-room-info p {
+  .admin-room-info > p {
     font-size: 12px;
   }
-  /* ACTION */
+  /* TITLE AND PRICE */
+  .admin-price-action {
+    gap: 8px;
+  }
+  .admin-price-action input {
+    height: 44px;
+  }
+  .save-price-button {
+    min-height: 42px;
+  }
+  /* AVAILABILITY */
   .admin-room-action {
     grid-template-columns: 1fr;
     grid-column: 1/-1;
@@ -840,7 +905,7 @@
   .admin-room-info h3 {
     font-size: 13px;
   }
-  .admin-room-info p {
+  .admin-room-info > p {
     font-size: 11px;
   }
   .availability-button {
@@ -878,7 +943,7 @@
   .admin-room-info h3 {
     font-size: 12px;
   }
-  .admin-room-info p {
+  .admin-room-info > p {
     font-size: 10px;
   }
   .stat-icon {
@@ -896,7 +961,8 @@
   .admin-stat-card:hover,
   .admin-room-card:hover,
   .admin-logout:hover,
-  .availability-button:hover {
+  .availability-button:hover,
+  .save-price-button:hover {
     transform: none;
   }
 }

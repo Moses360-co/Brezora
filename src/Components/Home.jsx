@@ -1,3 +1,4 @@
+
 import React, { useEffect, useRef, useState } from "react";
 
 import "./styles/Home.scss";
@@ -15,6 +16,13 @@ import bgImage from "../assets/bg.jpg";
 import { getRooms } from "../services/roomService";
 
 // ========================================
+// GOOGLE MAPS REVIEW LINK
+// ========================================
+
+const GOOGLE_REVIEW_LINK =
+  "https://www.google.com/maps/place/BreeZora+Stay/@10.2781323,77.483412,18z/data=!4m18!1m9!3m8!1s0x3b076759176854dd:0x9e651e75d2f14746!2sBreeZora+Stay!8m2!3d10.2658757!4d77.4876395!9m1!1b1!16s%2Fg%2F11xl_8z5xh!3m7!1s0x3b076759176854dd:0x9e651e75d2f14746!8m2!3d10.2658757!4d77.4876395!9m1!1b1!16s%2Fg%2F11xl_8z5xh?hl=en&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D";
+
+// ========================================
 // SERVICES
 // ========================================
 
@@ -22,15 +30,15 @@ const services = [
   {
     img: BBQ,
     title: "BBQ",
-    desc: "Enjoy a delicious BBQ experience with our grill setup.",
-    price: "₹1200",
+    desc: "Enjoy a tasty BBQ with our easy-to-use grill setup. Perfect for cooking and spending quality time with friends and family.",
+    price: "₹ 1200",
     text: "BBQ service",
   },
   {
     img: CampfireImg,
     title: "Campfire",
-    desc: "Enjoy a cozy evening around a beautiful campfire.",
-    price: "₹1200",
+    desc: "Relax around a warm campfire and enjoy a peaceful evening with family and friends.",
+    price: "₹ 1500",
     text: "Campfire service",
   },
 ];
@@ -42,11 +50,11 @@ const services = [
 const reviews = [
   {
     id: 1,
-    name: "Guest Review",
+    name: "handersonmoses360@gmail.com",
     rating: 5,
     date: "Recently",
     text: "Beautiful location with a peaceful atmosphere. A perfect place to relax and enjoy nature.",
-    initial: "G",
+    initial: "H",
   },
   {
     id: 2,
@@ -97,16 +105,23 @@ const Stars = ({ rating = 5 }) => (
 );
 
 // ========================================
-// GOOGLE REVIEWS
+// GOOGLE REVIEWS COMPONENT
 // ========================================
 
 function GoogleReviews() {
   const [activeReview, setActiveReview] = useState(0);
+
   const touchStartX = useRef(null);
+
+  const currentReview = reviews[activeReview];
+
+  // NEXT REVIEW
 
   const nextReview = () => {
     setActiveReview((prev) => (prev + 1) % reviews.length);
   };
+
+  // PREVIOUS REVIEW
 
   const previousReview = () => {
     setActiveReview(
@@ -114,9 +129,13 @@ function GoogleReviews() {
     );
   };
 
+  // TOUCH START
+
   const handleTouchStart = (event) => {
     touchStartX.current = event.touches[0].clientX;
   };
+
+  // TOUCH END
 
   const handleTouchEnd = (event) => {
     if (touchStartX.current === null) return;
@@ -125,11 +144,7 @@ function GoogleReviews() {
     const difference = touchStartX.current - touchEndX;
 
     if (Math.abs(difference) > 50) {
-      if (difference > 0) {
-        nextReview();
-      } else {
-        previousReview();
-      }
+      difference > 0 ? nextReview() : previousReview();
     }
 
     touchStartX.current = null;
@@ -138,6 +153,8 @@ function GoogleReviews() {
   return (
     <section className="google-reviews-section">
       <div className="reviews-container">
+
+        {/* HEADING */}
 
         <div className="reviews-heading">
           <span className="home-section-label">
@@ -151,6 +168,8 @@ function GoogleReviews() {
             Discover the experiences shared by our guests.
           </p>
         </div>
+
+        {/* GOOGLE RATING */}
 
         <div className="google-rating">
           <div className="google-logo">
@@ -167,11 +186,15 @@ function GoogleReviews() {
           </div>
         </div>
 
+        {/* REVIEW SLIDER */}
+
         <div
           className="reviews-slider"
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
+          {/* PREVIOUS BUTTON */}
+
           <button
             type="button"
             className="review-arrow"
@@ -181,34 +204,42 @@ function GoogleReviews() {
             &#10094;
           </button>
 
-          <article
-            className="review-card"
-            key={reviews[activeReview].id}
+          {/* REVIEW CARD */}
+
+          <a
+            href={GOOGLE_REVIEW_LINK}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="review-card review-card-link"
+            key={currentReview.id}
+            aria-label="Read guest reviews on Google Maps"
           >
             <div className="review-profile">
               <div className="review-avatar">
-                {reviews[activeReview].initial}
+                {currentReview.initial}
               </div>
 
               <div className="review-user">
-                <h3>{reviews[activeReview].name}</h3>
-                <span>{reviews[activeReview].date}</span>
+                <h3>{currentReview.name}</h3>
+                <span>{currentReview.date}</span>
               </div>
 
               <span className="google-small">G</span>
             </div>
 
-            <Stars rating={reviews[activeReview].rating} />
+            <Stars rating={currentReview.rating} />
 
             <p className="review-description">
-              {reviews[activeReview].text}
+              {currentReview.text}
             </p>
 
             <div className="review-footer">
               <span>Guest Review</span>
-              <span>BreZora Experience</span>
+              <span>View on Google ↗</span>
             </div>
-          </article>
+          </a>
+
+          {/* NEXT BUTTON */}
 
           <button
             type="button"
@@ -219,6 +250,8 @@ function GoogleReviews() {
             &#10095;
           </button>
         </div>
+
+        {/* REVIEW DOTS */}
 
         <div className="review-dots">
           {reviews.map((review, index) => (
@@ -258,10 +291,17 @@ function Home() {
   const loadRooms = () => {
     try {
       const data = getRooms();
-      setRooms(Array.isArray(data) ? data : []);
+
+      const roomList = Array.isArray(data) ? data : [];
+
+      setRooms(roomList);
+
+      return roomList;
     } catch (error) {
       console.error("Unable to load rooms:", error);
       setRooms([]);
+
+      return [];
     }
   };
 
@@ -273,13 +313,27 @@ function Home() {
     loadRooms();
 
     const handleRoomUpdate = () => {
-      loadRooms();
+      const updatedRooms = loadRooms();
+
+      // Update the currently selected room too
+      setSelectedRoom((previousRoom) => {
+        if (!previousRoom) return null;
+
+        return (
+          updatedRooms.find(
+            (room) => room.id === previousRoom.id
+          ) || null
+        );
+      });
     };
 
     window.addEventListener("roomsUpdated", handleRoomUpdate);
 
     return () => {
-      window.removeEventListener("roomsUpdated", handleRoomUpdate);
+      window.removeEventListener(
+        "roomsUpdated",
+        handleRoomUpdate
+      );
     };
   }, []);
 
@@ -342,12 +396,35 @@ function Home() {
 
   const handleBack = () => {
     setSelectedRoom(null);
+
     loadRooms();
 
     window.scrollTo({
       top: 0,
       behavior: "smooth",
     });
+  };
+
+  // ========================================
+  // FORMAT ROOM PRICE
+  // ========================================
+
+  const formatPrice = (price) => {
+    if (
+      price === null ||
+      price === undefined ||
+      price === ""
+    ) {
+      return "Contact Us";
+    }
+
+    const numericPrice = Number(price);
+
+    if (!Number.isFinite(numericPrice)) {
+      return String(price);
+    }
+
+    return `₹${numericPrice.toLocaleString("en-IN")}`;
   };
 
   // ========================================
@@ -389,7 +466,9 @@ function Home() {
         }`}
         onClick={toggleSound}
         aria-label={
-          soundEnabled ? "Pause background music" : "Play background music"
+          soundEnabled
+            ? "Pause background music"
+            : "Play background music"
         }
         aria-pressed={soundEnabled}
       >
@@ -403,7 +482,9 @@ function Home() {
           </span>
 
           <span className="music-subtitle">
-            {soundEnabled ? "Brezora ambience" : "Tap to start"}
+            {soundEnabled
+              ? "Brezora ambience"
+              : "Tap to start"}
           </span>
         </span>
 
@@ -456,7 +537,9 @@ function Home() {
 
                 {rooms.length === 0 ? (
                   <div className="no-rooms">
-                    <div className="no-rooms-icon">🏡</div>
+                    <div className="no-rooms-icon">
+                      🏡
+                    </div>
 
                     <h2>No rooms available</h2>
 
@@ -465,15 +548,20 @@ function Home() {
                 ) : (
                   <div className="rooms-grid">
                     {rooms.map((room) => {
-                      const isUnavailable = room.available === false;
+                      const isUnavailable =
+                        room.available === false;
 
                       return (
                         <article
                           className={`room-card ${
-                            isUnavailable ? "room-unavailable" : ""
+                            isUnavailable
+                              ? "room-unavailable"
+                              : ""
                           }`}
                           key={room.id}
                         >
+                          {/* ROOM IMAGE */}
+
                           <div className="room-image">
                             {room.image ? (
                               <img
@@ -488,9 +576,13 @@ function Home() {
                               </div>
                             )}
 
+                            {/* AVAILABILITY */}
+
                             <div
                               className={`availability-badge ${
-                                isUnavailable ? "unavailable" : "available"
+                                isUnavailable
+                                  ? "unavailable"
+                                  : "available"
                               }`}
                             >
                               {isUnavailable
@@ -498,6 +590,8 @@ function Home() {
                                 : "Available"}
                             </div>
                           </div>
+
+                          {/* ROOM INFORMATION */}
 
                           <div className="room-info">
                             <h2>{room.title}</h2>
@@ -507,18 +601,28 @@ function Home() {
                             </p>
 
                             <div className="room-meta">
-                              <span>🕙 {room.time}</span>
-                              <span>💰 {room.price}</span>
+                              <span>
+                                {room.time || "10:00 AM"}
+                              </span>
+
+                              <span>
+                                {formatPrice(room.price)}
+                              </span>
                             </div>
 
                             {!isUnavailable && (
                               <button
                                 type="button"
                                 className="view-room-btn"
-                                onClick={() => handleViewDetails(room)}
+                                onClick={() =>
+                                  handleViewDetails(room)
+                                }
                               >
                                 View Room Details
-                                <span aria-hidden="true"> →</span>
+
+                                <span aria-hidden="true">
+                                  →
+                                </span>
                               </button>
                             )}
 
@@ -556,6 +660,8 @@ function Home() {
                       className="service-card"
                       key={service.title}
                     >
+                      {/* SERVICE IMAGE */}
+
                       <div className="service-image">
                         <img
                           src={service.img}
@@ -567,6 +673,8 @@ function Home() {
                           Brezora Experience
                         </span>
                       </div>
+
+                      {/* SERVICE INFORMATION */}
 
                       <div className="service-info">
                         <h3>{service.title}</h3>
@@ -584,7 +692,10 @@ function Home() {
                             aria-label={`Book ${service.title} through WhatsApp`}
                           >
                             WhatsApp
-                            <span aria-hidden="true"> ↗</span>
+
+                            <span aria-hidden="true">
+                              ↗
+                            </span>
                           </a>
                         </div>
                       </div>
@@ -600,7 +711,6 @@ function Home() {
               </section>
             </>
           )}
-
         </div>
       </section>
     </>

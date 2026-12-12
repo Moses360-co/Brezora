@@ -1,3 +1,4 @@
+
 import React, {
   useCallback,
   useEffect,
@@ -81,9 +82,7 @@ function RoomDetails({ room, onBack }) {
       );
     }, 5000);
 
-    return () => {
-      clearInterval(interval);
-    };
+    return () => clearInterval(interval);
   }, [room?.id, images.length]);
 
   // =========================================
@@ -147,6 +146,22 @@ function RoomDetails({ room, onBack }) {
   const isUnavailable = room?.available === false;
 
   // =========================================
+  // ROOM PRICE
+  // =========================================
+
+  const roomPrice =
+    room?.price !== null &&
+    room?.price !== undefined &&
+    room?.price !== ""
+      ? Number(room.price)
+      : null;
+
+  const formattedPrice =
+    roomPrice !== null && Number.isFinite(roomPrice)
+      ? `₹${roomPrice.toLocaleString("en-IN")}`
+      : "Contact Us";
+
+  // =========================================
   // ROOM NOT FOUND
   // =========================================
 
@@ -164,8 +179,7 @@ function RoomDetails({ room, onBack }) {
             <h2>Room Not Found</h2>
 
             <p>
-              The room you are looking for is currently
-              unavailable.
+              The room you are looking for is currently unavailable.
             </p>
 
             <button
@@ -219,6 +233,8 @@ function RoomDetails({ room, onBack }) {
                   aria-label="Room image gallery"
                 >
 
+                  {/* IMAGE SLIDER */}
+
                   <div className="room-image-slider">
                     {images.map((image, index) => (
                       <img
@@ -229,7 +245,9 @@ function RoomDetails({ room, onBack }) {
                             : "room-slide"
                         }
                         src={image}
-                        alt={`${room.title || "Brezora room"} - View ${index + 1}`}
+                        alt={`${room.title || "Brezora room"} - View ${
+                          index + 1
+                        }`}
                         draggable="false"
                       />
                     ))}
@@ -246,9 +264,7 @@ function RoomDetails({ room, onBack }) {
                   >
                     <span className="status-dot" />
 
-                    {isUnavailable
-                      ? "Already Booked"
-                      : "Available"}
+                    {isUnavailable ? "Already Booked" : "Available"}
                   </div>
 
                   {/* PREVIOUS BUTTON */}
@@ -327,7 +343,9 @@ function RoomDetails({ room, onBack }) {
                       >
                         <img
                           src={image}
-                          alt={`${room.title || "Brezora room"} - thumbnail ${index + 1}`}
+                          alt={`${room.title || "Brezora room"} - thumbnail ${
+                            index + 1
+                          }`}
                           draggable="false"
                         />
                       </button>
@@ -364,9 +382,7 @@ function RoomDetails({ room, onBack }) {
             >
               <span className="status-dot" />
 
-              {isUnavailable
-                ? "Already Booked"
-                : "Available"}
+              {isUnavailable ? "Already Booked" : "Available"}
             </div>
 
             {/* DESCRIPTION */}
@@ -384,14 +400,18 @@ function RoomDetails({ room, onBack }) {
 
             <div className="room-info-grid">
 
+              {/* PRICE */}
+
               <div className="info-box">
                 <div className="info-icon">₹</div>
 
                 <div className="info-content">
                   <small>Price</small>
-                  <strong>{room.price ?? "Contact Us"}</strong>
+                  <strong>{formattedPrice}</strong>
                 </div>
               </div>
+
+              {/* CHECK-OUT */}
 
               <div className="info-box">
                 <div className="info-icon">⌚</div>
@@ -401,6 +421,8 @@ function RoomDetails({ room, onBack }) {
                   <strong>{room.time || "10:00 AM"}</strong>
                 </div>
               </div>
+
+              {/* PROPERTY */}
 
               <div className="info-box">
                 <div className="info-icon">⌂</div>
@@ -423,8 +445,8 @@ function RoomDetails({ room, onBack }) {
                   <h3>Room Currently Unavailable</h3>
 
                   <p>
-                    This room is already booked. Please contact
-                    us to check other available rooms.
+                    This room is already booked. Please contact us
+                    to check other available rooms.
                   </p>
                 </div>
               </div>
@@ -442,6 +464,8 @@ function RoomDetails({ room, onBack }) {
 
               <div className="room-contact-buttons">
 
+                {/* WHATSAPP */}
+
                 <a
                   href={whatsappUrl}
                   target="_blank"
@@ -451,6 +475,8 @@ function RoomDetails({ room, onBack }) {
                   <span>💬</span>
                   WhatsApp
                 </a>
+
+                {/* CALL */}
 
                 <a
                   href="tel:+916383254176"

@@ -1,19 +1,26 @@
+
 /* =========================================
-   BREZORA HOME
-   Smooth Luxury Glassmorphism
+   BREZORA STAY - HOME PAGE
+   Luxury Teal + Gold Glassmorphism
+   Fully Responsive SCSS
 ========================================= */
 
+// COLORS
 $primary: #0f766e;
 $primary-light: #14b8a6;
+$primary-dark: #064e49;
+
 $accent: #d4af37;
+$accent-light: #f5d778;
 
 $text: #f8fafc;
 $text-soft: rgba(255, 255, 255, 0.88);
-$text-muted: rgba(255, 255, 255, 0.70);
+$text-muted: rgba(255, 255, 255, 0.68);
 
+$glass-bg: rgba(255, 255, 255, 0.09);
 $glass-border: rgba(255, 255, 255, 0.18);
 
-$ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+$ease: cubic-bezier(0.22, 1, 0.36, 1);
 
 
 /* =========================================
@@ -37,29 +44,27 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   color: $text;
 
   background-color: #071c19;
-  background-size: cover;
   background-position: center;
+  background-size: cover;
   background-repeat: no-repeat;
   background-attachment: fixed;
 
-  animation: homeFadeIn 1s ease both;
+  animation: homeFadeIn 0.9s ease both;
 
   &::before,
   &::after {
     content: "";
 
     position: absolute;
+    z-index: -1;
 
     width: 420px;
     height: 420px;
 
     border-radius: 50%;
 
-    pointer-events: none;
-
-    z-index: -1;
-
     filter: blur(110px);
+    pointer-events: none;
   }
 
   &::before {
@@ -81,11 +86,6 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
 
-
-/* =========================================
-   HOME OVERLAY
-========================================= */
-
 .home-overlay {
   position: relative;
   z-index: 1;
@@ -103,7 +103,7 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
 
 /* =========================================
-   COMMON LABEL
+   COMMON SECTION LABEL
 ========================================= */
 
 .home-section-label {
@@ -135,7 +135,7 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
   text-align: center;
 
-  animation: headerReveal 0.9s $ease-smooth both;
+  animation: headerReveal 0.9s $ease both;
 
   h1,
   h2 {
@@ -144,10 +144,9 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
     color: #fff;
 
     font-size: clamp(2.2rem, 5vw, 3.6rem);
-
-    line-height: 1.15;
     font-weight: 750;
 
+    line-height: 1.15;
     letter-spacing: -1.5px;
 
     text-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
@@ -194,9 +193,8 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
 .google-rating {
   display: flex;
-
-  justify-content: center;
   align-items: center;
+  justify-content: center;
 
   gap: 28px;
 
@@ -204,7 +202,6 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   max-width: 100%;
 
   margin: 0 auto 35px;
-
   padding: 18px 30px;
 
   border: 1px solid $glass-border;
@@ -217,13 +214,10 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
   box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18);
 
-  transition:
-    transform 0.4s $ease-smooth,
-    border-color 0.4s ease;
+  transition: 0.4s $ease;
 
   &:hover {
     transform: translateY(-4px);
-
     border-color: rgba(212, 175, 55, 0.45);
   }
 }
@@ -261,7 +255,7 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
   gap: 10px;
 
-  color: #fff;
+  color: white;
 
   font-size: 25px;
   font-weight: 750;
@@ -282,7 +276,6 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
 .reviews-slider {
   display: flex;
-
   align-items: center;
   justify-content: center;
 
@@ -293,6 +286,8 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
 .review-card {
   position: relative;
+
+  display: block;
 
   width: 100%;
   max-width: 650px;
@@ -315,12 +310,15 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
   box-shadow:
     0 22px 55px rgba(0, 0, 0, 0.25),
-    inset 0 1px 1px rgba(255, 255, 255, 0.20);
+    inset 0 1px 1px rgba(255, 255, 255, 0.2);
 
-  animation: reviewReveal 0.55s $ease-smooth both;
+  text-decoration: none;
+  color: inherit;
+
+  animation: reviewReveal 0.55s $ease both;
 
   transition:
-    transform 0.5s $ease-smooth,
+    transform 0.5s $ease,
     border-color 0.4s ease,
     box-shadow 0.5s ease;
 
@@ -348,13 +346,17 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
     border-color: rgba(255, 255, 255, 0.32);
 
-    box-shadow: 0 28px 65px rgba(0, 0, 0, 0.30);
+    box-shadow: 0 28px 65px rgba(0, 0, 0, 0.3);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $accent;
+    outline-offset: 4px;
   }
 }
 
 .review-profile {
   display: flex;
-
   align-items: center;
 
   gap: 13px;
@@ -364,7 +366,6 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
 .review-avatar {
   display: flex;
-
   align-items: center;
   justify-content: center;
 
@@ -400,11 +401,12 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
     font-size: 15px;
     font-weight: 700;
+
+    overflow-wrap: anywhere;
   }
 
   span {
     color: $text-muted;
-
     font-size: 11px;
   }
 }
@@ -427,9 +429,7 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
 .review-footer {
   display: flex;
-
   justify-content: space-between;
-
   flex-wrap: wrap;
 
   gap: 10px;
@@ -439,7 +439,6 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   border-top: 1px solid rgba(255, 255, 255, 0.12);
 
   color: $text-muted;
-
   font-size: 11px;
 }
 
@@ -450,7 +449,6 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
 .review-arrow {
   display: flex;
-
   align-items: center;
   justify-content: center;
 
@@ -462,7 +460,7 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   border: 1px solid $glass-border;
   border-radius: 50%;
 
-  background: rgba(255, 255, 255, 0.10);
+  background: rgba(255, 255, 255, 0.1);
 
   color: white;
 
@@ -470,11 +468,10 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
   cursor: pointer;
 
-  transition: all 0.35s $ease-smooth;
+  transition: all 0.35s $ease;
 
   &:hover {
     background: $primary;
-
     border-color: $primary-light;
 
     transform: scale(1.1);
@@ -497,7 +494,6 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
 .review-dots {
   display: flex;
-
   justify-content: center;
 
   gap: 9px;
@@ -544,7 +540,6 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   max-width: 1200px;
 
   margin: 0 auto;
-
   padding: 55px 0;
 }
 
@@ -562,7 +557,7 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
 
 /* =========================================
-   GLASS CARDS
+   ROOM AND SERVICE CARDS
 ========================================= */
 
 .room-card,
@@ -587,14 +582,14 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
   box-shadow:
     0 22px 55px rgba(0, 0, 0, 0.23),
-    inset 0 1px 1px rgba(255, 255, 255, 0.20);
+    inset 0 1px 1px rgba(255, 255, 255, 0.2);
 
   transition:
-    transform 0.55s $ease-smooth,
+    transform 0.55s $ease,
     border-color 0.45s ease,
     box-shadow 0.55s ease;
 
-  animation: cardReveal 0.8s $ease-smooth both;
+  animation: cardReveal 0.8s $ease both;
 
   &::before {
     content: "";
@@ -637,9 +632,13 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   animation-delay: 0.2s;
 }
 
+.room-unavailable {
+  opacity: 0.85;
+}
+
 
 /* =========================================
-   ROOM IMAGE
+   ROOM AND SERVICE IMAGES
 ========================================= */
 
 .room-image,
@@ -661,7 +660,7 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
     object-fit: cover;
 
-    transition: transform 0.9s $ease-smooth;
+    transition: transform 0.9s $ease;
   }
 }
 
@@ -672,7 +671,6 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
 .room-image-placeholder {
   display: flex;
-
   flex-direction: column;
 
   align-items: center;
@@ -717,17 +715,17 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   &.available {
     color: #86efac;
 
-    background: rgba(22, 163, 74, 0.20);
+    background: rgba(22, 163, 74, 0.2);
 
-    border: 1px solid rgba(134, 239, 172, 0.30);
+    border: 1px solid rgba(134, 239, 172, 0.3);
   }
 
   &.unavailable {
     color: #fca5a5;
 
-    background: rgba(220, 38, 38, 0.20);
+    background: rgba(220, 38, 38, 0.2);
 
-    border: 1px solid rgba(252, 165, 165, 0.30);
+    border: 1px solid rgba(252, 165, 165, 0.3);
   }
 }
 
@@ -766,9 +764,7 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
 .room-meta {
   display: flex;
-
   justify-content: space-between;
-
   flex-wrap: wrap;
 
   gap: 12px;
@@ -783,12 +779,11 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
 
 /* =========================================
-   ROOM BUTTON
+   VIEW ROOM BUTTON
 ========================================= */
 
 .view-room-btn {
   display: flex;
-
   align-items: center;
   justify-content: center;
 
@@ -816,7 +811,7 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
   box-shadow: 0 10px 25px rgba(15, 118, 110, 0.25);
 
-  transition: all 0.4s $ease-smooth;
+  transition: all 0.4s $ease;
 
   &:hover {
     transform: translateY(-3px);
@@ -841,9 +836,9 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
   border-radius: 12px;
 
-  background: rgba(220, 38, 38, 0.10);
+  background: rgba(220, 38, 38, 0.1);
 
-  border: 1px solid rgba(252, 165, 165, 0.20);
+  border: 1px solid rgba(252, 165, 165, 0.2);
 
   color: #fca5a5;
 
@@ -861,7 +856,6 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   max-width: 500px;
 
   margin: 0 auto;
-
   padding: 50px 25px;
 
   border: 1px solid $glass-border;
@@ -878,7 +872,6 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
   .no-rooms-icon {
     margin-bottom: 15px;
-
     font-size: 48px;
   }
 
@@ -903,7 +896,6 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   max-width: 1200px;
 
   margin: 0 auto;
-
   padding: 65px 0;
 }
 
@@ -952,10 +944,8 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
 .service-bottom {
   display: flex;
-
   align-items: center;
   justify-content: space-between;
-
   flex-wrap: wrap;
 
   gap: 14px;
@@ -964,14 +954,17 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
   strong {
     color: $accent;
-
     font-size: 22px;
   }
 }
 
+
+/* =========================================
+   WHATSAPP BUTTON
+========================================= */
+
 .service-whatsapp {
   display: inline-flex;
-
   align-items: center;
   justify-content: center;
 
@@ -995,7 +988,7 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   font-size: 12px;
   font-weight: 700;
 
-  transition: all 0.4s $ease-smooth;
+  transition: all 0.4s $ease;
 
   &:hover {
     transform: translateY(-3px);
@@ -1019,7 +1012,6 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   max-width: 1200px;
 
   margin: 0 auto;
-
   padding: 55px 0;
 
   color: white;
@@ -1039,7 +1031,6 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   z-index: 1000;
 
   display: flex;
-
   align-items: center;
 
   gap: 12px;
@@ -1060,7 +1051,7 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
   box-shadow: 0 12px 35px rgba(0, 0, 0, 0.28);
 
-  transition: all 0.4s $ease-smooth;
+  transition: all 0.4s $ease;
 
   &:hover {
     transform: translateY(-4px);
@@ -1088,7 +1079,6 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
 .music-content {
   display: flex;
-
   flex-direction: column;
 
   gap: 3px;
@@ -1105,13 +1095,11 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
 .music-subtitle {
   color: $text-muted;
-
   font-size: 10px;
 }
 
 .music-bars {
   display: flex;
-
   align-items: center;
 
   gap: 3px;
@@ -1157,7 +1145,7 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
   margin: 0 auto;
 
-  animation: cardReveal 0.7s $ease-smooth both;
+  animation: cardReveal 0.7s $ease both;
 }
 
 
@@ -1315,7 +1303,6 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
     h1,
     h2 {
       font-size: clamp(2rem, 7vw, 2.8rem);
-
       letter-spacing: -1px;
     }
 
@@ -1428,7 +1415,12 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
     font-size: 19px;
   }
 
+  .reviews-slider {
+    gap: 8px;
+  }
+
   .review-card {
+    min-width: 0;
     min-height: 245px;
     padding: 20px;
   }
@@ -1455,10 +1447,10 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
   .google-logo {
     font-size: 21px;
-  }
 
-  .google-logo span {
-    font-size: 27px;
+    span {
+      font-size: 27px;
+    }
   }
 
   .rating-number {
@@ -1491,7 +1483,9 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   .music-control {
     right: 12px;
     bottom: 12px;
+
     gap: 9px;
+
     padding: 10px 13px;
   }
 
@@ -1570,7 +1564,7 @@ $ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
 
 /* =========================================
-   ACCESSIBILITY - REDUCED MOTION
+   ACCESSIBILITY
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
