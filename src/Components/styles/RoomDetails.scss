@@ -1,7 +1,8 @@
+
 /* =========================================================
    BREZORA — ROOM DETAILS
    Premium Luxury Glassmorphism
-   Responsive | Interactive | Animated
+   Fully Responsive | Image Fit Optimized
 ========================================================= */
 
 $primary: #14b8a6;
@@ -12,7 +13,6 @@ $text: #ffffff;
 $text-muted: rgba(255, 255, 255, 0.76);
 
 $glass-border: rgba(255, 255, 255, 0.25);
-
 $transition: 0.35s ease;
 
 
@@ -47,7 +47,7 @@ $transition: 0.35s ease;
 
 
 /* =========================================================
-   BACKGROUND LIGHT EFFECTS
+   BACKGROUND EFFECTS
 ========================================================= */
 
 .room-details::before,
@@ -70,7 +70,6 @@ $transition: 0.35s ease;
 .room-details::before {
   top: -180px;
   left: -170px;
-
   background: rgba(20, 184, 166, 0.22);
 }
 
@@ -84,16 +83,21 @@ $transition: 0.35s ease;
 
 
 /* =========================================================
-   CONTENT
+   MAIN CONTENT
 ========================================================= */
 
-.room-details-overlay {
-  position: relative;
-  z-index: 2;
+.room-details-container {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.15fr)
+    minmax(320px, 0.85fr);
+
+  align-items: start;
+  gap: clamp(16px, 2.2vw, 30px);
 
   width: 100%;
   max-width: 1500px;
-
   margin: 0 auto;
 }
 
@@ -103,8 +107,6 @@ $transition: 0.35s ease;
 ========================================================= */
 
 .back-room-btn {
-  position: relative;
-
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -115,8 +117,6 @@ $transition: 0.35s ease;
 
   margin-bottom: 24px;
   padding: 11px 22px;
-
-  overflow: hidden;
 
   border: 1px solid rgba(255, 255, 255, 0.32);
   border-radius: 16px;
@@ -129,58 +129,17 @@ $transition: 0.35s ease;
     rgba(20, 184, 166, 0.92)
   );
 
-  box-shadow:
-    0 12px 30px rgba(15, 118, 110, 0.28),
-    inset 0 1px 1px rgba(255, 255, 255, 0.30);
-
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 12px 30px rgba(15, 118, 110, 0.28);
 
   font-size: 13px;
   font-weight: 700;
 
   cursor: pointer;
-
-  transition:
-    transform $transition,
-    box-shadow $transition,
-    background $transition;
-
-  &::before {
-    content: "";
-
-    position: absolute;
-    top: 0;
-    left: -120%;
-
-    width: 65%;
-    height: 100%;
-
-    background: linear-gradient(
-      90deg,
-      transparent,
-      rgba(255, 255, 255, 0.35),
-      transparent
-    );
-
-    transform: skewX(-20deg);
-    transition: left 0.7s ease;
-  }
+  transition: $transition;
 
   &:hover {
     transform: translateY(-3px);
-
-    box-shadow:
-      0 17px 38px rgba(15, 118, 110, 0.38),
-      inset 0 1px 1px rgba(255, 255, 255, 0.4);
-
-    &::before {
-      left: 150%;
-    }
-
-    .back-arrow {
-      transform: translateX(-4px);
-    }
+    box-shadow: 0 17px 38px rgba(15, 118, 110, 0.38);
   }
 
   &:active {
@@ -188,47 +147,9 @@ $transition: 0.35s ease;
   }
 
   &:focus-visible {
-    outline: 3px solid rgba(255, 255, 255, 0.85);
+    outline: 3px solid #ffffff;
     outline-offset: 4px;
   }
-}
-
-.back-arrow {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 27px;
-  height: 27px;
-
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 50%;
-
-  background: rgba(255, 255, 255, 0.15);
-
-  font-size: 19px;
-  line-height: 1;
-
-  transition: transform $transition;
-}
-
-
-/* =========================================================
-   MAIN LAYOUT
-========================================================= */
-
-.room-details-container {
-  display: grid;
-
-  grid-template-columns:
-    minmax(0, 1.15fr)
-    minmax(320px, 0.85fr);
-
-  align-items: start;
-
-  gap: clamp(16px, 2.2vw, 30px);
-
-  width: 100%;
 }
 
 
@@ -236,7 +157,8 @@ $transition: 0.35s ease;
    GLASS CARDS
 ========================================================= */
 
-.glass-card {
+.room-gallery,
+.room-details-info {
   position: relative;
 
   width: 100%;
@@ -245,7 +167,6 @@ $transition: 0.35s ease;
   padding: clamp(12px, 2vw, 21px);
 
   box-sizing: border-box;
-  overflow: hidden;
 
   border: 1px solid $glass-border;
   border-radius: clamp(20px, 2vw, 30px);
@@ -264,120 +185,81 @@ $transition: 0.35s ease;
     inset 0 1px 1px rgba(255, 255, 255, 0.30);
 
   animation: cardEnter 0.8s ease both;
-
-  transition:
-    transform $transition,
-    border-color $transition,
-    background $transition;
-
-  &::before {
-    content: "";
-
-    position: absolute;
-    top: 0;
-    left: 10%;
-
-    width: 80%;
-    height: 1px;
-
-    background: linear-gradient(
-      90deg,
-      transparent,
-      rgba(255, 255, 255, 0.85),
-      transparent
-    );
-
-    pointer-events: none;
-  }
-
-  &:hover {
-    border-color: rgba(255, 255, 255, 0.38);
-
-    background: linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.21),
-      rgba(255, 255, 255, 0.09)
-    );
-  }
 }
 
 .room-gallery {
   display: flex;
   flex-direction: column;
   gap: 13px;
-
-  animation-delay: 0.1s;
 }
 
 .room-details-info {
   display: flex;
   flex-direction: column;
-
   padding: clamp(20px, 3vw, 35px);
-
-  animation-delay: 0.25s;
+  animation-delay: 0.2s;
 }
 
 
 /* =========================================================
-   MAIN IMAGE
+   MAIN IMAGE CONTAINER
 ========================================================= */
 
 .main-room-image {
   position: relative;
 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
   width: 100%;
-  height: clamp(320px, 58vh, 680px);
+  height: clamp(350px, 58vh, 680px);
 
   overflow: hidden;
 
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: clamp(16px, 2vw, 25px);
 
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.30);
 
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
 }
 
-.room-image-slider {
-  position: absolute;
-  inset: 0;
 
-  width: 100%;
-  height: 100%;
-}
+/* =========================================================
+   MAIN ROOM IMAGE — IMPORTANT FIX
+========================================================= */
 
-.room-slide {
-  position: absolute;
-  inset: 0;
-
+.main-room-image > img {
   display: block;
 
   width: 100%;
   height: 100%;
 
-  object-fit: cover;
-  object-position: center;
+  /*
+    CONTAIN = SHOW COMPLETE IMAGE
+    NO CROPPING
+    PRESERVE ORIGINAL ASPECT RATIO
+  */
 
-  opacity: 0;
-  visibility: hidden;
+  object-fit: contain;
+  object-position: center center;
 
-  transform: scale(1.07);
+  padding: 5px;
+  box-sizing: border-box;
 
-  transition:
-    opacity 0.9s ease,
-    transform 5.5s ease,
-    visibility 0.9s ease;
+  background: rgba(0, 0, 0, 0.12);
 
-  &.active {
-    opacity: 1;
-    visibility: visible;
-
-    transform: scale(1);
-  }
+  user-select: none;
+  -webkit-user-drag: none;
 }
+
+
+/* =========================================================
+   IMAGE OVERLAY
+========================================================= */
 
 .image-overlay {
   position: absolute;
@@ -388,23 +270,23 @@ $transition: 0.35s ease;
 
   background: linear-gradient(
     to bottom,
-    rgba(0, 0, 0, 0.18),
+    rgba(0, 0, 0, 0.15),
     transparent 35%,
-    rgba(0, 0, 0, 0.28)
+    rgba(0, 0, 0, 0.22)
   );
 }
 
 
 /* =========================================================
-   STATUS
+   IMAGE STATUS
 ========================================================= */
 
 .room-status {
   position: absolute;
   z-index: 4;
 
-  top: clamp(10px, 2vw, 18px);
-  right: clamp(10px, 2vw, 18px);
+  top: 15px;
+  right: 15px;
 
   display: inline-flex;
   align-items: center;
@@ -416,39 +298,16 @@ $transition: 0.35s ease;
   border-radius: 50px;
 
   color: #ffffff;
-
-  background: rgba(20, 184, 166, 0.82);
+  background: rgba(20, 184, 166, 0.88);
 
   backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
 
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.16);
-
-  font-size: clamp(10px, 1vw, 13px);
+  font-size: 12px;
   font-weight: 700;
 
   &.unavailable {
-    background: rgba(190, 55, 75, 0.85);
-
-    .status-dot {
-      background: #ff9ca9;
-    }
+    background: rgba(190, 55, 75, 0.90);
   }
-}
-
-.status-dot {
-  width: 8px;
-  height: 8px;
-
-  flex-shrink: 0;
-
-  border-radius: 50%;
-
-  background: #7ff0c5;
-
-  box-shadow: 0 0 10px rgba(127, 240, 197, 0.8);
-
-  animation: statusPulse 2s infinite;
 }
 
 
@@ -466,8 +325,8 @@ $transition: 0.35s ease;
   align-items: center;
   justify-content: center;
 
-  width: clamp(38px, 4vw, 52px);
-  height: clamp(38px, 4vw, 52px);
+  width: 48px;
+  height: 48px;
 
   padding: 0;
 
@@ -477,37 +336,22 @@ $transition: 0.35s ease;
   border-radius: 50%;
 
   color: #ffffff;
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.18);
 
   backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
 
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
-
-  font-size: 32px;
-  line-height: 1;
+  font-size: 28px;
 
   cursor: pointer;
-
-  transition:
-    transform $transition,
-    background $transition,
-    border-color $transition;
+  transition: $transition;
 
   &:hover {
     transform: translateY(-50%) scale(1.1);
-
-    background: rgba(20, 184, 166, 0.85);
-    border-color: rgba(255, 255, 255, 0.55);
+    background: rgba(20, 184, 166, 0.88);
   }
 
   &:active {
     transform: translateY(-50%) scale(0.94);
-  }
-
-  &:focus-visible {
-    outline: 2px solid #ffffff;
-    outline-offset: 4px;
   }
 }
 
@@ -531,94 +375,18 @@ $transition: 0.35s ease;
   right: 15px;
   bottom: 15px;
 
-  display: flex;
-  align-items: center;
-  gap: 7px;
-
   padding: 8px 12px;
 
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 12px;
 
-  color: rgba(255, 255, 255, 0.8);
-
-  background: rgba(20, 20, 25, 0.38);
+  color: #ffffff;
+  background: rgba(20, 20, 25, 0.65);
 
   backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
 
   font-size: 11px;
-
-  strong {
-    color: #ffffff;
-  }
-}
-
-
-/* =========================================================
-   SLIDER DOTS
-========================================================= */
-
-.slider-dots {
-  position: absolute;
-  z-index: 5;
-
-  left: 50%;
-  bottom: 16px;
-
-  display: flex;
-  align-items: center;
-  gap: 7px;
-
-  padding: 8px 11px;
-
-  transform: translateX(-50%);
-
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 50px;
-
-  background: rgba(20, 20, 25, 0.35);
-
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
-}
-
-.slider-dot {
-  width: 7px;
-  height: 7px;
-
-  padding: 0;
-
-  border: none;
-  border-radius: 50%;
-
-  background: rgba(255, 255, 255, 0.48);
-
-  cursor: pointer;
-
-  transition:
-    width $transition,
-    background $transition,
-    transform $transition;
-
-  &:hover {
-    transform: scale(1.25);
-  }
-
-  &.active {
-    width: 23px;
-
-    border-radius: 20px;
-
-    background: $primary;
-
-    box-shadow: 0 0 10px rgba(20, 184, 166, 0.65);
-  }
-
-  &:focus-visible {
-    outline: 2px solid #ffffff;
-    outline-offset: 4px;
-  }
+  font-weight: 600;
 }
 
 
@@ -631,7 +399,7 @@ $transition: 0.35s ease;
 
   grid-template-columns: repeat(auto-fit, minmax(75px, 1fr));
 
-  gap: 9px;
+  gap: 10px;
 
   width: 100%;
   max-width: 100%;
@@ -643,24 +411,24 @@ $transition: 0.35s ease;
 }
 
 .thumbnail {
-  width: 100%;
-  height: clamp(55px, 7vw, 82px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-  padding: 0;
+  width: 100%;
+  height: 85px;
+
+  padding: 3px;
 
   overflow: hidden;
 
   border: 1px solid rgba(255, 255, 255, 0.20);
   border-radius: 13px;
 
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.25);
 
   cursor: pointer;
-
-  transition:
-    transform $transition,
-    border-color $transition,
-    box-shadow $transition;
+  transition: $transition;
 
   img {
     display: block;
@@ -668,73 +436,62 @@ $transition: 0.35s ease;
     width: 100%;
     height: 100%;
 
-    object-fit: cover;
+    /*
+      SHOW COMPLETE THUMBNAIL
+      PREVENT IMAGE CROPPING
+    */
 
-    opacity: 0.62;
+    object-fit: contain;
+    object-position: center;
 
-    transition:
-      opacity $transition,
-      transform 0.45s ease;
+    border-radius: 9px;
+
+    opacity: 0.75;
+
+    transition: $transition;
   }
 
   &:hover {
     transform: translateY(-3px);
-
-    border-color: rgba(255, 255, 255, 0.55);
+    border-color: $primary;
 
     img {
       opacity: 1;
-      transform: scale(1.08);
     }
   }
 
   &.active {
     border: 2px solid $primary;
 
-    box-shadow:
-      0 0 0 2px rgba(20, 184, 166, 0.17),
-      0 8px 22px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.17);
 
     img {
       opacity: 1;
     }
   }
-
-  &:focus-visible {
-    outline: 2px solid #ffffff;
-    outline-offset: 3px;
-  }
 }
 
 
 /* =========================================================
-   PROPERTY LABEL
+   ROOM PROPERTY
 ========================================================= */
 
 .room-property {
   display: inline-flex;
   align-self: flex-start;
 
-  max-width: 100%;
-
   margin-bottom: 14px;
   padding: 8px 12px;
-
-  overflow: hidden;
 
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 11px;
 
   color: rgba(255, 255, 255, 0.84);
-
   background: rgba(255, 255, 255, 0.09);
 
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1.5px;
-
-  white-space: nowrap;
-  text-overflow: ellipsis;
 }
 
 
@@ -754,8 +511,6 @@ $transition: 0.35s ease;
   letter-spacing: -1.4px;
 
   overflow-wrap: anywhere;
-
-  text-shadow: 0 7px 25px rgba(0, 0, 0, 0.25);
 }
 
 
@@ -776,21 +531,13 @@ $transition: 0.35s ease;
   border-radius: 50px;
 
   color: #ffffff;
-
   background: rgba(20, 184, 166, 0.68);
-
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
 
   font-size: 12px;
   font-weight: 700;
 
   &.unavailable {
     background: rgba(190, 55, 75, 0.78);
-
-    .status-dot {
-      background: #ff9ca9;
-    }
   }
 }
 
@@ -807,37 +554,29 @@ $transition: 0.35s ease;
 
   h3 {
     margin: 0 0 11px;
-
     color: #ffffff;
-
     font-size: 18px;
     font-weight: 700;
   }
 
   p {
     margin: 0;
-
     color: $text-muted;
-
     font-size: 14px;
     line-height: 1.8;
-
     overflow-wrap: anywhere;
   }
 }
 
 
 /* =========================================================
-   ROOM INFORMATION GRID
+   ROOM INFORMATION
 ========================================================= */
 
 .room-info-grid {
   display: grid;
-
   grid-template-columns: repeat(3, minmax(0, 1fr));
-
   gap: 10px;
-
   margin-top: 23px;
 }
 
@@ -847,7 +586,6 @@ $transition: 0.35s ease;
   gap: 10px;
 
   min-width: 0;
-
   padding: 13px 11px;
 
   border: 1px solid rgba(255, 255, 255, 0.17);
@@ -855,19 +593,11 @@ $transition: 0.35s ease;
 
   background: rgba(255, 255, 255, 0.09);
 
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
-
-  transition:
-    transform $transition,
-    background $transition,
-    border-color $transition;
+  transition: $transition;
 
   &:hover {
     transform: translateY(-4px);
-
     background: rgba(255, 255, 255, 0.15);
-    border-color: rgba(255, 255, 255, 0.3);
   }
 }
 
@@ -881,43 +611,56 @@ $transition: 0.35s ease;
 
   flex-shrink: 0;
 
-  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 11px;
-
-  color: #ffffff;
-
   background: rgba(20, 184, 166, 0.35);
 
   font-size: 16px;
-  font-weight: 700;
 }
 
-.info-content {
+.info-content,
+.info-box > div {
   display: flex;
   flex-direction: column;
   gap: 4px;
-
   min-width: 0;
 
   small {
     color: rgba(255, 255, 255, 0.62);
-
     font-size: 9px;
     font-weight: 600;
-
-    letter-spacing: 0.7px;
     text-transform: uppercase;
   }
 
   strong {
     color: #ffffff;
-
     font-size: 12px;
     font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+}
 
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+
+/* =========================================================
+   ROOM FACILITIES
+========================================================= */
+
+.room-facilities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  margin-top: 14px;
+
+  span {
+    padding: 9px 13px;
+
+    border: 1px solid rgba(20, 184, 166, 0.3);
+    border-radius: 10px;
+
+    color: #ffffff;
+    background: rgba(20, 184, 166, 0.12);
+
+    font-size: 12px;
   }
 }
 
@@ -928,62 +671,34 @@ $transition: 0.35s ease;
 
 .booked-message {
   display: flex;
-  align-items: flex-start;
-  gap: 12px;
+  flex-direction: column;
+  gap: 8px;
 
   margin-top: 20px;
-  padding: 15px;
+  padding: 16px;
 
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 17px;
 
   background: rgba(190, 55, 75, 0.16);
 
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
+  h3 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 14px;
+  }
 
-  animation: cardEnter 0.5s ease both;
-}
-
-.booked-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 32px;
-  height: 32px;
-
-  flex-shrink: 0;
-
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 50%;
-
-  color: #ffffff;
-  background: rgba(190, 55, 75, 0.5);
-
-  font-weight: 800;
-}
-
-.booked-message h3 {
-  margin: 0 0 6px;
-
-  color: #ffffff;
-
-  font-size: 13px;
-}
-
-.booked-message p {
-  margin: 0;
-
-  color: $text-muted;
-
-  font-size: 12px;
-  line-height: 1.65;
+  p {
+    margin: 0;
+    color: $text-muted;
+    font-size: 12px;
+    line-height: 1.7;
+  }
 }
 
 
 /* =========================================================
-   CONTACT SECTION
+   CONTACT
 ========================================================= */
 
 .room-contact {
@@ -994,35 +709,22 @@ $transition: 0.35s ease;
 
   h3 {
     margin: 0 0 8px;
-
     color: #ffffff;
-
     font-size: 17px;
-    font-weight: 700;
   }
 
   > p {
     margin: 0;
-
     color: $text-muted;
-
     font-size: 13px;
     line-height: 1.7;
   }
 }
 
-
-/* =========================================================
-   CONTACT BUTTONS
-========================================================= */
-
 .room-contact-buttons {
   display: grid;
-
   grid-template-columns: repeat(2, minmax(0, 1fr));
-
   gap: 11px;
-
   margin-top: 17px;
 
   a {
@@ -1042,53 +744,21 @@ $transition: 0.35s ease;
     font-size: 12px;
     font-weight: 700;
 
-    transition:
-      transform $transition,
-      box-shadow $transition,
-      background $transition;
+    transition: $transition;
 
     &:hover {
       transform: translateY(-4px);
-    }
-
-    &:active {
-      transform: scale(0.97);
-    }
-
-    &:focus-visible {
-      outline: 2px solid #ffffff;
-      outline-offset: 4px;
     }
   }
 }
 
 .whatsapp-btn {
-  border: 1px solid rgba(255, 255, 255, 0.25);
-
-  background: linear-gradient(
-    135deg,
-    #14b8a6,
-    #0f766e
-  );
-
-  box-shadow: 0 10px 25px rgba(15, 118, 110, 0.22);
-
-  &:hover {
-    box-shadow: 0 15px 32px rgba(15, 118, 110, 0.38);
-  }
+  background: linear-gradient(135deg, #14b8a6, #0f766e);
 }
 
 .call-btn {
   border: 1px solid rgba(255, 255, 255, 0.24);
-
   background: rgba(255, 255, 255, 0.11);
-
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
-
-  &:hover {
-    background: rgba(255, 255, 255, 0.2);
-  }
 }
 
 
@@ -1103,112 +773,65 @@ $transition: 0.35s ease;
   justify-content: center;
 
   width: 100%;
-  height: clamp(320px, 58vh, 680px);
+  height: clamp(350px, 58vh, 680px);
 
   border: 1px dashed rgba(255, 255, 255, 0.28);
   border-radius: 22px;
 
   text-align: center;
-
   background: rgba(255, 255, 255, 0.07);
 
-  .no-image-icon {
+  span {
     margin-bottom: 14px;
-
     font-size: 55px;
-
-    animation: gentleFloat 3s ease-in-out infinite;
-  }
-
-  h3 {
-    margin: 0 0 7px;
-
-    color: #ffffff;
-
-    font-size: 21px;
   }
 
   p {
-    margin: 0;
-
     color: $text-muted;
-
     font-size: 13px;
   }
 }
 
 
 /* =========================================================
-   ROOM NOT FOUND
+   EMPTY ROOM
 ========================================================= */
 
 .room-details-empty {
   width: min(500px, 100%);
 
   margin: 70px auto;
-  padding: clamp(25px, 5vw, 45px);
-
-  box-sizing: border-box;
+  padding: 40px 25px;
 
   border: 1px solid $glass-border;
   border-radius: 28px;
 
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.18),
-    rgba(255, 255, 255, 0.07)
-  );
-
+  background: rgba(255, 255, 255, 0.12);
   backdrop-filter: blur(25px);
-  -webkit-backdrop-filter: blur(25px);
-
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.2);
 
   text-align: center;
 
-  animation: cardEnter 0.7s ease both;
-
-  .empty-icon {
-    margin-bottom: 12px;
-    font-size: 55px;
-  }
-
-  .empty-label {
-    color: rgba(255, 255, 255, 0.7);
-
-    font-size: 10px;
-    font-weight: 700;
-
-    letter-spacing: 2px;
-  }
-
   h2 {
-    margin: 12px 0 10px;
+    color: #ffffff;
+    font-size: 28px;
+  }
+
+  button {
+    padding: 12px 22px;
+
+    border: none;
+    border-radius: 12px;
 
     color: #ffffff;
+    background: $primary-dark;
 
-    font-size: clamp(23px, 4vw, 30px);
-  }
-
-  p {
-    max-width: 350px;
-
-    margin: 0 auto 25px;
-
-    color: $text-muted;
-
-    font-size: 14px;
-    line-height: 1.7;
-  }
-
-  .back-room-btn {
-    margin-bottom: 0;
+    cursor: pointer;
   }
 }
 
 
 /* =========================================================
-   LARGE TABLETS / SMALL LAPTOPS
+   TABLET
 ========================================================= */
 
 @media (max-width: 1100px) {
@@ -1220,39 +843,17 @@ $transition: 0.35s ease;
   .no-room-image {
     height: clamp(380px, 58vw, 600px);
   }
-
-  .room-details-info {
-    padding: clamp(22px, 4vw, 35px);
-  }
 }
-
-
-/* =========================================================
-   TABLETS
-========================================================= */
 
 @media (max-width: 768px) {
   .room-details {
     padding: 90px 14px 45px;
-
     background-attachment: scroll;
-  }
-
-  .room-details-container {
-    gap: 17px;
-  }
-
-  .back-room-btn {
-    margin-bottom: 18px;
   }
 
   .main-room-image,
   .no-room-image {
     height: clamp(330px, 62vw, 520px);
-  }
-
-  .room-info-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -1266,9 +867,12 @@ $transition: 0.35s ease;
     padding: 82px 9px 35px;
   }
 
-  .glass-card {
+  .room-details-container {
+    gap: 17px;
+  }
+
+  .room-gallery {
     padding: 10px;
-    border-radius: 19px;
   }
 
   .room-details-info {
@@ -1278,52 +882,28 @@ $transition: 0.35s ease;
   .main-room-image,
   .no-room-image {
     height: clamp(270px, 72vw, 390px);
-    border-radius: 16px;
-  }
-
-  .room-details-info h1 {
-    font-size: clamp(1.8rem, 8vw, 2.5rem);
-    letter-spacing: -0.8px;
   }
 
   .room-info-grid {
     grid-template-columns: 1fr;
-    gap: 9px;
-  }
-
-  .info-box {
-    padding: 12px;
-  }
-
-  .info-content strong {
-    font-size: 13px;
   }
 
   .room-contact-buttons {
     grid-template-columns: 1fr;
   }
 
-  .room-thumbnails {
-    grid-template-columns: repeat(auto-fit, minmax(65px, 1fr));
+  .thumbnail {
+    height: 65px;
   }
 
-  .slider-dots {
-    bottom: 11px;
+  .slider-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 23px;
   }
 
-  .image-counter {
-    right: 9px;
-    bottom: 9px;
-  }
-
-  .room-status {
-    padding: 8px 11px;
-    font-size: 10px;
-  }
-
-  .room-description {
-    margin-top: 23px;
-    padding-top: 18px;
+  .room-details-info h1 {
+    font-size: clamp(1.8rem, 8vw, 2.5rem);
   }
 }
 
@@ -1338,25 +918,9 @@ $transition: 0.35s ease;
     padding-right: 6px;
   }
 
-  .back-room-btn {
-    width: 100%;
-    min-height: 45px;
-  }
-
-  .room-details-info {
-    padding: 17px;
-  }
-
   .main-room-image,
   .no-room-image {
     height: 280px;
-  }
-
-  .slider-btn {
-    width: 36px;
-    height: 36px;
-
-    font-size: 26px;
   }
 
   .slider-prev {
@@ -1367,63 +931,21 @@ $transition: 0.35s ease;
     right: 8px;
   }
 
-  .room-property {
-    font-size: 9px;
-    letter-spacing: 1px;
-  }
-
-  .room-description p {
-    font-size: 13px;
+  .room-details-info {
+    padding: 17px;
   }
 
   .thumbnail {
-    height: 52px;
+    height: 55px;
   }
 }
 
 
 /* =========================================================
-   VERY SMALL DEVICES
-========================================================= */
-
-@media (max-width: 350px) {
-  .room-details {
-    padding-left: 5px;
-    padding-right: 5px;
-  }
-
-  .room-details-info {
-    padding: 14px;
-  }
-
-  .main-room-image,
-  .no-room-image {
-    height: 255px;
-  }
-
-  .room-details-info h1 {
-    font-size: 1.65rem;
-  }
-
-  .room-contact-buttons a {
-    font-size: 11px;
-  }
-
-  .room-thumbnails {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-
-/* =========================================================
-   LANDSCAPE MOBILE
+   LANDSCAPE
 ========================================================= */
 
 @media (max-width: 900px) and (orientation: landscape) {
-  .room-details {
-    padding-top: 80px;
-  }
-
   .main-room-image,
   .no-room-image {
     height: 75vh;
@@ -1437,19 +959,10 @@ $transition: 0.35s ease;
 ========================================================= */
 
 @media (hover: none) and (pointer: coarse) {
-  .glass-card:hover,
   .info-box:hover,
   .thumbnail:hover,
   .room-contact-buttons a:hover {
     transform: none;
-  }
-
-  .back-room-btn:hover {
-    transform: none;
-  }
-
-  .slider-btn:hover {
-    transform: translateY(-50%);
   }
 }
 
@@ -1492,28 +1005,6 @@ $transition: 0.35s ease;
   }
 }
 
-@keyframes statusPulse {
-  0%,
-  100% {
-    box-shadow: 0 0 7px rgba(127, 240, 197, 0.5);
-  }
-
-  50% {
-    box-shadow: 0 0 14px rgba(127, 240, 197, 0.95);
-  }
-}
-
-@keyframes gentleFloat {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
 
 /* =========================================================
    REDUCED MOTION
@@ -1526,10 +1017,5 @@ $transition: 0.35s ease;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-
-  .room-slide {
-    transform: none;
   }
 }

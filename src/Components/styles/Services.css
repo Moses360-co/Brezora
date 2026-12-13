@@ -1,7 +1,7 @@
 /* =========================================
    BREZORA SERVICES
-   Same About Page Theme
-   Luxury Glassmorphism
+   Luxury Teal + Gold Glassmorphism
+   Fully Responsive Design
 ========================================= */
 /* =========================================
    MAIN SERVICES SECTION
@@ -15,7 +15,7 @@
   overflow: hidden;
   box-sizing: border-box;
   color: #f8fafc;
-  background: linear-gradient(rgba(3, 18, 17, 0.82), rgba(3, 18, 17, 0.82)), url("../../assets/bg.jpg") center center/cover no-repeat;
+  background: linear-gradient(rgba(3, 18, 17, 0.84), rgba(3, 18, 17, 0.84)), url("../../assets/bg.jpg") center center/cover no-repeat;
   background-attachment: fixed;
   animation: servicesFadeIn 0.9s ease both;
 }
@@ -109,6 +109,7 @@
 .services-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
   gap: 28px;
   width: 100%;
 }
@@ -162,7 +163,7 @@
   transition: opacity 0.5s ease;
 }
 .service-card {
-  /* Interactive hover */
+  /* Hover */
 }
 .service-card:hover {
   transform: translateY(-8px);
@@ -177,10 +178,6 @@
   transform: translateY(-4px) scale(1.08);
   border-color: rgba(212, 175, 55, 0.55);
   background: rgba(20, 184, 166, 0.18);
-}
-.service-card:hover .service-arrow {
-  transform: translate(4px, -4px);
-  color: #d4af37;
 }
 .service-card:hover .service-line {
   width: 75px;
@@ -216,6 +213,7 @@
   justify-content: center;
   width: 65px;
   height: 65px;
+  flex-shrink: 0;
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 20px;
   background: rgba(255, 255, 255, 0.09);
@@ -249,12 +247,82 @@
 }
 
 /* =========================================
+   SERVICE PRICE
+========================================= */
+.service-price {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 260px;
+  margin-top: 22px;
+  padding: 13px 17px;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 13px;
+  background: rgba(212, 175, 55, 0.09);
+}
+.service-price span {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 12px;
+  font-weight: 500;
+}
+.service-price strong {
+  color: #f5d778;
+  font-size: 22px;
+  font-weight: 750;
+  letter-spacing: 0.3px;
+}
+
+/* =========================================
+   TOUR PLACES
+========================================= */
+.service-places {
+  margin-top: 23px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.13);
+}
+.service-places h3 {
+  margin: 0 0 15px;
+  color: #f5d778;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+}
+.service-places ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px 15px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.service-places li {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  min-width: 0;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 12px;
+  line-height: 1.6;
+  transition: color 0.3s ease;
+}
+.service-places li span {
+  flex-shrink: 0;
+  font-size: 11px;
+}
+.service-places li:hover {
+  color: #f5d778;
+}
+
+/* =========================================
    CARD FOOTER
 ========================================= */
 .service-card-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 15px;
   margin-top: 25px;
 }
 
@@ -262,22 +330,50 @@
   display: block;
   width: 42px;
   height: 2px;
+  flex-shrink: 0;
   border-radius: 10px;
   background: linear-gradient(90deg, #14b8a6, #d4af37);
   transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.service-arrow {
-  display: flex;
+/* =========================================
+   WHATSAPP CONTACT BUTTON
+========================================= */
+.service-contact-btn {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 33px;
-  height: 33px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 50%;
-  color: rgba(255, 255, 255, 0.88);
-  font-size: 18px;
-  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  gap: 10px;
+  min-height: 43px;
+  padding: 11px 19px;
+  border: 1px solid rgba(20, 184, 166, 0.45);
+  border-radius: 30px;
+  background: linear-gradient(135deg, rgba(15, 118, 110, 0.85), rgba(20, 184, 166, 0.75));
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-decoration: none;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+.service-contact-btn span {
+  font-size: 17px;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.service-contact-btn:hover {
+  transform: translateY(-3px);
+  border-color: #d4af37;
+  background: linear-gradient(135deg, #0f766e, #14b8a6);
+  box-shadow: 0 12px 28px rgba(20, 184, 166, 0.25);
+  color: #ffffff;
+}
+.service-contact-btn:hover span {
+  transform: translate(3px, -3px);
+}
+.service-contact-btn:focus-visible {
+  outline: 2px solid #f5d778;
+  outline-offset: 4px;
 }
 
 /* =========================================
@@ -345,6 +441,9 @@
     padding: 28px;
     min-height: 245px;
   }
+  .service-places ul {
+    grid-template-columns: 1fr;
+  }
 }
 /* =========================================
    MOBILE
@@ -387,6 +486,9 @@
   }
   .service-card-content p {
     font-size: 13px;
+  }
+  .service-places ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .services-bottom {
     margin-top: 45px;
@@ -436,6 +538,23 @@
     font-size: 12px;
     line-height: 1.8;
   }
+  .service-price {
+    max-width: 100%;
+  }
+  .service-price strong {
+    font-size: 20px;
+  }
+  .service-places {
+    padding: 15px;
+  }
+  .service-places ul {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  .service-contact-btn {
+    padding: 10px 15px;
+    font-size: 11px;
+  }
 }
 /* =========================================
    EXTRA SMALL DEVICES
@@ -462,6 +581,11 @@
   .service-card-content p {
     font-size: 11.5px;
   }
+  .service-contact-btn {
+    gap: 6px;
+    padding: 9px 12px;
+    font-size: 10px;
+  }
 }
 /* =========================================
    TOUCH DEVICES
@@ -471,6 +595,9 @@
     transform: none;
   }
   .service-card:hover .service-icon {
+    transform: none;
+  }
+  .service-contact-btn:hover {
     transform: none;
   }
 }
@@ -485,8 +612,9 @@
   }
   .service-card,
   .service-icon,
-  .service-arrow,
-  .service-line {
+  .service-line,
+  .service-contact-btn,
+  .service-contact-btn span {
     transition: none !important;
   }
 }/*# sourceMappingURL=Services.css.map */

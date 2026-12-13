@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 
 import {
@@ -10,10 +10,9 @@ import "./AdminDashboard.scss";
 
 function AdminDashboard() {
   const navigate = useNavigate();
+  const successTimer = useRef(null);
 
   const [rooms, setRooms] = useState([]);
-
-  const [titleDrafts, setTitleDrafts] = useState({});
   const [priceDrafts, setPriceDrafts] = useState({});
 
   const [error, setError] = useState("");
@@ -24,107 +23,75 @@ function AdminDashboard() {
   // ========================================
 
   useEffect(() => {
+    loadRooms();
+
+    return () => {
+      window.clearTimeout(successTimer.current);
+    };
+  }, []);
+
+  const loadRooms = () => {
     try {
       const storedRooms = getRooms();
-
       const roomList = Array.isArray(storedRooms)
         ? storedRooms
         : [];
 
       setRooms(roomList);
 
-      const initialTitles = {};
-      const initialPrices = {};
+      const prices = {};
 
       roomList.forEach((room) => {
-        initialTitles[room.id] = room.title || "";
-
-        initialPrices[room.id] = String(
-          room.price || ""
-        )
+        prices[room.id] = String(room.price ?? "")
           .replace(/[₹,]/g, "")
           .replace(/\/\s*Day/i, "")
           .trim();
       });
 
-      setTitleDrafts(initialTitles);
-      setPriceDrafts(initialPrices);
+      setPriceDrafts(prices);
     } catch (err) {
-      console.error("Failed to load rooms:", err);
-
-      setError(
-        "Unable to load rooms. Please refresh the page."
-      );
+      console.error("Room loading failed:", err);
+      setError("Unable to load rooms. Please refresh.");
     }
-  }, []);
+  };
 
   // ========================================
-  // SHOW SUCCESS MESSAGE
+  // NOTIFICATIONS
   // ========================================
 
   const showSuccess = (message) => {
     setSuccess(message);
     setError("");
 
-    setTimeout(() => {
+    window.clearTimeout(successTimer.current);
+
+    successTimer.current = window.setTimeout(() => {
       setSuccess("");
     }, 3000);
   };
 
-  // ========================================
-  // UPDATE ROOM TITLE INPUT
-  // ========================================
-
-  const handleTitleChange = (roomId, value) => {
-    setTitleDrafts((previous) => ({
-      ...previous,
-      [roomId]: value,
-    }));
-
-    setError("");
+  const showError = (message) => {
+    setError(message);
     setSuccess("");
   };
 
   // ========================================
-  // SAVE ROOM TITLE
+  // SAVE UPDATED ROOMS
   // ========================================
 
-  const handleSaveTitle = (roomId) => {
-    const newTitle = titleDrafts[roomId]?.trim();
-
-    if (!newTitle) {
-      setError("Please enter a room title.");
-      setSuccess("");
-      return;
-    }
-
+  const updateRooms = (updatedRooms, message) => {
     try {
-      const updatedRooms = rooms.map((room) =>
-        room.id === roomId
-          ? {
-              ...room,
-              title: newTitle,
-            }
-          : room
-      );
-
       saveRooms(updatedRooms);
-
       setRooms(updatedRooms);
-
-      showSuccess(
-        "Room title updated successfully!"
-      );
+      showSuccess(message);
     } catch (err) {
-      console.error("Title update failed:", err);
-
-      setError("Unable to update room title.");
-      setSuccess("");
+      console.error("Room update failed:", err);
+      showError("Unable to save changes. Please try again.");
     }
   };
 
   // ========================================
-  // UPDATE ROOM PRICE INPUT
+  // ROOM PRICE
   // ========================================
 
   const handlePriceChange = (roomId, value) => {
@@ -141,13 +108,8 @@ function AdminDashboard() {
     setSuccess("");
   };
 
-  // ========================================
-  // SAVE ROOM PRICE
-  // ========================================
-
   const handleSavePrice = (roomId) => {
     const priceValue = priceDrafts[roomId]?.trim();
-
     const numericPrice = Number(priceValue);
 
     if (
@@ -155,73 +117,43 @@ function AdminDashboard() {
       !Number.isFinite(numericPrice) ||
       numericPrice <= 0
     ) {
-      setError("Please enter a valid room price.");
-      setSuccess("");
+      showError("Please enter a valid room price.");
       return;
     }
 
-    try {
-      const formattedPrice =
-        `₹${numericPrice.toLocaleString("en-IN")} / Day`;
+    const formattedPrice =
+      `₹${numericPrice.toLocaleString("en-IN")} / Day`;
 
-      const updatedRooms = rooms.map((room) =>
-        room.id === roomId
-          ? {
-              ...room,
-              price: formattedPrice,
-            }
-          : room
-      );
+    const updatedRooms = rooms.map((room) =>
+      room.id === roomId
+        ? { ...room, price: formattedPrice }
+        : room
+    );
 
-      saveRooms(updatedRooms);
-
-      setRooms(updatedRooms);
-
-      showSuccess(
-        "Room price updated successfully!"
-      );
-    } catch (err) {
-      console.error("Price update failed:", err);
-
-      setError("Unable to update room price.");
-      setSuccess("");
-    }
+    updateRooms(
+      updatedRooms,
+      "Room price updated successfully!"
+    );
   };
 
   // ========================================
-  // TOGGLE ROOM AVAILABILITY
+  // ROOM AVAILABILITY
   // ========================================
 
   const toggleAvailability = (roomId) => {
-    try {
-      const updatedRooms = rooms.map((room) =>
-        room.id === roomId
-          ? {
-              ...room,
-              available: !room.available,
-            }
-          : room
-      );
+    const updatedRooms = rooms.map((room) =>
+      room.id === roomId
+        ? {
+            ...room,
+            available: !room.available,
+          }
+        : room
+    );
 
-      saveRooms(updatedRooms);
-
-      setRooms(updatedRooms);
-
-      showSuccess(
-        "Room availability updated successfully!"
-      );
-    } catch (err) {
-      console.error(
-        "Failed to update room availability:",
-        err
-      );
-
-      setError(
-        "Unable to update room availability. Please try again."
-      );
-
-      setSuccess("");
-    }
+    updateRooms(
+      updatedRooms,
+      "Room availability updated successfully!"
+    );
   };
 
   // ========================================
@@ -230,8 +162,7 @@ function AdminDashboard() {
 
   const logout = () => {
     localStorage.removeItem("brezora_admin");
-
-    navigate("/admin");
+    navigate("/admin", { replace: true });
   };
 
   // ========================================
@@ -259,7 +190,7 @@ function AdminDashboard() {
   };
 
   // ========================================
-  // JSX
+  // DASHBOARD JSX
   // ========================================
 
   return (
@@ -268,21 +199,16 @@ function AdminDashboard() {
       {/* HEADER */}
 
       <header className="admin-dashboard-header">
-
         <div className="admin-brand">
-
           <span className="admin-brand-label">
             BREZORA STAYS
           </span>
 
-          <h1>
-            Admin Dashboard
-          </h1>
+          <h1>Admin Dashboard</h1>
 
           <p>
-            Manage your rooms and availability.
+            Manage your room prices and availability.
           </p>
-
         </div>
 
         <button
@@ -293,16 +219,12 @@ function AdminDashboard() {
           <span>↪</span>
           Logout
         </button>
-
       </header>
 
       {/* ERROR MESSAGE */}
 
       {error && (
-        <div
-          className="admin-error"
-          role="alert"
-        >
+        <div className="admin-error" role="alert">
           {error}
         </div>
       )}
@@ -310,10 +232,7 @@ function AdminDashboard() {
       {/* SUCCESS MESSAGE */}
 
       {success && (
-        <div
-          className="admin-success"
-          role="status"
-        >
+        <div className="admin-success" role="status">
           {success}
         </div>
       )}
@@ -324,67 +243,32 @@ function AdminDashboard() {
         className="admin-statistics"
         aria-label="Room statistics"
       >
-
         <article className="admin-stat-card total">
-
-          <div className="stat-icon">
-            🏡
-          </div>
+          <div className="stat-icon">🏡</div>
 
           <div className="stat-details">
-
-            <span>
-              Total Rooms
-            </span>
-
-            <strong>
-              {rooms.length}
-            </strong>
-
+            <span>Total Rooms</span>
+            <strong>{rooms.length}</strong>
           </div>
-
         </article>
 
         <article className="admin-stat-card available">
-
-          <div className="stat-icon">
-            ✓
-          </div>
+          <div className="stat-icon">✓</div>
 
           <div className="stat-details">
-
-            <span>
-              Available Rooms
-            </span>
-
-            <strong>
-              {availableRooms}
-            </strong>
-
+            <span>Available Rooms</span>
+            <strong>{availableRooms}</strong>
           </div>
-
         </article>
 
         <article className="admin-stat-card unavailable">
-
-          <div className="stat-icon">
-            ✕
-          </div>
+          <div className="stat-icon">✕</div>
 
           <div className="stat-details">
-
-            <span>
-              Unavailable Rooms
-            </span>
-
-            <strong>
-              {unavailableRooms}
-            </strong>
-
+            <span>Unavailable Rooms</span>
+            <strong>{unavailableRooms}</strong>
           </div>
-
         </article>
-
       </section>
 
       {/* ROOM MANAGEMENT */}
@@ -392,27 +276,21 @@ function AdminDashboard() {
       <section className="admin-room-section">
 
         <div className="admin-section-heading">
-
           <div>
-
             <span className="section-eyebrow">
               MANAGEMENT
             </span>
 
-            <h2>
-              Room Management
-            </h2>
+            <h2>Room Management</h2>
 
             <p>
-              Manage room titles, prices, and availability.
+              Update room prices and availability.
             </p>
-
           </div>
 
           <div className="room-count">
             {rooms.length} Rooms
           </div>
-
         </div>
 
         {/* ROOM LIST */}
@@ -422,27 +300,19 @@ function AdminDashboard() {
           {rooms.length === 0 ? (
 
             <div className="no-admin-rooms">
+              <div className="empty-icon">🏡</div>
 
-              <div className="empty-icon">
-                🏡
-              </div>
-
-              <h3>
-                No Rooms Found
-              </h3>
+              <h3>No Rooms Found</h3>
 
               <p>
                 No rooms are currently available to manage.
               </p>
-
             </div>
 
           ) : (
 
             rooms.map((room, index) => {
-
-              const isAvailable =
-                room.available === true;
+              const isAvailable = room.available === true;
 
               const roomLabel =
                 room.roomNumber ?? room.id ?? index + 1;
@@ -451,7 +321,6 @@ function AdminDashboard() {
                 room.title || room.name || "Room";
 
               return (
-
                 <article
                   className={`admin-room-card ${
                     !isAvailable
@@ -467,73 +336,23 @@ function AdminDashboard() {
                   {/* ROOM NUMBER */}
 
                   <div className="admin-room-number">
+                    <span>ROOM</span>
 
-                    <span>
-                      ROOM
-                    </span>
-
-                    <strong>
-                      {roomLabel}
-                    </strong>
-
+                    <strong>{roomLabel}</strong>
                   </div>
 
-                  {/* ROOM INFORMATION */}
+                  {/* ROOM DETAILS */}
 
                   <div className="admin-room-info">
+                    <h3>{roomName}</h3>
 
-                    <h3>
-                      {roomName}
-                    </h3>
+                    <p>{formatPrice(room.price)}</p>
 
-                    <p>
-                      {formatPrice(room.price)}
-                    </p>
-
-                    {/* UPDATE ROOM TITLE */}
+                    {/* UPDATE PRICE */}
 
                     <div className="admin-price-action">
 
-                      <label
-                        htmlFor={`room-title-${room.id}`}
-                      >
-                        Update Room Title
-                      </label>
-
-                      <input
-                        id={`room-title-${room.id}`}
-                        type="text"
-                        value={
-                          titleDrafts[room.id] ?? ""
-                        }
-                        onChange={(event) =>
-                          handleTitleChange(
-                            room.id,
-                            event.target.value
-                          )
-                        }
-                        placeholder="Enter room title"
-                      />
-
-                      <button
-                        type="button"
-                        className="save-price-button"
-                        onClick={() =>
-                          handleSaveTitle(room.id)
-                        }
-                      >
-                        Save Title
-                      </button>
-
-                    </div>
-
-                    {/* UPDATE ROOM PRICE */}
-
-                    <div className="admin-price-action">
-
-                      <label
-                        htmlFor={`room-price-${room.id}`}
-                      >
+                      <label htmlFor={`room-price-${room.id}`}>
                         Update Room Price
                       </label>
 
@@ -542,9 +361,7 @@ function AdminDashboard() {
                         type="number"
                         min="1"
                         step="1"
-                        value={
-                          priceDrafts[room.id] ?? ""
-                        }
+                        value={priceDrafts[room.id] ?? ""}
                         onChange={(event) =>
                           handlePriceChange(
                             room.id,
@@ -565,10 +382,9 @@ function AdminDashboard() {
                       </button>
 
                     </div>
-
                   </div>
 
-                  {/* ROOM ACTION */}
+                  {/* AVAILABILITY */}
 
                   <div className="admin-room-action">
 
@@ -595,15 +411,6 @@ function AdminDashboard() {
                         toggleAvailability(room.id)
                       }
                       aria-pressed={!isAvailable}
-                      aria-label={`${
-                        isAvailable
-                          ? "Mark"
-                          : "Make"
-                      } ${roomName} ${
-                        isAvailable
-                          ? "unavailable"
-                          : "available"
-                      }`}
                     >
                       {isAvailable
                         ? "Mark Unavailable"
@@ -613,29 +420,20 @@ function AdminDashboard() {
                   </div>
 
                 </article>
-
               );
-
             })
 
           )}
 
         </div>
-
       </section>
 
       {/* FOOTER */}
 
       <footer className="admin-dashboard-footer">
+        <span>BREZORA STAYS</span>
 
-        <span>
-          BREZORA STAYS
-        </span>
-
-        <p>
-          Room Management System
-        </p>
-
+        <p>Room Management System</p>
       </footer>
 
     </main>

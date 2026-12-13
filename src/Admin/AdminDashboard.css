@@ -1,11 +1,7 @@
-@charset "UTF-8";
 /* =========================================
    BREZORA ADMIN DASHBOARD
-   Luxury Teal + Gold Glassmorphism
-   Fully Responsive Design
-========================================= */
-/* =========================================
-   GLOBAL
+   Premium Teal + Gold Glassmorphism
+   Fully Responsive SCSS
 ========================================= */
 .admin-dashboard,
 .admin-dashboard *,
@@ -23,7 +19,7 @@
   overflow: hidden;
   color: #f8fafc;
   font-family: "Inter", "Poppins", Arial, sans-serif;
-  background: radial-gradient(circle at 10% 10%, rgba(20, 184, 166, 0.14), transparent 30%), radial-gradient(circle at 90% 85%, rgba(212, 175, 55, 0.1), transparent 28%), linear-gradient(135deg, #052e2b, #073f3a, #082f2d);
+  background: radial-gradient(circle at 10% 10%, rgba(20, 184, 166, 0.16), transparent 32%), radial-gradient(circle at 90% 85%, rgba(212, 175, 55, 0.12), transparent 30%), linear-gradient(135deg, #042e2b, #073f3a, #082f2d);
   animation: dashboardReveal 0.7s ease both;
 }
 .admin-dashboard::before, .admin-dashboard::after {
@@ -40,18 +36,15 @@
 .admin-dashboard::before {
   top: -180px;
   left: -170px;
-  background: rgba(20, 184, 166, 0.17);
+  background: rgba(20, 184, 166, 0.18);
 }
 .admin-dashboard::after {
   right: -180px;
   bottom: -160px;
-  background: rgba(212, 175, 55, 0.11);
+  background: rgba(212, 175, 55, 0.12);
   animation-delay: -5s;
 }
 
-/* =========================================
-   HEADER
-========================================= */
 .admin-dashboard-header {
   position: relative;
   z-index: 1;
@@ -98,9 +91,6 @@
   line-height: 1.6;
 }
 
-/* =========================================
-   LOGOUT BUTTON
-========================================= */
 .admin-logout {
   display: inline-flex;
   align-items: center;
@@ -135,9 +125,6 @@
   outline-offset: 3px;
 }
 
-/* =========================================
-   ALERT MESSAGES
-========================================= */
 .admin-error,
 .admin-success {
   position: relative;
@@ -164,9 +151,6 @@
   background: rgba(15, 118, 110, 0.25);
 }
 
-/* =========================================
-   STATISTICS
-========================================= */
 .admin-statistics {
   position: relative;
   z-index: 1;
@@ -207,6 +191,22 @@
   background: rgba(255, 255, 255, 0.14);
   border-color: rgba(20, 184, 166, 0.38);
 }
+.admin-stat-card.available .stat-icon {
+  color: #5eead4;
+  background: rgba(20, 184, 166, 0.12);
+  border-color: rgba(20, 184, 166, 0.25);
+}
+.admin-stat-card.available .stat-details strong {
+  color: #5eead4;
+}
+.admin-stat-card.unavailable .stat-icon {
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.25);
+}
+.admin-stat-card.unavailable .stat-details strong {
+  color: #fca5a5;
+}
 
 .stat-icon {
   display: flex;
@@ -241,27 +241,6 @@
   line-height: 1;
 }
 
-.admin-stat-card.available .stat-icon {
-  color: #5eead4;
-  background: rgba(20, 184, 166, 0.12);
-  border-color: rgba(20, 184, 166, 0.25);
-}
-.admin-stat-card.available .stat-details strong {
-  color: #5eead4;
-}
-
-.admin-stat-card.unavailable .stat-icon {
-  color: #fca5a5;
-  background: rgba(239, 68, 68, 0.1);
-  border-color: rgba(239, 68, 68, 0.25);
-}
-.admin-stat-card.unavailable .stat-details strong {
-  color: #fca5a5;
-}
-
-/* =========================================
-   ROOM MANAGEMENT SECTION
-========================================= */
 .admin-room-section {
   position: relative;
   z-index: 1;
@@ -278,9 +257,6 @@
   animation: cardReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* =========================================
-   SECTION HEADING
-========================================= */
 .admin-section-heading {
   display: flex;
   align-items: center;
@@ -324,9 +300,6 @@
   font-weight: 700;
 }
 
-/* =========================================
-   ROOM LIST
-========================================= */
 .admin-room-list {
   display: flex;
   flex-direction: column;
@@ -334,9 +307,6 @@
   width: 100%;
 }
 
-/* =========================================
-   ROOM CARD
-========================================= */
 .admin-room-card {
   position: relative;
   display: grid;
@@ -365,9 +335,6 @@
   background: linear-gradient(120deg, rgba(239, 68, 68, 0.075), rgba(255, 255, 255, 0.045));
 }
 
-/* =========================================
-   ROOM NUMBER
-========================================= */
 .admin-room-number {
   display: flex;
   flex-direction: column;
@@ -393,9 +360,6 @@
   line-height: 1.1;
 }
 
-/* =========================================
-   ROOM INFORMATION
-========================================= */
 .admin-room-info {
   display: flex;
   flex-direction: column;
@@ -418,9 +382,6 @@
   line-height: 1.5;
 }
 
-/* =========================================
-   TITLE AND PRICE INPUT
-========================================= */
 .admin-price-action {
   display: flex;
   flex-direction: column;
@@ -471,9 +432,6 @@
           appearance: none;
 }
 
-/* =========================================
-   SAVE TITLE / PRICE BUTTON
-========================================= */
 .save-price-button {
   display: flex;
   align-items: center;
@@ -503,9 +461,6 @@
   outline-offset: 3px;
 }
 
-/* =========================================
-   AVAILABILITY MANAGEMENT
-========================================= */
 .admin-room-action {
   display: flex;
   flex-direction: column;
@@ -594,9 +549,6 @@
   box-shadow: 0 12px 28px rgba(239, 68, 68, 0.3);
 }
 
-/* =========================================
-   EMPTY STATE
-========================================= */
 .no-admin-rooms {
   display: flex;
   flex-direction: column;
@@ -625,9 +577,6 @@
   line-height: 1.7;
 }
 
-/* =========================================
-   FOOTER
-========================================= */
 .admin-dashboard-footer {
   position: relative;
   z-index: 1;
@@ -646,9 +595,6 @@
   font-size: 11px;
 }
 
-/* =========================================
-   ANIMATIONS
-========================================= */
 @keyframes dashboardReveal {
   from {
     opacity: 0;
@@ -695,9 +641,6 @@
     transform: translate(25px, 20px);
   }
 }
-/* =========================================
-   LARGE TABLET — 1100px
-========================================= */
 @media (max-width: 1100px) {
   .admin-room-card {
     grid-template-columns: 65px minmax(0, 1fr) 170px;
@@ -711,9 +654,6 @@
     width: 170px;
   }
 }
-/* =========================================
-   TABLET — 850px
-========================================= */
 @media (max-width: 850px) {
   .admin-statistics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -734,9 +674,6 @@
     margin: 0;
   }
 }
-/* =========================================
-   SMALL TABLET — 768px
-========================================= */
 @media (max-width: 768px) {
   .admin-dashboard {
     padding: 75px 16px 35px;
@@ -751,9 +688,6 @@
     padding: 22px;
   }
 }
-/* =========================================
-   MOBILE — 600px
-========================================= */
 @media (max-width: 600px) {
   .admin-dashboard {
     min-height: 100svh;
@@ -776,7 +710,6 @@
   .admin-logout {
     width: 100%;
   }
-  /* STATISTICS */
   .admin-statistics {
     grid-template-columns: 1fr;
     gap: 11px;
@@ -801,7 +734,6 @@
   .stat-details strong {
     font-size: 1.7rem;
   }
-  /* ROOM SECTION */
   .admin-room-section {
     padding: 18px 12px;
     border-radius: 21px;
@@ -821,7 +753,6 @@
     padding: 8px 11px;
     font-size: 10px;
   }
-  /* ROOM CARD */
   .admin-room-list {
     gap: 12px;
   }
@@ -848,7 +779,6 @@
   .admin-room-info > p {
     font-size: 12px;
   }
-  /* TITLE AND PRICE */
   .admin-price-action {
     gap: 8px;
   }
@@ -858,7 +788,6 @@
   .save-price-button {
     min-height: 42px;
   }
-  /* AVAILABILITY */
   .admin-room-action {
     grid-template-columns: 1fr;
     grid-column: 1/-1;
@@ -874,9 +803,6 @@
     font-size: 11px;
   }
 }
-/* =========================================
-   SMALL MOBILE — 480px
-========================================= */
 @media (max-width: 480px) {
   .admin-dashboard {
     padding-left: 9px;
@@ -913,9 +839,6 @@
     font-size: 10px;
   }
 }
-/* =========================================
-   EXTRA SMALL MOBILE — 350px
-========================================= */
 @media (max-width: 350px) {
   .admin-dashboard {
     padding-left: 6px;
@@ -954,9 +877,6 @@
     font-size: 9px;
   }
 }
-/* =========================================
-   TOUCH DEVICES
-========================================= */
 @media (hover: none) {
   .admin-stat-card:hover,
   .admin-room-card:hover,
@@ -966,9 +886,6 @@
     transform: none;
   }
 }
-/* =========================================
-   REDUCED MOTION
-========================================= */
 @media (prefers-reduced-motion: reduce) {
   .admin-dashboard,
   .admin-dashboard::before,
@@ -978,5 +895,6 @@
   .admin-dashboard *::after {
     animation: none !important;
     transition: none !important;
+    scroll-behavior: auto !important;
   }
 }/*# sourceMappingURL=AdminDashboard.css.map */

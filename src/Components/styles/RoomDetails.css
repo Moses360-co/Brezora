@@ -2,7 +2,7 @@
 /* =========================================================
    BREZORA — ROOM DETAILS
    Premium Luxury Glassmorphism
-   Responsive | Interactive | Animated
+   Fully Responsive | Image Fit Optimized
 ========================================================= */
 /* =========================================================
    PAGE
@@ -21,7 +21,7 @@
 }
 
 /* =========================================================
-   BACKGROUND LIGHT EFFECTS
+   BACKGROUND EFFECTS
 ========================================================= */
 .room-details::before,
 .room-details::after {
@@ -50,11 +50,13 @@
 }
 
 /* =========================================================
-   CONTENT
+   MAIN CONTENT
 ========================================================= */
-.room-details-overlay {
-  position: relative;
-  z-index: 2;
+.room-details-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+  align-items: start;
+  gap: clamp(16px, 2.2vw, 30px);
   width: 100%;
   max-width: 1500px;
   margin: 0 auto;
@@ -64,7 +66,6 @@
    BACK BUTTON
 ========================================================= */
 .back-room-btn {
-  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -73,83 +74,38 @@
   min-width: 185px;
   margin-bottom: 24px;
   padding: 11px 22px;
-  overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.32);
   border-radius: 16px;
   color: #ffffff;
   background: linear-gradient(135deg, rgba(15, 118, 110, 0.94), rgba(20, 184, 166, 0.92));
-  box-shadow: 0 12px 30px rgba(15, 118, 110, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.3);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 12px 30px rgba(15, 118, 110, 0.28);
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
-  transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
-}
-.back-room-btn::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -120%;
-  width: 65%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
-  transform: skewX(-20deg);
-  transition: left 0.7s ease;
+  transition: 0.35s ease;
 }
 .back-room-btn:hover {
   transform: translateY(-3px);
-  box-shadow: 0 17px 38px rgba(15, 118, 110, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.4);
-}
-.back-room-btn:hover::before {
-  left: 150%;
-}
-.back-room-btn:hover .back-arrow {
-  transform: translateX(-4px);
+  box-shadow: 0 17px 38px rgba(15, 118, 110, 0.38);
 }
 .back-room-btn:active {
   transform: scale(0.97);
 }
 .back-room-btn:focus-visible {
-  outline: 3px solid rgba(255, 255, 255, 0.85);
+  outline: 3px solid #ffffff;
   outline-offset: 4px;
-}
-
-.back-arrow {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 27px;
-  height: 27px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.15);
-  font-size: 19px;
-  line-height: 1;
-  transition: transform 0.35s ease;
-}
-
-/* =========================================================
-   MAIN LAYOUT
-========================================================= */
-.room-details-container {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
-  align-items: start;
-  gap: clamp(16px, 2.2vw, 30px);
-  width: 100%;
 }
 
 /* =========================================================
    GLASS CARDS
 ========================================================= */
-.glass-card {
+.room-gallery,
+.room-details-info {
   position: relative;
   width: 100%;
   min-width: 0;
   padding: clamp(12px, 2vw, 21px);
   box-sizing: border-box;
-  overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: clamp(20px, 2vw, 30px);
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.07));
@@ -157,98 +113,85 @@
   -webkit-backdrop-filter: blur(26px) saturate(135%);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.3);
   animation: cardEnter 0.8s ease both;
-  transition: transform 0.35s ease, border-color 0.35s ease, background 0.35s ease;
-}
-.glass-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 10%;
-  width: 80%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
-  pointer-events: none;
-}
-.glass-card:hover {
-  border-color: rgba(255, 255, 255, 0.38);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.21), rgba(255, 255, 255, 0.09));
 }
 
 .room-gallery {
   display: flex;
   flex-direction: column;
   gap: 13px;
-  animation-delay: 0.1s;
 }
 
 .room-details-info {
   display: flex;
   flex-direction: column;
   padding: clamp(20px, 3vw, 35px);
-  animation-delay: 0.25s;
+  animation-delay: 0.2s;
 }
 
 /* =========================================================
-   MAIN IMAGE
+   MAIN IMAGE CONTAINER
 ========================================================= */
 .main-room-image {
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
-  height: clamp(320px, 58vh, 680px);
+  height: clamp(350px, 58vh, 680px);
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: clamp(16px, 2vw, 25px);
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.3);
   touch-action: pan-y;
   -moz-user-select: none;
        user-select: none;
   -webkit-user-select: none;
 }
 
-.room-image-slider {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.room-slide {
-  position: absolute;
-  inset: 0;
+/* =========================================================
+   MAIN ROOM IMAGE — IMPORTANT FIX
+========================================================= */
+.main-room-image > img {
   display: block;
   width: 100%;
   height: 100%;
-  -o-object-fit: cover;
-     object-fit: cover;
-  -o-object-position: center;
-     object-position: center;
-  opacity: 0;
-  visibility: hidden;
-  transform: scale(1.07);
-  transition: opacity 0.9s ease, transform 5.5s ease, visibility 0.9s ease;
-}
-.room-slide.active {
-  opacity: 1;
-  visibility: visible;
-  transform: scale(1);
+  /*
+    CONTAIN = SHOW COMPLETE IMAGE
+    NO CROPPING
+    PRESERVE ORIGINAL ASPECT RATIO
+  */
+  -o-object-fit: contain;
+     object-fit: contain;
+  -o-object-position: center center;
+     object-position: center center;
+  padding: 5px;
+  box-sizing: border-box;
+  background: rgba(0, 0, 0, 0.12);
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+  -webkit-user-drag: none;
 }
 
+/* =========================================================
+   IMAGE OVERLAY
+========================================================= */
 .image-overlay {
   position: absolute;
   z-index: 1;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.18), transparent 35%, rgba(0, 0, 0, 0.28));
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.15), transparent 35%, rgba(0, 0, 0, 0.22));
 }
 
 /* =========================================================
-   STATUS
+   IMAGE STATUS
 ========================================================= */
 .room-status {
   position: absolute;
   z-index: 4;
-  top: clamp(10px, 2vw, 18px);
-  right: clamp(10px, 2vw, 18px);
+  top: 15px;
+  right: 15px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -256,28 +199,13 @@
   border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 50px;
   color: #ffffff;
-  background: rgba(20, 184, 166, 0.82);
+  background: rgba(20, 184, 166, 0.88);
   backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.16);
-  font-size: clamp(10px, 1vw, 13px);
+  font-size: 12px;
   font-weight: 700;
 }
 .room-status.unavailable {
-  background: rgba(190, 55, 75, 0.85);
-}
-.room-status.unavailable .status-dot {
-  background: #ff9ca9;
-}
-
-.status-dot {
-  width: 8px;
-  height: 8px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  background: #7ff0c5;
-  box-shadow: 0 0 10px rgba(127, 240, 197, 0.8);
-  animation: statusPulse 2s infinite;
+  background: rgba(190, 55, 75, 0.9);
 }
 
 /* =========================================================
@@ -290,33 +218,25 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: clamp(38px, 4vw, 52px);
-  height: clamp(38px, 4vw, 52px);
+  width: 48px;
+  height: 48px;
   padding: 0;
   transform: translateY(-50%);
   border: 1px solid rgba(255, 255, 255, 0.34);
   border-radius: 50%;
   color: #ffffff;
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.18);
   backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
-  font-size: 32px;
-  line-height: 1;
+  font-size: 28px;
   cursor: pointer;
-  transition: transform 0.35s ease, background 0.35s ease, border-color 0.35s ease;
+  transition: 0.35s ease;
 }
 .slider-btn:hover {
   transform: translateY(-50%) scale(1.1);
-  background: rgba(20, 184, 166, 0.85);
-  border-color: rgba(255, 255, 255, 0.55);
+  background: rgba(20, 184, 166, 0.88);
 }
 .slider-btn:active {
   transform: translateY(-50%) scale(0.94);
-}
-.slider-btn:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 4px;
 }
 
 .slider-prev {
@@ -335,64 +255,14 @@
   z-index: 5;
   right: 15px;
   bottom: 15px;
-  display: flex;
-  align-items: center;
-  gap: 7px;
   padding: 8px 12px;
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 12px;
-  color: rgba(255, 255, 255, 0.8);
-  background: rgba(20, 20, 25, 0.38);
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
-  font-size: 11px;
-}
-.image-counter strong {
   color: #ffffff;
-}
-
-/* =========================================================
-   SLIDER DOTS
-========================================================= */
-.slider-dots {
-  position: absolute;
-  z-index: 5;
-  left: 50%;
-  bottom: 16px;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 11px;
-  transform: translateX(-50%);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 50px;
-  background: rgba(20, 20, 25, 0.35);
+  background: rgba(20, 20, 25, 0.65);
   backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
-}
-
-.slider-dot {
-  width: 7px;
-  height: 7px;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.48);
-  cursor: pointer;
-  transition: width 0.35s ease, background 0.35s ease, transform 0.35s ease;
-}
-.slider-dot:hover {
-  transform: scale(1.25);
-}
-.slider-dot.active {
-  width: 23px;
-  border-radius: 20px;
-  background: #14b8a6;
-  box-shadow: 0 0 10px rgba(20, 184, 166, 0.65);
-}
-.slider-dot:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 4px;
+  font-size: 11px;
+  font-weight: 600;
 }
 
 /* =========================================================
@@ -401,7 +271,7 @@
 .room-thumbnails {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(75px, 1fr));
-  gap: 9px;
+  gap: 10px;
   width: 100%;
   max-width: 100%;
   overflow-x: auto;
@@ -410,55 +280,58 @@
 }
 
 .thumbnail {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
-  height: clamp(55px, 7vw, 82px);
-  padding: 0;
+  height: 85px;
+  padding: 3px;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 13px;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.25);
   cursor: pointer;
-  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+  transition: 0.35s ease;
 }
 .thumbnail img {
   display: block;
   width: 100%;
   height: 100%;
-  -o-object-fit: cover;
-     object-fit: cover;
-  opacity: 0.62;
-  transition: opacity 0.35s ease, transform 0.45s ease;
+  /*
+    SHOW COMPLETE THUMBNAIL
+    PREVENT IMAGE CROPPING
+  */
+  -o-object-fit: contain;
+     object-fit: contain;
+  -o-object-position: center;
+     object-position: center;
+  border-radius: 9px;
+  opacity: 0.75;
+  transition: 0.35s ease;
 }
 .thumbnail:hover {
   transform: translateY(-3px);
-  border-color: rgba(255, 255, 255, 0.55);
+  border-color: #14b8a6;
 }
 .thumbnail:hover img {
   opacity: 1;
-  transform: scale(1.08);
 }
 .thumbnail.active {
   border: 2px solid #14b8a6;
-  box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.17), 0 8px 22px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.17);
 }
 .thumbnail.active img {
   opacity: 1;
 }
-.thumbnail:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 3px;
-}
 
 /* =========================================================
-   PROPERTY LABEL
+   ROOM PROPERTY
 ========================================================= */
 .room-property {
   display: inline-flex;
   align-self: flex-start;
-  max-width: 100%;
   margin-bottom: 14px;
   padding: 8px 12px;
-  overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 11px;
   color: rgba(255, 255, 255, 0.84);
@@ -466,8 +339,6 @@
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1.5px;
-  white-space: nowrap;
-  text-overflow: ellipsis;
 }
 
 /* =========================================================
@@ -481,7 +352,6 @@
   line-height: 1.12;
   letter-spacing: -1.4px;
   overflow-wrap: anywhere;
-  text-shadow: 0 7px 25px rgba(0, 0, 0, 0.25);
 }
 
 /* =========================================================
@@ -498,16 +368,11 @@
   border-radius: 50px;
   color: #ffffff;
   background: rgba(20, 184, 166, 0.68);
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
   font-size: 12px;
   font-weight: 700;
 }
 .details-status.unavailable {
   background: rgba(190, 55, 75, 0.78);
-}
-.details-status.unavailable .status-dot {
-  background: #ff9ca9;
 }
 
 /* =========================================================
@@ -533,7 +398,7 @@
 }
 
 /* =========================================================
-   ROOM INFORMATION GRID
+   ROOM INFORMATION
 ========================================================= */
 .room-info-grid {
   display: grid;
@@ -551,14 +416,11 @@
   border: 1px solid rgba(255, 255, 255, 0.17);
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.09);
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
-  transition: transform 0.35s ease, background 0.35s ease, border-color 0.35s ease;
+  transition: 0.35s ease;
 }
 .info-box:hover {
   transform: translateY(-4px);
   background: rgba(255, 255, 255, 0.15);
-  border-color: rgba(255, 255, 255, 0.3);
 }
 
 .info-icon {
@@ -568,34 +430,49 @@
   width: 35px;
   height: 35px;
   flex-shrink: 0;
-  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 11px;
-  color: #ffffff;
   background: rgba(20, 184, 166, 0.35);
   font-size: 16px;
-  font-weight: 700;
 }
 
-.info-content {
+.info-content,
+.info-box > div {
   display: flex;
   flex-direction: column;
   gap: 4px;
   min-width: 0;
 }
-.info-content small {
+.info-content small,
+.info-box > div small {
   color: rgba(255, 255, 255, 0.62);
   font-size: 9px;
   font-weight: 600;
-  letter-spacing: 0.7px;
   text-transform: uppercase;
 }
-.info-content strong {
+.info-content strong,
+.info-box > div strong {
   color: #ffffff;
   font-size: 12px;
   font-weight: 700;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   ROOM FACILITIES
+========================================================= */
+.room-facilities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.room-facilities span {
+  padding: 9px 13px;
+  border: 1px solid rgba(20, 184, 166, 0.3);
+  border-radius: 10px;
+  color: #ffffff;
+  background: rgba(20, 184, 166, 0.12);
+  font-size: 12px;
 }
 
 /* =========================================================
@@ -603,47 +480,28 @@
 ========================================================= */
 .booked-message {
   display: flex;
-  align-items: flex-start;
-  gap: 12px;
+  flex-direction: column;
+  gap: 8px;
   margin-top: 20px;
-  padding: 15px;
+  padding: 16px;
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 17px;
   background: rgba(190, 55, 75, 0.16);
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
-  animation: cardEnter 0.5s ease both;
 }
-
-.booked-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  flex-shrink: 0;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 50%;
-  color: #ffffff;
-  background: rgba(190, 55, 75, 0.5);
-  font-weight: 800;
-}
-
 .booked-message h3 {
-  margin: 0 0 6px;
+  margin: 0;
   color: #ffffff;
-  font-size: 13px;
+  font-size: 14px;
 }
-
 .booked-message p {
   margin: 0;
   color: rgba(255, 255, 255, 0.76);
   font-size: 12px;
-  line-height: 1.65;
+  line-height: 1.7;
 }
 
 /* =========================================================
-   CONTACT SECTION
+   CONTACT
 ========================================================= */
 .room-contact {
   margin-top: 25px;
@@ -654,7 +512,6 @@
   margin: 0 0 8px;
   color: #ffffff;
   font-size: 17px;
-  font-weight: 700;
 }
 .room-contact > p {
   margin: 0;
@@ -663,9 +520,6 @@
   line-height: 1.7;
 }
 
-/* =========================================================
-   CONTACT BUTTONS
-========================================================= */
 .room-contact-buttons {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -684,36 +538,19 @@
   text-decoration: none;
   font-size: 12px;
   font-weight: 700;
-  transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+  transition: 0.35s ease;
 }
 .room-contact-buttons a:hover {
   transform: translateY(-4px);
 }
-.room-contact-buttons a:active {
-  transform: scale(0.97);
-}
-.room-contact-buttons a:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 4px;
-}
 
 .whatsapp-btn {
-  border: 1px solid rgba(255, 255, 255, 0.25);
   background: linear-gradient(135deg, #14b8a6, #0f766e);
-  box-shadow: 0 10px 25px rgba(15, 118, 110, 0.22);
-}
-.whatsapp-btn:hover {
-  box-shadow: 0 15px 32px rgba(15, 118, 110, 0.38);
 }
 
 .call-btn {
   border: 1px solid rgba(255, 255, 255, 0.24);
   background: rgba(255, 255, 255, 0.11);
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
-}
-.call-btn:hover {
-  background: rgba(255, 255, 255, 0.2);
 }
 
 /* =========================================================
@@ -725,73 +562,49 @@
   align-items: center;
   justify-content: center;
   width: 100%;
-  height: clamp(320px, 58vh, 680px);
+  height: clamp(350px, 58vh, 680px);
   border: 1px dashed rgba(255, 255, 255, 0.28);
   border-radius: 22px;
   text-align: center;
   background: rgba(255, 255, 255, 0.07);
 }
-.no-room-image .no-image-icon {
+.no-room-image span {
   margin-bottom: 14px;
   font-size: 55px;
-  animation: gentleFloat 3s ease-in-out infinite;
-}
-.no-room-image h3 {
-  margin: 0 0 7px;
-  color: #ffffff;
-  font-size: 21px;
 }
 .no-room-image p {
-  margin: 0;
   color: rgba(255, 255, 255, 0.76);
   font-size: 13px;
 }
 
 /* =========================================================
-   ROOM NOT FOUND
+   EMPTY ROOM
 ========================================================= */
 .room-details-empty {
   width: min(500px, 100%);
   margin: 70px auto;
-  padding: clamp(25px, 5vw, 45px);
-  box-sizing: border-box;
+  padding: 40px 25px;
   border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 28px;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.07));
+  background: rgba(255, 255, 255, 0.12);
   backdrop-filter: blur(25px);
-  -webkit-backdrop-filter: blur(25px);
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.2);
   text-align: center;
-  animation: cardEnter 0.7s ease both;
-}
-.room-details-empty .empty-icon {
-  margin-bottom: 12px;
-  font-size: 55px;
-}
-.room-details-empty .empty-label {
-  color: rgba(255, 255, 255, 0.7);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 2px;
 }
 .room-details-empty h2 {
-  margin: 12px 0 10px;
   color: #ffffff;
-  font-size: clamp(23px, 4vw, 30px);
+  font-size: 28px;
 }
-.room-details-empty p {
-  max-width: 350px;
-  margin: 0 auto 25px;
-  color: rgba(255, 255, 255, 0.76);
-  font-size: 14px;
-  line-height: 1.7;
-}
-.room-details-empty .back-room-btn {
-  margin-bottom: 0;
+.room-details-empty button {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 12px;
+  color: #ffffff;
+  background: #0f766e;
+  cursor: pointer;
 }
 
 /* =========================================================
-   LARGE TABLETS / SMALL LAPTOPS
+   TABLET
 ========================================================= */
 @media (max-width: 1100px) {
   .room-details-container {
@@ -801,30 +614,15 @@
   .no-room-image {
     height: clamp(380px, 58vw, 600px);
   }
-  .room-details-info {
-    padding: clamp(22px, 4vw, 35px);
-  }
 }
-/* =========================================================
-   TABLETS
-========================================================= */
 @media (max-width: 768px) {
   .room-details {
     padding: 90px 14px 45px;
     background-attachment: scroll;
   }
-  .room-details-container {
-    gap: 17px;
-  }
-  .back-room-btn {
-    margin-bottom: 18px;
-  }
   .main-room-image,
   .no-room-image {
     height: clamp(330px, 62vw, 520px);
-  }
-  .room-info-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 /* =========================================================
@@ -834,9 +632,11 @@
   .room-details {
     padding: 82px 9px 35px;
   }
-  .glass-card {
+  .room-details-container {
+    gap: 17px;
+  }
+  .room-gallery {
     padding: 10px;
-    border-radius: 19px;
   }
   .room-details-info {
     padding: 21px;
@@ -844,42 +644,23 @@
   .main-room-image,
   .no-room-image {
     height: clamp(270px, 72vw, 390px);
-    border-radius: 16px;
-  }
-  .room-details-info h1 {
-    font-size: clamp(1.8rem, 8vw, 2.5rem);
-    letter-spacing: -0.8px;
   }
   .room-info-grid {
     grid-template-columns: 1fr;
-    gap: 9px;
-  }
-  .info-box {
-    padding: 12px;
-  }
-  .info-content strong {
-    font-size: 13px;
   }
   .room-contact-buttons {
     grid-template-columns: 1fr;
   }
-  .room-thumbnails {
-    grid-template-columns: repeat(auto-fit, minmax(65px, 1fr));
+  .thumbnail {
+    height: 65px;
   }
-  .slider-dots {
-    bottom: 11px;
+  .slider-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 23px;
   }
-  .image-counter {
-    right: 9px;
-    bottom: 9px;
-  }
-  .room-status {
-    padding: 8px 11px;
-    font-size: 10px;
-  }
-  .room-description {
-    margin-top: 23px;
-    padding-top: 18px;
+  .room-details-info h1 {
+    font-size: clamp(1.8rem, 8vw, 2.5rem);
   }
 }
 /* =========================================================
@@ -890,21 +671,9 @@
     padding-left: 6px;
     padding-right: 6px;
   }
-  .back-room-btn {
-    width: 100%;
-    min-height: 45px;
-  }
-  .room-details-info {
-    padding: 17px;
-  }
   .main-room-image,
   .no-room-image {
     height: 280px;
-  }
-  .slider-btn {
-    width: 36px;
-    height: 36px;
-    font-size: 26px;
   }
   .slider-prev {
     left: 8px;
@@ -912,49 +681,17 @@
   .slider-next {
     right: 8px;
   }
-  .room-property {
-    font-size: 9px;
-    letter-spacing: 1px;
-  }
-  .room-description p {
-    font-size: 13px;
+  .room-details-info {
+    padding: 17px;
   }
   .thumbnail {
-    height: 52px;
+    height: 55px;
   }
 }
 /* =========================================================
-   VERY SMALL DEVICES
-========================================================= */
-@media (max-width: 350px) {
-  .room-details {
-    padding-left: 5px;
-    padding-right: 5px;
-  }
-  .room-details-info {
-    padding: 14px;
-  }
-  .main-room-image,
-  .no-room-image {
-    height: 255px;
-  }
-  .room-details-info h1 {
-    font-size: 1.65rem;
-  }
-  .room-contact-buttons a {
-    font-size: 11px;
-  }
-  .room-thumbnails {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-/* =========================================================
-   LANDSCAPE MOBILE
+   LANDSCAPE
 ========================================================= */
 @media (max-width: 900px) and (orientation: landscape) {
-  .room-details {
-    padding-top: 80px;
-  }
   .main-room-image,
   .no-room-image {
     height: 75vh;
@@ -965,17 +702,10 @@
    TOUCH DEVICES
 ========================================================= */
 @media (hover: none) and (pointer: coarse) {
-  .glass-card:hover,
   .info-box:hover,
   .thumbnail:hover,
   .room-contact-buttons a:hover {
     transform: none;
-  }
-  .back-room-btn:hover {
-    transform: none;
-  }
-  .slider-btn:hover {
-    transform: translateY(-50%);
   }
 }
 /* =========================================================
@@ -1009,22 +739,6 @@
     transform: translate(35px, 25px) scale(1.1);
   }
 }
-@keyframes statusPulse {
-  0%, 100% {
-    box-shadow: 0 0 7px rgba(127, 240, 197, 0.5);
-  }
-  50% {
-    box-shadow: 0 0 14px rgba(127, 240, 197, 0.95);
-  }
-}
-@keyframes gentleFloat {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
 /* =========================================================
    REDUCED MOTION
 ========================================================= */
@@ -1035,9 +749,5 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-  .room-slide {
-    transform: none;
   }
 }/*# sourceMappingURL=RoomDetails.css.map */
